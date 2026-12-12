@@ -1,0 +1,858 @@
+﻿id,district_name,district_name_en,name_zh,name_en
+-2124_5261,文山區,Wenshan District,長春路,Zhangchun Rd.
+-2123_5261,文山區,Wenshan District,玉山路與老泉街26巷口,"Yushan Road & Lane. 26, Laoquan Street"
+-2121_5261,文山區,Wenshan District,指南路三段34巷與指南路三段38巷口,"Lane 34, Zhinan Road Section 3 & Lane 38, Zhinan Road Section 3"
+-2120_5261,文山區,Wenshan District,指南路三段38巷,"Lane 38, Zhinan Road Section 3"
+-2119_5261,文山區,Wenshan District,指南路三段40巷（壺穴步道）,"Lane 40, Zhinan Road Section 3 (Huxuebudao)"
+-2118_5261,文山區,Wenshan District,指南路三段40巷,"Lane 40, Zhinan Road Section 3"
+-2117_5261,文山區,Wenshan District,福德宮,Fudegong
+-2125_5262,文山區,Wenshan District,老泉街26巷（東山高中）,"Lane. 26, Laoquan Street (Dongshan High School)"
+-2124_5262,文山區,Wenshan District,老泉街45巷與老泉街26巷口,"Lane 45, Laoquan Street & Lane. 26, Laoquan Street"
+-2123_5262,文山區,Wenshan District,老泉街45巷（待老坑山）,"Lane 45, Laoquan Street (Dailaokengshan)"
+-2122_5262,文山區,Wenshan District,指南路三段34巷與老泉街45巷口,"Lane 34, Zhinan Road Section 3 & Lane 45, Laoquan Street"
+-2121_5262,文山區,Wenshan District,田寮橋與指南路三段38巷口,"Tianliaoqiao & Lane 38, Zhinan Road Section 3"
+-2120_5262,文山區,Wenshan District,指南路三段38巷與指南路三段40巷口,"Lane 38, Zhinan Road Section 3 & Lane 40, Zhinan Road Section 3"
+-2119_5262,文山區,Wenshan District,指南路三段157巷口,"Entrance of Lane 157, Zhinan Road Section 3"
+-2118_5262,文山區,Wenshan District,草湳橋與指南路三段40巷口,"Caonanqiao & Lane 40, Zhinan Road Section 3"
+-2117_5262,文山區,Wenshan District,指南路三段,Zhinan Road Section 3
+-2116_5262,文山區,Wenshan District,指南阿柔洋產業道路口,Zhinan–A-jou-yang Industrial Intersection
+-2126_5263,文山區,Wenshan District,老泉街26巷口,"Entrance of Lane. 26, Laoquan Street"
+-2125_5263,文山區,Wenshan District,老泉街26巷（阿泉坑山）,"Lane. 26, Laoquan Street (Aquankengshan)"
+-2124_5263,文山區,Wenshan District,老泉街45巷（救千宮步道）,"Lane 45, Laoquan Street (Jiuqiangongbudao)"
+-2123_5263,文山區,Wenshan District,老泉街45巷（國立政治大學）,"Lane 45, Laoquan Street (National Chengchi University)"
+-2122_5263,文山區,Wenshan District,石坡坑橋與指南路三段34巷口,"Shipokengqiao & Lane 34, Zhinan Road Section 3"
+-2121_5263,文山區,Wenshan District,指南路三段（石坡坑山西北峰）,Zhinan Road Section 3 (Shipokengshanxibeifeng)
+-2120_5263,文山區,Wenshan District,指南路3段40巷口,"Entrance of Ln. 40, Zhinanlu3duan"
+-2119_5263,文山區,Wenshan District,指南路三段（猴山岳）,Zhinan Road Section 3 (Houshanyue)
+-2118_5263,文山區,Wenshan District,指南路三段附近,Zhinan Road Section 3 Vicinity
+-2127_5264,文山區,Wenshan District,木新寶橋口,Muxin–Bao Bridge Intersection
+-2126_5264,文山區,Wenshan District,木新興隆路口,Muxin–Xinglong Intersection
+-2125_5264,文山區,Wenshan District,恆光橋老泉街口,Hengguang Bridge–Laoquan St. Intersection
+-2124_5264,文山區,Wenshan District,休憩平台,Xiuqipingtai
+-2123_5264,文山區,Wenshan District,指南路三段34巷口,"Entrance of Lane 34, Zhinan Road Section 3"
+-2122_5264,文山區,Wenshan District,萬壽路（指南宮）,Wanshou Road (Zhinan Temple)
+-2121_5264,文山區,Wenshan District,指南路三段157巷,"Ln. 157, Sec. 3, Zhinan Rd."
+-2120_5264,文山區,Wenshan District,猴山岳前峰,Houshanyueqianfeng
+-2129_5265,文山區,Wenshan District,文化寶元路口,Wenhua–Baoyuan Intersection
+-2128_5265,文山區,Wenshan District,辛亥忠順街口,Xinhai–Zhongshun St. Intersection
+-2127_5265,文山區,Wenshan District,光輝下崙路口,Guanghui–Xialun Intersection
+-2126_5265,文山區,Wenshan District,木新恆光街口,Muxin–Hengguang St. Intersection
+-2125_5265,文山區,Wenshan District,木新路與保儀路109巷23弄口,"Section 2, Muxin Road & Aly. 23, Ln. 109, Baoyi Rd."
+-2124_5265,文山區,Wenshan District,北實橋指南路口,Beishiqiao–Zhinan Intersection
+-2123_5265,文山區,Wenshan District,政大一政大三街口,Zhengda 1st–Zhengda 3rd St. Intersection
+-2122_5265,文山區,Wenshan District,萬壽路（小坑一號公園）,Wanshou Road (Xiaokengyihaogongyuan)
+-2121_5265,文山區,Wenshan District,萬壽路與新光路二段74巷口,"Wanshou Road & Lane 74, Xinguang Road Section 2"
+-2131_5266,文山區,Wenshan District,北新橋羅斯福路口,Beixin Bridge–Roosevelt Intersection
+-2130_5266,文山區,Wenshan District,木柵景興路口,Muzha–Jingxing Intersection
+-2129_5266,文山區,Wenshan District,木柵試院路口,Muzha–Shiyuan Intersection
+-2128_5266,文山區,Wenshan District,木柵光輝路口,Muzha–Guanghui Intersection
+-2127_5266,文山區,Wenshan District,木柵秀明路口,Muzha–Xiuming Intersection
+-2126_5266,文山區,Wenshan District,木柵保儀路口,Muzha–Baoyi Intersection
+-2125_5266,文山區,Wenshan District,指南道南橋口,Zhinan–Daonan Bridge Intersection
+-2124_5266,文山區,Wenshan District,指南政大一街口,Zhinan–Zhengda 1st St. Intersection
+-2123_5266,文山區,Wenshan District,萬壽政大一街口,Wanshou–Zhengda 1st St. Intersection
+-2122_5266,文山區,Wenshan District,新光路74巷,"Ln. 74, Xinguang Rd."
+-2121_5266,文山區,Wenshan District,新光路二段74巷,"Lane 74, Xinguang Road Section 2"
+-2132_5267,文山區,Wenshan District,景美堤便萬慶街口,Jingmeidibian–Wanqing St. Intersection
+-2131_5267,文山區,Wenshan District,羅斯福景中街口,Roosevelt–Jingzhong St. Intersection
+-2130_5267,文山區,Wenshan District,景興景中街口,Jingxing–Jingzhong St. Intersection
+-2129_5267,文山區,Wenshan District,懷恩隧道辛亥路口（文景28號綠地）,Huaien Tunnel–Xinhai Intersection (Wenjing28haolvdi)
+-2128_5267,文山區,Wenshan District,興隆路三段221巷口,"Entrance of Ln. 221, Sec. 3, Xinglong Rd."
+-2127_5267,文山區,Wenshan District,秀明路一段103巷9弄與秀明路一段103巷口,"Aly. 9, Ln. 103, Sec. 1, Xiuming Rd. & Ln. 103, Sec. 1, Xiuming Rd."
+-2126_5267,文山區,Wenshan District,秀明木柵路口,Xiuming–Muzha Intersection
+-2125_5267,文山區,Wenshan District,秀明路二段7巷口,"Entrance of Ln. 7, Sec. 2, Xiuming Rd."
+-2124_5267,文山區,Wenshan District,臺北市立動物園（西側）,Taipei Zoo (West Side)
+-2123_5267,文山區,Wenshan District,臺北市立動物園（東側）,Taipei Zoo (East Side)
+-2122_5267,文山區,Wenshan District,新光路74巷與新光路二段74巷口,"Ln. 74, Xinguang Rd. & Lane 74, Xinguang Road Section 2"
+-2133_5268,文山區,Wenshan District,堤外道路,Diwaidao Rd.
+-2132_5268,文山區,Wenshan District,羅斯福景福街口,Roosevelt–Jingfu St. Intersection
+-2131_5268,文山區,Wenshan District,興隆景興路口,Xinglong–Jingxing Intersection
+-2130_5268,文山區,Wenshan District,懷恩隧道辛亥路口（衛理平安堂）,Huaien Tunnel–Xinhai Intersection (Weilipingantang)
+-2129_5268,文山區,Wenshan District,捷運萬芳醫院站,MRT Wanfang Hospital Station
+-2128_5268,文山區,Wenshan District,興隆萬芳路口,Xinglong–Wanfang Intersection
+-2127_5268,文山區,Wenshan District,萬芳萬和街口,Wanfang–Wanhe St. Intersection
+-2126_5268,文山區,Wenshan District,和平木柵路口,Heping–Muzha Intersection
+-2125_5268,文山區,Wenshan District,捷運動物園站,MRT Taipei Zoo Station
+-2124_5268,文山區,Wenshan District,新光路二段（臺北市立動物園）,"Section 2, Xinguang Road (Taipei Zoo)"
+-2123_5268,文山區,Wenshan District,新光路二段74巷口,"Entrance of Lane 74, Xinguang Road Section 2"
+-2122_5268,文山區,Wenshan District,新光路二段（魚衡仔福德宮）,"Section 2, Xinguang Road (Yuhengzaifudegong)"
+-2133_5269,文山區,Wenshan District,溪洲汀州路口,Xizhou–Tingzhou Intersection
+-2132_5269,文山區,Wenshan District,興隆景明街口,Xinglong–Jingming St. Intersection
+-2131_5269,文山區,Wenshan District,興順景豐街口,XinShen–JingFeng St. Intersection
+-2130_5269,文山區,Wenshan District,興隆福興路口,Xinglong–Fuxing Intersection
+-2129_5269,文山區,Wenshan District,萬美興德路口,Wanmei–Xingde Intersection
+-2128_5269,文山區,Wenshan District,萬美萬和街口,Wanmei–Wanhe St. Intersection
+-2127_5269,文山區,Wenshan District,和平萬美街口,Heping–Wanmei St. Intersection
+-2126_5269,文山區,Wenshan District,信義快速道路,Xinyi Expressway
+-2125_5269,文山區,Wenshan District,新光萬福橋口,Xinguang–Xinguang Intersection
+-2124_5269,文山區,Wenshan District,木柵路五段,Muzha Road Section 5
+-2123_5269,文山區,Wenshan District,木柵文和橋口,Muzha–Wenheqiao Intersection
+-2134_5270,文山區,Wenshan District,基隆路高架道福和橋口,Keelung  Elevated–Fuhe Bridge Intersection
+-2133_5270,文山區,Wenshan District,羅斯福羅斯福路大客車專用道口,"Roosevelt–Bus Exclusive Lane, Roosevelt Intersection"
+-2132_5270,文山區,Wenshan District,萬盛街166巷口,"Entrance of Lame 166, Wansheng Street"
+-2131_5270,文山區,Wenshan District,福興路106巷28弄口,"Entrance of Aly. 28, Ln. 106, Fuxing Rd."
+-2130_5270,文山區,Wenshan District,辛亥辛亥隧道口（福德祠）,Xinhai–Xinhai Tunnel Intersection (Fudeci)
+-2129_5270,文山區,Wenshan District,辛亥路四段21巷與辛亥路四段77巷92弄口,"Lane 21, Section 4, Xinhai Road & Alley 92, Lane 77, Section 4, Xinhai Road"
+-2128_5270,文山區,Wenshan District,和平莊敬隧道口,Heping–Zhuangjing Tunnel Intersection
+-2127_5270,文山區,Wenshan District,木柵路四段159巷,"Ln. 159, Sec. 4, Mushan Rd."
+-2126_5270,文山區,Wenshan District,信義快速道文山隧道口（灰窯坑山）,Xinyi Expressway–Wenshan Tunnel Intersection (Huiyaokengshan)
+-2125_5270,文山區,Wenshan District,木柵路五段43巷,"Ln. 43, Sec. 5, Mushan Rd."
+-2124_5270,文山區,Wenshan District,福德坑環保復育公園（西南側）,Fudekeng Eco-park (Southwest Side)
+-2141_5271,萬華區,Wanhua District,華中橋,Huazhong Bridge
+-2140_5271,萬華區,Wanhua District,環河西路二段,"Section 2, Huanhe West Road"
+-2135_5271,中正區,Zhongzheng District,永福橋思源街口,Yongfu Bridge–Siyuan St. Intersection
+-2134_5271,中正區,Zhongzheng District,羅斯福羅斯福路大客車專用道口（基隆路高架道路）,"Roosevelt–Bus Exclusive Lane, Roosevelt Intersection (Keelung Road Elevated Road)"
+-2133_5271,大安區,Daan District,基隆路四段41巷68弄與羅斯福路四段113巷口,"Alley 68, Lane 41, Section 4, Keelung Road & Lane 113, Section 4, Roosevelt Road"
+-2132_5271,大安區,Daan District,芳蘭長興街口,Fanglan–Changxing St. Intersection
+-2131_5271,大安區,Daan District,辛亥辛亥隧道口（福州山公園）,Xinhai–Xinhai Tunnel Intersection (Fujhoushan Park)
+-2130_5271,大安區,Daan District,和平東路三段606巷與和平東路三段632巷口,"Ln. 606, Sec. 3, Heping E. Rd. & Ln. 632, Sec. 3, Heping E. Rd."
+-2129_5271,信義區,Xinyi District,和平東路三段636巷口,"Entrance of Lane 636, Heping East Road Section 3"
+-2128_5271,信義區,Xinyi District,崇德街與木柵路四段159巷口,"Chongde Street & Ln. 159, Sec. 4, Mushan Rd."
+-2127_5271,文山區,Wenshan District,研究院路與木柵路四段159巷口,"Academia Road Section 4 & Ln. 159, Sec. 4, Mushan Rd."
+-2126_5271,文山區,Wenshan District,文山隧道（溪頭山）,Wenshan Tunnel (Xitoushan)
+-2125_5271,文山區,Wenshan District,西寒寺,Xihansi
+-2124_5271,文山區,Wenshan District,福德坑環保復育公園（東北側）,Fudekeng Eco-park (Northeast Side)
+-2142_5272,萬華區,Wanhua District,水源快速道路,Shuiyuan Expressway
+-2141_5272,萬華區,Wanhua District,華中橋萬大路口,Huazhong Bridge–Wanda Intersection
+-2140_5272,萬華區,Wanhua District,水源路213巷口,"Entrance of Ln. 213, Shuiyuan Rd."
+-2136_5272,中正區,Zhongzheng District,汀州辛亥路口,Tingzhou–Xinhai Intersection
+-2135_5272,大安區,Daan District,羅斯福路公車專用道羅斯福路大客車專用道口,"Bus Exclusive Lane, Roosevelt–Bus Exclusive Lane, Roosevelt Intersection"
+-2134_5272,大安區,Daan District,椰林小椰林道口,Royal Palm–Palm Avene Intersection
+-2133_5272,大安區,Daan District,基隆長興街口,Keelung–Changxing St. Intersection
+-2132_5272,大安區,Daan District,辛亥辛亥路車行地下道口,Xinhai–Xinhai  Underground Tunnel Intersection
+-2131_5272,大安區,Daan District,臥龍富陽街口,Wolong–Fuyang St. Intersection
+-2130_5272,信義區,Xinyi District,和平臥龍街口,Heping–Wolong St. Intersection
+-2129_5272,信義區,Xinyi District,吳興街600巷與松仁路308巷口,"Lane 600, Wuxing Street & Ln. 308, Songren Rd."
+-2128_5272,信義區,Xinyi District,瑞雲紫雲街口,Ruiyun–Ziyun St. Intersection
+-2127_5272,信義區,Xinyi District,文山隧道（妙高台）,Wenshan Tunnel (Miaogaotai)
+-2126_5272,南港區,Nangang District,研究院路四段（坑頭福德宮）,Academia Road Section 4 (Kengtoufudegong)
+-2125_5272,南港區,Nangang District,下寮橋研究院路口,Xialiaoqiao–Academia Intersection
+-2124_5272,南港區,Nangang District,倒照湖山,Daozhaohushan
+-2142_5273,萬華區,Wanhua District,環河德昌街口,Huanhe–Dechang St. Intersection
+-2141_5273,萬華區,Wanhua District,萬大東園街口,Wanda–Dongyuan St. Intersection
+-2140_5273,萬華區,Wanhua District,水源青年路口,Shuiyuan–Qingnian Intersection
+-2139_5273,萬華區,Wanhua District,水源中華路口,Shuiyuan–Zhonghua Intersection
+-2138_5273,中正區,Zhongzheng District,水源快速道水源車行地下道口,Shuiyuan Expressway–Shuiyuan Motor Tunnel Intersection
+-2137_5273,中正區,Zhongzheng District,水源快速道師大路口,Shueiyuan Expressway–Shida Intersection
+-2136_5273,大安區,Daan District,羅斯福師大路口,Roosevelt–Shida Intersection
+-2135_5273,大安區,Daan District,辛亥新生路口,Xinhai–Xinsheng Intersection
+-2134_5273,大安區,Daan District,辛亥復興路口,Xinhai–Fuxing Intersection
+-2133_5273,大安區,Daan District,基隆敦化路口,Keelung–Dunhua Intersection
+-2132_5273,大安區,Daan District,和平信安街口,Heping–Xin'an St. Intersection
+-2131_5273,信義區,Xinyi District,和平富陽街口,Heping–Fuyang St. Intersection
+-2130_5273,信義區,Xinyi District,吳興街432巷與吳興街524巷口,"Ln. 432, Wuxing St. & Ln. 524, Wuxing St."
+-2129_5273,信義區,Xinyi District,松仁吳興街口,Songren–Wuxing St. Intersection
+-2128_5273,信義區,Xinyi District,信義快速道文山隧道口（聖天宮）,Xinyi Expressway–Wenshan Tunnel Intersection (Shengtiangong)
+-2127_5273,信義區,Xinyi District,信義路五段150巷,"Ln. 150, Sec. 5, Xinyi Rd."
+-2126_5273,南港區,Nangang District,南港聖德宮,Nangangshengdegong
+-2125_5273,南港區,Nangang District,研究院路四段（麗山農民廣場）,Academia Road Section 4 (Lishannongminguangchang)
+-2124_5273,南港區,Nangang District,尖頭山附近,Jiantoushan Vicinity
+-2123_5273,南港區,Nangang District,三腳木山西峰,Sanjiaomushanxifeng
+-2122_5273,南港區,Nangang District,南深路50巷,"Ln. 50, Nanshen Rd."
+-2121_5273,南港區,Nangang District,南深路70巷,"Ln. 70, Nanshen Rd."
+-2120_5273,南港區,Nangang District,南深路70巷口,"Entrance of Ln. 70, Nanshen Rd."
+-2143_5274,萬華區,Wanhua District,艋舺環河路口,Bangka–Huanhe Intersection
+-2142_5274,萬華區,Wanhua District,西園東園街口,Xiyuan–Dongyuan St. Intersection
+-2141_5274,萬華區,Wanhua District,萬大雙和街口,Wanda–Shuanghe St. Intersection
+-2140_5274,中正區,Zhongzheng District,中華南海路口,Zhonghua–Nanhai Intersection
+-2139_5274,中正區,Zhongzheng District,和平重慶路口,Heping–Chongqing Intersection
+-2138_5274,中正區,Zhongzheng District,羅斯福和平路口,Roosevelt–Heping Intersection
+-2137_5274,大安區,Daan District,和平金山路口,Heping–Jinshan Intersection
+-2136_5274,大安區,Daan District,和平青田街口,Heping–Qingtian St. Intersection
+-2135_5274,大安區,Daan District,和平建國路口,Heping–Jianguo Intersection
+-2134_5274,大安區,Daan District,和平復興路口,Heping–Fuxing Intersection
+-2133_5274,大安區,Daan District,樂利通化街口,Lèlì–Tonghua St. Intersection
+-2132_5274,信義區,Xinyi District,崇德信安街口,Chongde–Xin'an St. Intersection
+-2131_5274,信義區,Xinyi District,吳興街220巷與吳興街225巷口,"Lane 220, Wuxing Street & Lane 225, Wuxing Street"
+-2130_5274,信義區,Xinyi District,松仁莊敬路口,Songren–Zhuangjing Intersection
+-2129_5274,信義區,Xinyi District,象山隧道,Xiangshan Tunnel
+-2128_5274,信義區,Xinyi District,松山路,Songshan Road
+-2127_5274,信義區,Xinyi District,南港山峭壁攀岩線橫向步道,Nangang Shan Hiking Trail
+-2126_5274,南港區,Nangang District,南港山步道附近,Nangangshan Hiking Trail Vicinity
+-2125_5274,南港區,Nangang District,研究院麗山橋口,Academia–Lishan Bridge Intersection
+-2124_5274,南港區,Nangang District,守信橋研究院路口,Shouxinqiao–Academia Intersection
+-2123_5274,南港區,Nangang District,研究院路三段附近,Academia Road Section 3 Vicinity
+-2122_5274,南港區,Nangang District,四分子山附近,Sifenzishan Vicinity
+-2121_5274,南港區,Nangang District,南深路（山水綠生態公園・東南側）,"Nanshen Road (Shanshuilvshengtaigongyuan, Southeast Side)"
+-2120_5274,南港區,Nangang District,山水綠生態公園,Shanshuilvshengtaigongyuan
+-2119_5274,南港區,Nangang District,護國九天宮忠孝堂,Huguojiutiangongzhongxiaotang
+-2118_5274,南港區,Nangang District,土庫岳東峰附近,Tukuyuedongfeng Vicinity
+-2117_5274,南港區,Nangang District,舊莊街與汐碇路436巷口,"Section 2, Jiuzhuang Street & Ln. 436, Xiding Rd."
+-2116_5274,南港區,Nangang District,舊莊街二段,"Section 2, Jiuzhuang Street"
+-2115_5274,南港區,Nangang District,舊莊街二段（桂花親水步道）,"Section 2, Jiuzhuang Street (Guihua Waterside Trail)"
+-2114_5274,南港區,Nangang District,舊莊街二段（示範廠場環山步道）,"Section 2, Jiuzhuang Street (Shifanchangchanghuanshanbudao)"
+-2144_5275,萬華區,Wanhua District,環河西藏路口,Huanhe–Xizang Intersection
+-2143_5275,萬華區,Wanhua District,艋舺華翠大橋口,Bangka–Huacui Bridge Intersection
+-2142_5275,萬華區,Wanhua District,艋舺萬大路口,Bangka–Wanda Intersection
+-2141_5275,中正區,Zhongzheng District,和平中華路口,Heping–Zhonghua Intersection
+-2140_5275,中正區,Zhongzheng District,和平南海路口,Heping–Nanhai Intersection
+-2139_5275,中正區,Zhongzheng District,羅斯福路公車專用道羅斯福路口,"Bus Exclusive Lane, Roosevelt–Roosevelt Intersection"
+-2138_5275,大安區,Daan District,愛國杭州路口,Aiguo–Hangzhou Intersection
+-2137_5275,大安區,Daan District,金華麗水街口,Jinhua–Lishui St. Intersection
+-2136_5275,大安區,Daan District,新生金華街口,Xinsheng–Jinhua St. Intersection
+-2135_5275,大安區,Daan District,信義復興路口,Xinyi–Fuxing Intersection
+-2134_5275,大安區,Daan District,信義敦化路口,Xinyi–Dunhua Intersection
+-2133_5275,大安區,Daan District,信義安和路口,Xinyi–Anhe Intersection
+-2132_5275,信義區,Xinyi District,信義基隆路口,Xinyi–Keelung Intersection
+-2131_5275,信義區,Xinyi District,信義松智路口,Xinyi–Songzhi Intersection
+-2130_5275,信義區,Xinyi District,信義快速道象山隧道口,XinYi Expressway–Xiangshan Tunnel Intersection
+-2129_5275,信義區,Xinyi District,松山路650巷口,"Entrance of Ln. 650, Songshan Rd."
+-2128_5275,信義區,Xinyi District,松山路 (單號),Songshanlu (danhao)
+-2127_5275,信義區,Xinyi District,黃蟬園,Huangchanyuan
+-2126_5275,南港區,Nangang District,麗山橋口步道,Lishan Bridge Trail
+-2125_5275,南港區,Nangang District,中華技術學院步道（西南側）,China University of Science and Technology Trail (Southwest Side)
+-2124_5275,南港區,Nangang District,研究院路三段（中華科技大學）,Academia Road Section 3 (China University of Science and Technology)
+-2123_5275,南港區,Nangang District,研究院路三段（新光麗山）,Academia Road Section 3 (Xinguanglishan)
+-2122_5275,南港區,Nangang District,南深路（山水綠生態公園・西北側）,"Nanshen Road (Shanshuilvshengtaigongyuan, Northwest Side)"
+-2121_5275,南港區,Nangang District,南深路31巷口,"Entrance of Ln. 31, Nanshen Rd."
+-2120_5275,南港區,Nangang District,舊莊街二段200巷,"Ln. 200, Sec. 2, Jiuzhuang St."
+-2119_5275,南港區,Nangang District,舊莊街與汐碇路380巷口,"Section 2, Jiuzhuang Street & Ln. 380, Xiding Rd."
+-2144_5276,萬華區,Wanhua District,和平華江橋口,Heping–Huajiang Bridge Intersection
+-2143_5276,萬華區,Wanhua District,和平環河路口,Heping–Huanhe Intersection
+-2142_5276,萬華區,Wanhua District,和平康定路口,Heping–Kangding Intersection
+-2141_5276,中正區,Zhongzheng District,中華愛國路口,Zhonghua–Aiguo Intersection
+-2140_5276,中正區,Zhongzheng District,愛國重慶路口,Aiguo–Chongqing Intersection
+-2139_5276,中正區,Zhongzheng District,林森林森南路車行地下道口,Linsen–Linsen  Motor Tunnel Intersection
+-2138_5276,中正區,Zhongzheng District,信義杭州路口,Xinyi–Hangzhou Intersection
+-2137_5276,中正區,Zhongzheng District,仁愛新生路口,Ren’ai–Xinsheng Intersection
+-2136_5276,大安區,Daan District,仁愛建國路口,Ren’ai–Jianguo Intersection
+-2135_5276,大安區,Daan District,仁愛復興路口,Ren’ai–Fuxing Intersection
+-2134_5276,大安區,Daan District,仁愛敦南圓環敦化路口,Ren'ai Dunhua Roundabout–Dunhua Intersection
+-2133_5276,大安區,Daan District,仁愛光復路口,Ren'ai–Guangfu Intersection
+-2132_5276,信義區,Xinyi District,松壽基隆路口,Songshou–Keelung Intersection
+-2131_5276,信義區,Xinyi District,松壽松仁路口,Songshou–Songren Intersection
+-2130_5276,信義區,Xinyi District,信義松德路口,Xinyi–Songde Intersection
+-2129_5276,信義區,Xinyi District,信義松山路口,Xinyi–Songshan Intersection
+-2128_5276,信義區,Xinyi District,福德街268巷口,"Entrance of Ln. 268, Fude St."
+-2127_5276,南港區,Nangang District,成福路269巷口,"Entrance of Ln. 269, Chengfu Rd."
+-2126_5276,南港區,Nangang District,四分里山,Sifenlishan
+-2125_5276,南港區,Nangang District,中華技術學院步道（東北側）,China University of Science and Technology Trail (Northeast Side)
+-2124_5276,南港區,Nangang District,研究院雄獅橋口,Academia–Xiongshiqiao Intersection
+-2123_5276,南港區,Nangang District,研究院路三段（九如綠地）,Academia Road Section 3 (Jiurulvdi)
+-2122_5276,南港區,Nangang District,東勢舊莊街口,Dongshi–Jiuzhuang St. Intersection
+-2121_5276,南港區,Nangang District,舊莊南勢街口,Jiuzhuang–Nanshi St. Intersection
+-2144_5277,萬華區,Wanhua District,台北市野雁保護區,Taibeishiyeyanbaohuqu
+-2143_5277,萬華區,Wanhua District,環河長沙街口,Huanhe–Changsha St. Intersection
+-2142_5277,萬華區,Wanhua District,成都西寧路口,Chengdu–Xining Intersection
+-2141_5277,中正區,Zhongzheng District,寶慶博愛路口,Baoqing–Bo’ai Intersection
+-2140_5277,中正區,Zhongzheng District,東門圓環中山路口,Dongmenyuanhuan–Zhongshan Intersection
+-2139_5277,中正區,Zhongzheng District,濟南林森路口,Jinan–Linsen Intersection
+-2138_5277,中正區,Zhongzheng District,新生高架道金山路口,Xinsheng Expressway–Jinshan Intersection
+-2137_5277,大安區,Daan District,忠孝建國路口,Zhongxiao–Jianguo Intersection
+-2136_5277,大安區,Daan District,忠孝安東街口,Zhongxiao–Andong St. Intersection
+-2135_5277,大安區,Daan District,忠孝敦化路口,Zhongxiao–Dunhua Intersection
+-2134_5277,大安區,Daan District,忠孝延吉街口,Zhongxiao–Yanji St. Intersection
+-2133_5277,信義區,Xinyi District,忠孝光復路口,Zhongxiao–Guangfu Intersection
+-2132_5277,信義區,Xinyi District,忠孝基隆路口,Zhongxiao–Keelung Intersection
+-2131_5277,信義區,Xinyi District,忠孝松信路口,Zhongxiao–Songxin Intersection
+-2130_5277,信義區,Xinyi District,忠孝松山路口,Zhongxiao–Songshan Intersection
+-2129_5277,信義區,Xinyi District,福德中坡路口,Fude–Zhongpo Intersection
+-2128_5277,南港區,Nangang District,成福福德街口,Chengfu–Fude St. Intersection
+-2127_5277,南港區,Nangang District,東新街170巷與福德街373巷口,"Lane 170, Dongxin Street & Lane 373, Fude Street"
+-2126_5277,南港區,Nangang District,四分里山東峰附近,Sifenlishandongfeng Vicinity
+-2125_5277,南港區,Nangang District,茅草埔山北峰,Maocaopushanbeifeng
+-2124_5277,南港區,Nangang District,時光的斷章,Shiguangdeduanzhang
+-2123_5277,南港區,Nangang District,宜興橋宜興街口,Yixingqiao–Yixing St. Intersection
+-2143_5278,萬華區,Wanhua District,環河康定路口,Huanhe–Kangding Intersection
+-2142_5278,萬華區,Wanhua District,中華右轉專用口,Zhonghua–Youzhuanzhuanyong Intersection
+-2141_5278,中正區,Zhongzheng District,忠孝重慶路口,Zhongxiao–Chongqing Intersection
+-2140_5278,中正區,Zhongzheng District,忠孝忠孝西路地下道口,Zhongxiao–Zhongxiao  Tunnel Intersection
+-2139_5278,中正區,Zhongzheng District,忠孝杭州路口,Zhongxiao–Hangzhou Intersection
+-2138_5278,中山區,Zhongshan District,新生松江路口,Xinsheng–Songjiang Intersection
+-2137_5278,中山區,Zhongshan District,八德建國路口,Bade–Jianguo Intersection
+-2136_5278,松山區,Songshan District,復興北路與復興南路口,"Fuxing North Road & Section 1, Fuxing South Road"
+-2135_5278,松山區,Songshan District,敦化市民大道口,Dunhua–Civic Blvd. Intersection
+-2134_5278,松山區,Songshan District,光復市民大道口,Guangfu–Civic Blvd. Intersection
+-2133_5278,信義區,Xinyi District,市民東寧路口,Civic–Dongning Intersection
+-2132_5278,信義區,Xinyi District,基隆東興路口,Keelung–Dongxin Intersection
+-2131_5278,信義區,Xinyi District,永吉松信路口,Yongji–Songxin Intersection
+-2130_5278,信義區,Xinyi District,忠孝中坡路口,Zhongxiao–Zhongpo Intersection
+-2129_5278,南港區,Nangang District,東新同德路口,Dongxin–Tongde Intersection
+-2128_5278,南港區,Nangang District,東新街170巷口,"Entrance of Lane 170, Dongxin Street"
+-2127_5278,南港區,Nangang District,新庄仔埤,Xinzhuangzaipi
+-2126_5278,南港區,Nangang District,生態解說專用步道附近,Shengtaijieshuozhuanyongbudao Vicinity
+-2125_5278,南港區,Nangang District,研究院路二段70巷,"Lane 70, Academia Road Section 2"
+-2124_5278,南港區,Nangang District,研究院福山街口,Academia–Fushan St. Intersection
+-2143_5279,大同區,Datong District,市民大道高架道忠孝橋口,Civic  Expressway–Zhongxiao Bridge Intersection
+-2142_5279,大同區,Datong District,重慶鄭州路口,Chongqing–Zhengzhou Intersection
+-2141_5279,大同區,Datong District,承德長安路口,Chengde–Chang’an Intersection
+-2140_5279,中山區,Zhongshan District,中山南京路口,Zhongshan–Nanjing Intersection
+-2139_5279,中山區,Zhongshan District,南京吉林路口,Nanjing–Jilin Intersection
+-2138_5279,中山區,Zhongshan District,南京建國路口,Nanjing–Jianguo Intersection
+-2137_5279,中山區,Zhongshan District,南京龍江路口,Nanjing–Longjiang Intersection
+-2136_5279,松山區,Songshan District,南京敦化路口,Nanjing–Dunhua Intersection
+-2135_5279,松山區,Songshan District,南京健康路口,Nanjing–Jiankang Intersection
+-2134_5279,松山區,Songshan District,南京光復路口,Nanjing–Guangfu Intersection
+-2133_5279,松山區,Songshan District,南京麥帥一橋口,Nanjing–MacArthur 1st Bridge Intersection
+-2132_5279,松山區,Songshan District,正氣橋麥帥一橋口,MacArthur 1st Bridge–MacArthur 1st Bridge Intersection
+-2131_5279,松山區,Songshan District,八德松山路口,Bade–Songshan Intersection
+-2130_5279,南港區,Nangang District,八德南港路口,Bade–Nangang Intersection
+-2129_5279,南港區,Nangang District,忠孝東路六段269巷口,"Entrance of Ln. 269, Sec. 6, Zhongxiao E. Rd."
+-2128_5279,南港區,Nangang District,忠孝向陽路口,Zhongxiao–Xiangyang Intersection
+-2127_5279,南港區,Nangang District,忠孝東路七段265巷口,"Entrance of Lane 265, Zhongxiao East Road Section 7"
+-2126_5279,南港區,Nangang District,忠孝生技路口,Zhongxiao–Shengji Intersection
+-2125_5279,南港區,Nangang District,生技生技隧道口,Shengji–Shengji Tunnel Intersection
+-2143_5280,大同區,Datong District,環河快速道環河路口,Huanhe Expressway–Huanhe Intersection
+-2142_5280,大同區,Datong District,南京重慶路口,Nanjing–Chongqing Intersection
+-2141_5280,中山區,Zhongshan District,中山長春路口,Zhongshan–Changchun Intersection
+-2140_5280,中山區,Zhongshan District,長春林森路口,Changchun–Linsen Intersection
+-2139_5280,中山區,Zhongshan District,松江長春路口,Songjiang–Changchun Intersection
+-2138_5280,中山區,Zhongshan District,長春建國路口,Changchun–Jianguo Intersection
+-2137_5280,松山區,Songshan District,復興長春路口,Fuxing–Changchun Intersection
+-2136_5280,松山區,Songshan District,敦化長春路口,Dunhua–Changchun Intersection
+-2135_5280,松山區,Songshan District,健康光復路口,Jiankang–Guangfu Intersection
+-2134_5280,松山區,Songshan District,健康三民路口,Jiankang–Sanmin Intersection
+-2133_5280,松山區,Songshan District,塔悠健康路口,Tayou–Jiankang Intersection
+-2132_5280,內湖區,Neihu District,環東麥帥一橋口,Huandong–MacArthur 1st Bridge Intersection
+-2131_5280,內湖區,Neihu District,成美橋新明路口,Chengmei Bridge–XinMing Intersection
+-2130_5280,南港區,Nangang District,南港路三段190巷口,"Entrance of Lane 190, Nangang Road Section 3"
+-2129_5280,南港區,Nangang District,向陽成功橋口,XiangYang–Chengong Bridge Intersection
+-2128_5280,南港區,Nangang District,南港興南街口,Nangang–XingNan St. Intersection
+-2127_5280,南港區,Nangang District,南港興華路口,Nangang–XingHua Intersection
+-2126_5280,南港區,Nangang District,南港惠民街口,Nangang–HuiMin St. Intersection
+-2125_5280,南港區,Nangang District,南港研究院路口,Nangang–Academia Intersection
+-2143_5281,大同區,Datong District,重慶涼州街口,Chongqing–Liangzhou St. Intersection
+-2142_5281,大同區,Datong District,承德錦西街口,Chengde–Jinxi St. Intersection
+-2141_5281,中山區,Zhongshan District,中山錦州街口,Zhongshan–Jinzhou St. Intersection
+-2140_5281,中山區,Zhongshan District,錦州橋錦州街口,Jinzhouqiao–Jinzhou St. Intersection
+-2139_5281,中山區,Zhongshan District,松江錦州街口,Songjiang–Jinzhou St. Intersection
+-2138_5281,中山區,Zhongshan District,錦州龍江路口,Jinzhou–Longjiang Intersection
+-2137_5281,松山區,Songshan District,敦化民生路口,Dunhua–Minsheng Intersection
+-2136_5281,松山區,Songshan District,光復富錦街口,Guangfu–Fujin St. Intersection
+-2135_5281,松山區,Songshan District,民生新中街口,Minsheng–Xinzhong St. Intersection
+-2134_5281,松山區,Songshan District,民生民生圓環口,Minsheng–Minsheng Roundabout Intersection
+-2133_5281,內湖區,Neihu District,新湖二堤頂大道口,Xinhu 2nd–Tiding BoulevaRoad Blvd. Intersection
+-2132_5281,內湖區,Neihu District,舊宗新湖二路口,Jiuzong–Xinhu 2nd Intersection
+-2131_5281,內湖區,Neihu District,行善行愛路口,Xingshan–Xing'ai Intersection
+-2130_5281,內湖區,Neihu District,成功橋成功路口,Chengong Bridge–Chenggong Intersection
+-2129_5281,內湖區,Neihu District,潭美安美街口（環東大道・基隆河）,"Tanmei–AnMei St. Intersection (Huandong Boulevard, Jilonghe)"
+-2128_5281,內湖區,Neihu District,潭美安美街口（環東大道・南湖右岸河濱公園）,"Tanmei–AnMei St. Intersection (Huandong Boulevard, Nanhuyouanhebingongyuan)"
+-2127_5281,南港區,Nangang District,重陽興中路口,Chongyang–XingZhong Intersection
+-2126_5281,南港區,Nangang District,三重經貿二路口,Sanchong–Jingmao 2nd Intersection
+-2125_5281,南港區,Nangang District,經貿一路與經貿二路105巷口,"JingMao 1st Road & Lane 105, JingMao 2nd Road"
+-2144_5282,大同區,Datong District,環河昌吉街口,Huanhe–Changji St. Intersection
+-2143_5282,大同區,Datong District,重慶民權路口,Chongqing–Minquan Intersection
+-2142_5282,中山區,Zhongshan District,中山農安街口,Zhongshan–Nong'an St. Intersection
+-2141_5282,中山區,Zhongshan District,民權林森路口,Minquan–Linsen Intersection
+-2140_5282,中山區,Zhongshan District,松江農安街口,Songjiang–Nongan St. Intersection
+-2139_5282,中山區,Zhongshan District,建國五常街口,Jianguo–Wuchang St. Intersection
+-2138_5282,松山區,Songshan District,復興民族路口,Fuxing–Minzu Intersection
+-2137_5282,松山區,Songshan District,捷運松山機場站,MRT Songshan Airport Station
+-2136_5282,松山區,Songshan District,民權東路四段,"Section 4, Minquan East Road"
+-2135_5282,松山區,Songshan District,民權三民路口,Minquan–Sanmin Intersection
+-2134_5282,松山區,Songshan District,塔悠民權路口,Tayou–Minquan Intersection
+-2133_5282,內湖區,Neihu District,堤頂民權路口,Tiding BoulevaRoad–Minquan Intersection
+-2132_5282,內湖區,Neihu District,新湖二行愛路口,Xinhu 2nd–Xing'ai Intersection
+-2131_5282,內湖區,Neihu District,新湖二行善路口,Xinhu 2nd–Xingshan Intersection
+-2130_5282,內湖區,Neihu District,成功石潭路口,Chenggong–Shitan Intersection
+-2129_5282,內湖區,Neihu District,安康永保街口（游美公園）,AnKang–Yongbao St. Intersection (Youmeigongyuan)
+-2128_5282,內湖區,Neihu District,安康永保街口（葫蘆洲運動公園）,Ankang–Yongbao St. Intersection (Huluzhouyundonggongyuan)
+-2127_5282,內湖區,Neihu District,康寧安康路口,Kangning–AnKang Intersection
+-2126_5282,內湖區,Neihu District,經貿一港東街口,JingMao 1st–Gangdong St. Intersection
+-2144_5283,大同區,Datong District,民族延平路口,Minzu–Yanping Intersection
+-2143_5283,大同區,Datong District,承德民族路口,Chengde–Minzu Intersection
+-2142_5283,中山區,Zhongshan District,中山民族路口,Zhongshan–Minzu Intersection
+-2141_5283,中山區,Zhongshan District,民族吉林路口,Minzu–Jilin Intersection
+-2140_5283,中山區,Zhongshan District,松江建國路口,Songjiang–Jianguo Intersection
+-2139_5283,中山區,Zhongshan District,民族龍江路口,Minzu–Longjiang Intersection
+-2138_5283,松山區,Songshan District,濱江跨越橋濱江街口,Binjiangkuayueqiao–Binjiang St. Intersection
+-2137_5283,松山區,Songshan District,濱江街,Binjiang Street
+-2136_5283,松山區,Songshan District,濱江街（迎風河濱公園）,Binjiang Street (Yingfeng Riverside Park)
+-2135_5283,松山區,Songshan District,撫遠濱江街口,Fuyuan–Binjiang St. Intersection
+-2134_5283,內湖區,Neihu District,堤頂大道一段,"Section 1, Tiding BoulevaRoad"
+-2133_5283,內湖區,Neihu District,民權大橋民權路口,Minquan Bridge–Minquan Intersection
+-2132_5283,內湖區,Neihu District,民權瑞光路口,Minquan–Ruiguang Intersection
+-2131_5283,內湖區,Neihu District,民權成功路口,Minquan–Chenggong Intersection
+-2130_5283,內湖區,Neihu District,民權東路六段206巷口,"Entrance of Lane 206, Minquan East Road Section 6"
+-2129_5283,內湖區,Neihu District,民權民權隧道口,Minquan–Minquan Tunnel Intersection
+-2128_5283,內湖區,Neihu District,民權東路六段280巷155弄與康寧路三段56巷口,"Aly. 155, Ln. 280, Sec. 6, Minquan E. Rd. & Ln. 56, Sec. 3, Kangning Rd."
+-2127_5283,內湖區,Neihu District,康寧東湖路口,Kangning–DongHu Intersection
+-2126_5283,內湖區,Neihu District,康樂康寧街口,Kangle–Kangning St. Intersection
+-2145_5284,大同區,Datong District,環河敦煌路口,Huanhe–Dunhuang Intersection
+-2144_5284,大同區,Datong District,重慶哈密街口,Chongqing–Hami St. Intersection
+-2143_5284,大同區,Datong District,承德橋承德路口,Chengde Bridge–Chengde Intersection
+-2142_5284,中山區,Zhongshan District,新生高架道松江大橋口,Xinsheng Expressway–Songjiang Bridge Intersection
+-2141_5284,中山區,Zhongshan District,松江濱江街口,SongJiang–BinJiang St. Intersection
+-2140_5284,中山區,Zhongshan District,濱江跨越橋濱江街口（大佳河濱公園）,Binjiangkuayueqiao–Binjiang St. Intersection (Dajia Park)
+-2139_5284,中山區,Zhongshan District,大直橋濱江街口,Dazhi Bridge–Binjiang St. Intersection
+-2138_5284,中山區,Zhongshan District,濱江街180巷口,"Entrance of Ln. 180, Binjiang St."
+-2137_5284,松山區,Songshan District,樂群一敬業三路口,Lequn 1st–Jingye 3rd Intersection
+-2136_5284,中山區,Zhongshan District,樂群一基湖路口,Lequn 1st–Jihu Intersection
+-2135_5284,松山區,Songshan District,堤頂大道二段,"Section 2, Tiding Boulevard"
+-2134_5284,內湖區,Neihu District,堤頂港墘路口,Tiding–Gangqian Intersection
+-2133_5284,內湖區,Neihu District,瑞光陽光街口,Ruiguang–Yangguang St. Intersection
+-2132_5284,內湖區,Neihu District,陽光街與成功路二段456巷口,"Yangguang Street & Ln. 456, Sec. 2, Chenggong Rd."
+-2131_5284,內湖區,Neihu District,成功路二段498巷口,"Entrance of Ln. 498, Sec. 2, Chenggong Rd."
+-2130_5284,內湖區,Neihu District,金湖路363巷與民權東路六段191巷口,"Ln. 363, Jinhu Rd. & Ln. 191, Sec. 6, Minquan E. Rd."
+-2129_5284,內湖區,Neihu District,成功民權路口,Chenggong–Minquan Intersection
+-2128_5284,內湖區,Neihu District,康寧路三段75巷24弄與康寧路三段99巷39弄口,"Aly. 24, Ln. 75, Sec. 3, Kangning Rd. & Aly. 39, Ln. 99, Sec. 3, Kangning Rd."
+-2127_5284,內湖區,Neihu District,康忠橋康樂街口,Kangzhongqiao–Kangle St. Intersection
+-2126_5284,內湖區,Neihu District,忠一街與康樂街125巷口,"Zhongyi St. & Ln. 125, Kangle St."
+-2146_5285,士林區,Shilin District,環河北路三段,Huanhe North Road Section 3
+-2145_5285,大同區,Datong District,延平葫蘆街口（重慶北路四段）,Yanping–Hulu St. Intersection (Chongqing North Road Section 4)
+-2144_5285,大同區,Datong District,慶昌橋敦煌路口,Qingchang Bridge–Dunhuang Intersection
+-2143_5285,中山區,Zhongshan District,新生高架道中山路口,Xinsheng Expressway–Zhongshan Intersection
+-2142_5285,中山區,Zhongshan District,北安路（圓山河濱公園）,Bei'an Road (Yuanshanhebingongyuan)
+-2141_5285,中山區,Zhongshan District,北安路（經國七海文化園區）,Bei'an Road (Ching-kuo Chi-hai Cultural Park)
+-2140_5285,中山區,Zhongshan District,北安通北街口,Bei'an–Tongbei St. Intersection
+-2139_5285,中山區,Zhongshan District,北安大直街口,Bei'an–Dazhi St. Intersection
+-2138_5285,中山區,Zhongshan District,樂群二明水路口,Lequn 2nd–Mingshui Intersection
+-2137_5285,中山區,Zhongshan District,樂群二敬業四路口,Lequn 2nd–Jingye 4th Intersection
+-2136_5285,中山區,Zhongshan District,堤頂基湖路口,Tiding–Jihu Intersection
+-2135_5285,內湖區,Neihu District,堤頂樂群一路口,Tiding–Lequn 1st Intersection
+-2134_5285,內湖區,Neihu District,內湖文德路口,Neihu–Wende Intersection
+-2133_5285,內湖區,Neihu District,內湖麗山街口,Neihu–Lishan St. Intersection
+-2132_5285,內湖區,Neihu District,成功星雲街口,Chenggong–Xingyun St. Intersection
+-2131_5285,內湖區,Neihu District,康寧星雲街口,Kangning–Xingyun St. Intersection
+-2130_5285,內湖區,Neihu District,金湖康寧路口,Jinhu–Kangning Intersection
+-2129_5285,內湖區,Neihu District,大湖隧道康湖路口（成功路五段）,"Dahu Tunnel–Kanghu Intersection (Section 5, Chenggong Road)"
+-2128_5285,內湖區,Neihu District,大湖隧道康湖路口,Dahu Tunnel–Kanghu Intersection
+-2127_5285,內湖區,Neihu District,康樂橋康樂隧道口,Kangle Bridge–Kangle Tunnel Intersection
+-2147_5286,士林區,Shilin District,重陽橋,Chongyang Bridge
+-2146_5286,士林區,Shilin District,延平葫蘆街口（環河北路三段）,Yanping–Hulu St. Intersection (Huanhe North Road Section 3)
+-2145_5286,士林區,Shilin District,重慶葫東街口,Chongqing–Hudong St. Intersection
+-2144_5286,士林區,Shilin District,和豐華齡街口,HeFeng–HuaLing St. Intersection
+-2143_5286,士林區,Shilin District,中山劍潭路口,Zhongshan–Jiantan Intersection
+-2142_5286,中山區,Zhongshan District,劍潭山親山步道（西南側）,Jiantanshanqinshanbudao (Southwest Side)
+-2141_5286,中山區,Zhongshan District,通北街65巷口,"Entrance of Ln. 65, Tongbei St."
+-2140_5286,中山區,Zhongshan District,崇實路與大直街62巷5弄口,"Chongshi Road & Aly. 5, Ln. 62, Dazhi St."
+-2139_5286,中山區,Zhongshan District,北安機車專用道口,Bei'an–Jichezhuanyongdao Intersection
+-2138_5286,中山區,Zhongshan District,北安敬業三路口,Bei'an–Jingye 3rd Intersection
+-2137_5286,內湖區,Neihu District,內湖堤頂大道口,Neihu–Tiding Blvd. Intersection
+-2136_5286,內湖區,Neihu District,捷運西湖站,MRT Xihu Station
+-2135_5286,內湖區,Neihu District,港華麗山街口,GangHua–Lishan St. Intersection
+-2134_5286,內湖區,Neihu District,環山港墘路口,HuanShan–Gangqian Intersection
+-2133_5286,內湖區,Neihu District,金龍隧道與內湖路二段179巷口,"Jinlong tunnel & Lane 179, Section 2, Neihu Road"
+-2132_5286,內湖區,Neihu District,金龍內湖路口（成功路四段）,"Jinlong–Neihu Intersection (Section 4, Chenggong Road)"
+-2131_5286,內湖區,Neihu District,金湖星雲街口,Jinhu–Xingyun St. Intersection
+-2130_5286,內湖區,Neihu District,捷運大湖公園站,MRT Dahu Park Station
+-2129_5286,內湖區,Neihu District,大湖橋康湖路口,Dahu Bridge–Kanghu Intersection
+-2128_5286,內湖區,Neihu District,安泰街（明舉山親山步道）,Antai St. (Mingjushanqinshanbudao)
+-2127_5286,內湖區,Neihu District,康樂街,Kangle Street
+-2148_5287,士林區,Shilin District,延平環河路口,Yanping–Huanhe Intersection
+-2147_5287,士林區,Shilin District,延平永平街口,Yanping–Yongping St. Intersection
+-2146_5287,士林區,Shilin District,百齡橋重慶路口,Bai-ling Bridge–Chongqing Intersection
+-2145_5287,士林區,Shilin District,承德福港街口,Chengde–FuGang St. Intersection
+-2144_5287,士林區,Shilin District,承德大南路口,Chengde–DaNan Intersection
+-2143_5287,士林區,Shilin District,文林大北路口,WenLin–DaBei Intersection
+-2142_5287,中山區,Zhongshan District,劍潭山親山步道（東北側）,Jiantanshanqinshanbudao (Northeast Side)
+-2141_5287,中山區,Zhongshan District,劍潭山親山步道附近,Jiantanshanqinshanbudao Vicinity
+-2140_5287,中山區,Zhongshan District,自強隧道（雞南自然步道）,Ziqiang Tunnel (Jinanziranbudao)
+-2139_5287,中山區,Zhongshan District,北安明水路口,Bei'an–Mingshui Intersection
+-2138_5287,內湖區,Neihu District,內湖路一段47巷22弄與文湖街21巷口,"Aly. 22, Ln. 47, Sec. 1, Neihu Rd. & Ln. 21, Wenhu St."
+-2137_5287,內湖區,Neihu District,環山文湖街口,Huanshan–WenHu St. Intersection
+-2136_5287,內湖區,Neihu District,環山路二段50巷14弄與環山路二段50巷12弄口,"Aly. 14, Ln. 50, Sec. 2, Huanshan Rd. & Aly. 12, Ln. 50, Sec. 2, Huanshan Rd."
+-2135_5287,內湖區,Neihu District,環山路二段68巷,"Ln. 68, Sec. 2, Huanshan Rd."
+-2134_5287,內湖區,Neihu District,金龍內湖路口,Jinlong–Neihu Intersection
+-2133_5287,內湖區,Neihu District,金龍金龍隧道口,Jinlong–Jinlongsuidao Intersection
+-2132_5287,內湖區,Neihu District,成功路四段294巷66弄口,"Entrance of Aly. 66, Ln. 294, Sec. 4, Chenggong Rd."
+-2131_5287,內湖區,Neihu District,大湖山莊街219巷口,Entrance of Dahu Shanzhuang Street
+-2130_5287,內湖區,Neihu District,安泰街（荷花池）,Antai St. (Hehuachi)
+-2129_5287,內湖區,Neihu District,安泰街與康樂街238巷口,"Antai St. & Ln. 238, Kangle St."
+-2128_5287,內湖區,Neihu District,明眉橋與康樂街238巷口,"Mingmeiqiao & Ln. 238, Kangle St."
+-2127_5287,內湖區,Neihu District,明山橋康樂街口,Mingshanqiao–Kangle St. Intersection
+-2149_5288,士林區,Shilin District,洲美快速道延平路口,Zhoumei Expressway–Yanping Intersection
+-2148_5288,士林區,Shilin District,通河西倫等街口,Tonghe–Lundeng St. Intersection
+-2147_5288,士林區,Shilin District,通河西街二段108巷口,"Entrance of Alley 108, Tonghe West Street Section 2"
+-2146_5288,士林區,Shilin District,承德百齡橋口,Chengde–Bailing Bridge Intersection
+-2145_5288,士林區,Shilin District,中正基河路口,Zhongzheng–JiHe Intersection
+-2144_5288,士林區,Shilin District,福德中山路口,FuDe–Zhongshan Intersection
+-2143_5288,士林區,Shilin District,福林路100巷55弄口,"Entrance of Alley 55, Lane 100, FuLin Road"
+-2142_5288,士林區,Shilin District,妙侊寺,Miaoguangsi
+-2141_5288,士林區,Shilin District,臨溪路,Linxi Road
+-2140_5288,士林區,Shilin District,自強隧道（文間山步道）,Ziqiang Tunnel (Wenjianshanbudao)
+-2139_5288,內湖區,Neihu District,劍南路（玉府天宮）,Jiannan Road (Yufutiangong)
+-2138_5288,內湖區,Neihu District,內湖路一段91巷,"Ln. 91, Sec. 1, Neihu Rd."
+-2137_5288,內湖區,Neihu District,金面山步道採石場支線,Jinmianshan Hiking Trail
+-2136_5288,內湖區,Neihu District,內湖路三段（金面山步道・東南側）,"Neihu Road Section 3 (Jinmianshanbudao, Southeast Side)"
+-2135_5288,內湖區,Neihu District,內湖路三段（內湖金瑞治水園區）,Neihu Road Section 3 (Neihujinruizhishuiyuanqu)
+-2134_5288,內湖區,Neihu District,碧山路與內湖路三段256巷口,"Bishan Rd. & Ln. 256, Sec. 3, Neihu Rd."
+-2133_5288,內湖區,Neihu District,鯉魚山東峰,Liyushandongfeng
+-2132_5288,內湖區,Neihu District,大湖山莊街243巷（大溝溪溪畔步道）,"Ln. 243, Dahushanzhuang St. (Dagouxixipanbudao)"
+-2131_5288,內湖區,Neihu District,大湖街（牛稠湖山）,Dahu Street (Niuchouhushan)
+-2130_5288,內湖區,Neihu District,康樂街238巷,"Ln. 238, Kangle St."
+-2129_5288,內湖區,Neihu District,康樂街291巷（牛稠尾山東南峰）,"Ln. 291, Kangle St. (Niuchouweishandongnanfeng)"
+-2128_5288,內湖區,Neihu District,康樂街291巷（土地公廟）,"Ln. 291, Kangle St. (Tudigongmiao)"
+-2151_5289,士林區,Shilin District,淡水河口保護區（東南側）,Danshuei River Mangrove Wetland (Southeast Side)
+-2150_5289,士林區,Shilin District,延平北路七段（淡水河口保護區・東南側）,"Section 7, Yanping North Road (Danshuei River Mangrove Wetland, Southeast Side)"
+-2149_5289,士林區,Shilin District,福真河美街口,Fuzhen–Hemei St. Intersection
+-2148_5289,北投區,Beitou District,福真承真街口,Fuzhen–Chengzhen St. Intersection
+-2147_5289,北投區,Beitou District,承德雙溪橋口,Chengde–Shuang-xi Bridge Intersection
+-2146_5289,士林區,Shilin District,士科軟橋街口,Shike–Ruanqiao St. Intersection
+-2145_5289,士林區,Shilin District,士林橋文林路口,Shihlin Bridge–Wenlin Intersection
+-2144_5289,士林區,Shilin District,中山福林橋口（中正路）,Zhongshan–Fu-lin Bridge Intersection (Zhongzheng Road)
+-2143_5289,士林區,Shilin District,復興橋福林路口,Fu-xing Bridge–FuLin Intersection
+-2142_5289,士林區,Shilin District,望星橋至善路口,Wang-xing Bridge–Zhishan Intersection
+-2141_5289,士林區,Shilin District,至善故宮路口,Zhishan–Gugong Intersection
+-2140_5289,士林區,Shilin District,劍南路（鄭成功廟步道）,Jiannan Road (Zhengchenggongmiaobudao)
+-2139_5289,士林區,Shilin District,圓明寺步道,Yuanmingsibudao
+-2138_5289,內湖區,Neihu District,內湖路三段（圓明寺步道）,Neihu Road Section 3 (Yuanmingsibudao)
+-2137_5289,內湖區,Neihu District,內湖路三段（金面山步道・西北側）,"Neihu Road Section 3 (Jinmianshanbudao, Northwest Side)"
+-2136_5289,內湖區,Neihu District,內湖路三段,Neihu Road Section 3
+-2135_5289,內湖區,Neihu District,碧山路（忠勇山親山步道）,Bishan Rd. (Zhongyongshanqinshanbudao)
+-2134_5289,內湖區,Neihu District,碧山路（圓覺寺步道）,Bishan Rd. (Yuanjuesibudao)
+-2133_5289,內湖區,Neihu District,圓覺寺步道,Yuanjuesibudao
+-2132_5289,內湖區,Neihu District,大湖山莊街243巷（牛稠尾山西峰）,"Ln. 243, Dahushanzhuang St. (Niuchouweishanxifeng)"
+-2131_5289,內湖區,Neihu District,康樂街291巷（西側）,"Ln. 291, Kangle St. (West Side)"
+-2130_5289,內湖區,Neihu District,康樂街291巷（東側）,"Ln. 291, Kangle St. (East Side)"
+-2129_5289,內湖區,Neihu District,水尾潭山,Shuiweitanshan
+-2155_5290,士林區,Shilin District,淡水河口保護區（西側・1）,"Danshuei River Mangrove Wetland (West Side, 1)"
+-2154_5290,士林區,Shilin District,淡水河口保護區（西南側）,Danshuei River Mangrove Wetland (Southwest Side)
+-2153_5290,士林區,Shilin District,延平北路八段（淡水河口保護區・西南側）,"Yan-ping North Road Section 8 (Danshuei River Mangrove Wetland, Southwest Side)"
+-2152_5290,士林區,Shilin District,延平北路八段（淡水河口保護區・東南側）,"Yan-ping North Road Section 8 (Danshuei River Mangrove Wetland, Southeast Side)"
+-2151_5290,士林區,Shilin District,延平北路七段（淡水河口保護區・西北側）,"Yan-ping North Road Section 7 (Danshuei River Mangrove Wetland, Northwest Side)"
+-2150_5290,士林區,Shilin District,延平北路七段106巷（淡水河口保護區・東南側）,"Ln. 106, Sec. 7, Yanping N. Rd. (Danshuei River Mangrove Wetland, Southeast Side)"
+-2149_5290,北投區,Beitou District,福國洲美街口,Fuguo–Zhoumei St. Intersection
+-2148_5290,北投區,Beitou District,福國承平路口,Fuguo–Chengping Intersection
+-2147_5290,北投區,Beitou District,文林橋福國路口,Wenlin Bridge–Fuguo Intersection
+-2146_5290,士林區,Shilin District,文林福國路口,WenLin–Fuguo Intersection
+-2145_5290,士林區,Shilin District,中山福林橋口,Zhongshan–Fu-lin Bridge Intersection
+-2144_5290,士林區,Shilin District,雨農橋雨農路口,Yu-nong Bridge–Yunong Intersection
+-2143_5290,士林區,Shilin District,仰德福林路口,Yangde–Fulin Intersection
+-2142_5290,士林區,Shilin District,仰德大道二段（國立故宮博物院）,Yangde Boulevard Section 2 (National Palace Museum)
+-2141_5290,士林區,Shilin District,至善路二段,Zhishan Road Section 2
+-2140_5290,士林區,Shilin District,劍南路 100 巷口,Entrance of Jiannanlu 100 xiang
+-2139_5290,士林區,Shilin District,大崙尾山西峰附近,Dalunweishanxifeng Vicinity
+-2138_5290,士林區,Shilin District,內湖路三段（大崙尾山步道・西側）,"Neihu Road Section 3 (Dalunweishanbudao, West Side)"
+-2137_5290,內湖區,Neihu District,內湖路三段（大崙尾山步道・東側）,"Neihu Road Section 3 (Dalunweishanbudao, East Side)"
+-2136_5290,內湖區,Neihu District,碧山內湖路口,Bishan–Neihu Intersection
+-2135_5290,內湖區,Neihu District,碧山路（夫妻樹）,Bishan Rd. (Couple's Tree)
+-2134_5290,內湖區,Neihu District,碧山路（東林草莓農園）,Bishan Rd. (Donglincaomeinongyuan)
+-2133_5290,內湖區,Neihu District,開眼山步道,Kaiyanshanbudao
+-2132_5290,內湖區,Neihu District,大湖街（五路財神廟）,Dahu Street (Wulucaishenmiao)
+-2131_5290,內湖區,Neihu District,大湖街（大邱田山東峰）,Dahu Street (Daqiutianshandongfeng)
+-2130_5290,內湖區,Neihu District,尤加利橋與八連路二段329巷口,"Youjialiqiao & Ln. 329, Sec. 2, Balian Rd."
+-2156_5291,士林區,Shilin District,淡水河口保護區（西側・2）,"Danshuei River Mangrove Wetland (West Side, 2)"
+-2155_5291,士林區,Shilin District,延平北路九段（淡水河口保護區・西南側）,"Yan-ping North Road Section 9 (Danshuei River Mangrove Wetland, Southwest Side)"
+-2154_5291,士林區,Shilin District,延平北路九段（淡水河口保護區・東側）,"Yan-ping North Road Section 9 (Danshuei River Mangrove Wetland, East Side)"
+-2153_5291,士林區,Shilin District,延平北路八段（淡水河口保護區・北側）,"Yan-ping North Road Section 8 (Danshuei River Mangrove Wetland, North Side)"
+-2152_5291,士林區,Shilin District,淡水河口保護區（東側）,Danshuei River Mangrove Wetland (East Side)
+-2151_5291,士林區,Shilin District,延平北路七段106巷（淡水河口保護區・西側）,"Ln. 106, Sec. 7, Yanping N. Rd. (Danshuei River Mangrove Wetland, West Side)"
+-2150_5291,北投區,Beitou District,洲美快速道路（洲美運動公園）,Zhoumei Expressway (Choumei Sports Park)
+-2149_5291,北投區,Beitou District,洲美運動公園附近,Choumei Sports Park Vicinity
+-2148_5291,北投區,Beitou District,承德北科路口,Chengde–Beike Intersection
+-2147_5291,北投區,Beitou District,文林明德路口,Wenlin–Mingde Intersection
+-2146_5291,士林區,Shilin District,中山德行路口,ZhongShan–Dexing Intersection
+-2145_5291,士林區,Shilin District,德行忠誠路口,Dexing–ZhongCheng Intersection
+-2144_5291,士林區,Shilin District,德行芝玉路口,DeXing–Jhihyu Intersection
+-2143_5291,士林區,Shilin District,德行東路358巷29弄與德行東路358巷口,"Aly. 29, Ln. 358, Dexing E. Rd. & Ln. 358, Dexing E. Rd."
+-2142_5291,士林區,Shilin District,仰德大道二段（福德宮）,Yangde Boulevard Section 2 (Fudegong)
+-2141_5291,士林區,Shilin District,莊頂路80巷與莊項路80巷42弄口,"Ln. 80, Zhuangding Rd. & Aly. 42, Ln. 80, Zhuangxiang Rd."
+-2140_5291,士林區,Shilin District,至善劍南路口,Zhishan–Jiannan Intersection
+-2139_5291,士林區,Shilin District,中社明溪街口,Zhongshe–Mingxi St. Intersection
+-2138_5291,士林區,Shilin District,中社翠山路口,Zhongshe–Cuishan Intersection
+-2137_5291,士林區,Shilin District,碧山路（翠山步道）,Bishan Rd. (Cuishanbudao)
+-2136_5291,內湖區,Neihu District,碧山路（大崙湖）,Bishan Rd. (Dalunhu)
+-2135_5291,內湖區,Neihu District,碧山路44巷口,"Entrance of Ln. 44, Bishan Rd."
+-2134_5291,內湖區,Neihu District,碧山路,Bishan Rd.
+-2133_5291,內湖區,Neihu District,白石湖山東峰,Baishihushandongfeng
+-2132_5291,內湖區,Neihu District,長青大湖街口,Zhangqing–Dahu St. Intersection
+-2157_5292,士林區,Shilin District,成泰龍米路口,Chengtai–Longmi Intersection
+-2156_5292,士林區,Shilin District,延平北路九段（淡水河口保護區・西北側）,"Yan-ping North Road Section 9 (Danshuei River Mangrove Wetland, Northwest Side)"
+-2155_5292,北投區,Beitou District,淡水河口保護區（西北側）,Danshuei River Mangrove Wetland (Northwest Side)
+-2154_5292,北投區,Beitou District,淡水河口保護區（東北側）,Danshuei River Mangrove Wetland (Northeast Side)
+-2153_5292,士林區,Shilin District,承德路七段401巷623弄,"Alley 623, Lane 401, Section 7, Chengde Road"
+-2152_5292,士林區,Shilin District,延平北路七段106巷（淡水河口保護區・西北側）,"Ln. 106, Sec. 7, Yanping N. Rd. (Danshuei River Mangrove Wetland, Northwest Side)"
+-2151_5292,北投區,Beitou District,立賢洲美街口,Lixian–Zhoumei St. Intersection
+-2150_5292,北投區,Beitou District,社子大橋立賢路口,Shezi Bridge–Lixian Intersection
+-2149_5292,北投區,Beitou District,承德石牌路口,Chengde–Shipai Intersection
+-2148_5292,北投區,Beitou District,致遠一自強街口,Zhiyuan 1st–Ziqiang St. Intersection
+-2147_5292,北投區,Beitou District,明德東陽街口,Mingde–Dongyang St. Intersection
+-2146_5292,士林區,Shilin District,中山士東路口,Zhongshan–Shidong Intersection
+-2145_5292,士林區,Shilin District,士東忠誠路口,Shidong–Jhongcheng Intersection
+-2144_5292,士林區,Shilin District,士東東山路口,Shidong–Dongshan Intersection
+-2143_5292,士林區,Shilin District,德行東路338巷（玉稠湖步道・西南側）,"Lane 338, Desing East Road (Yuchouhubudao, Southwest Side)"
+-2142_5292,士林區,Shilin District,仰德永公路口,Yangde–YongGong Intersection
+-2141_5292,士林區,Shilin District,至善中社路口,Zhishan–Zhongshe Intersection
+-2140_5292,士林區,Shilin District,中社路一段9巷口,"Entrance of Ln. 9, Sec. 1, Zhongshe Rd."
+-2139_5292,士林區,Shilin District,至善路三段71巷口,"Entrance of Alley 71, Section 3, Jhihshan Road"
+-2138_5292,士林區,Shilin District,至善路三段150巷,"Ln. 150, Sec. 3, Zhishan Rd."
+-2137_5292,士林區,Shilin District,碧山路與至善路三段150巷21弄口,"Bishan Rd. & Aly. 21, Ln. 150, Sec. 3, Zhishan Rd."
+-2136_5292,士林區,Shilin District,大崙頭山北面步道,Daluntoushanbeimianbudao
+-2135_5292,內湖區,Neihu District,碧山附近,Bishan Vicinity
+-2157_5293,北投區,Beitou District,知行路與大度路三段301巷口,"Zhixing Road & Lane 301, Section 3, Dadu Road"
+-2156_5293,北投區,Beitou District,關渡路,Guandu Road
+-2155_5293,北投區,Beitou District,關渡自然公園,Guandu Nature Park
+-2154_5293,北投區,Beitou District,承德路七段401巷989弄口,"Entrance of Aly. 989, Ln. 401, Sec. 7, Chengde Rd."
+-2153_5293,北投區,Beitou District,八仙橋與承德路七段401巷口,"Ba-xian Bridge & Lane 401, Section 7, Cheng-de Road"
+-2152_5293,北投區,Beitou District,承德路七段401巷,"Lane 401, Section 7, Cheng-de Road"
+-2151_5293,北投區,Beitou District,洲美快速道路（淡水河口保護區）,Zhoumei Expressway (Danshuei River Mangrove Wetland)
+-2150_5293,北投區,Beitou District,承德立賢路口,Chengde–Lixian Intersection
+-2149_5293,北投區,Beitou District,西安吉利街口,Xi'an–Jili St. Intersection
+-2148_5293,北投區,Beitou District,石牌裕民一路口,Shipai–Yuminyi Intersection
+-2147_5293,北投區,Beitou District,天母磺溪橋口,Tianmu–Huang-xi Bridge Intersection
+-2146_5293,士林區,Shilin District,中山天母路口,Zhongshan–Tianmu Intersection
+-2145_5293,士林區,Shilin District,天母忠誠路口,Tianmu–Jhongcheng Intersection
+-2144_5293,士林區,Shilin District,天母東山路口,Tianmu–Dongshan Intersection
+-2143_5293,士林區,Shilin District,德行東路338巷（玉稠湖步道・東北側）,"Lane 338, Desing East Road (Yuchouhubudao, Northeast Side)"
+-2142_5293,士林區,Shilin District,仰德新安路口,Yangde–Xin-an Intersection
+-2141_5293,士林區,Shilin District,尾崙山,Weilunshan
+-2140_5293,士林區,Shilin District,至善路三段71巷（平菁步道）,"Alley 71, Section 3, Jhihshan Road (Pingjingbudao)"
+-2139_5293,士林區,Shilin District,至善路三段150巷口,"Entrance of Ln. 150, Sec. 3, Zhishan Rd."
+-2138_5293,士林區,Shilin District,至善路三段169巷口,"Entrance of Ln. 169, Sec. 3, Zhishan Rd."
+-2137_5293,士林區,Shilin District,至善路三段150巷21弄口,"Entrance of Aly. 21, Ln. 150, Sec. 3, Zhishan Rd."
+-2136_5293,士林區,Shilin District,至善路三段290巷（陽明山國家公園・西南側）,"Ln. 290, Sec. 3, Zhishan Rd. (Yangmingshan National Park, Southwest Side)"
+-2135_5293,士林區,Shilin District,長青路（陽明山國家公園・西南側）,"Zhangqing Rd. (Yangmingshan National Park, Southwest Side)"
+-2158_5294,北投區,Beitou District,中央北路四段601巷與大度路三段301巷口,"Lane 601, Section 4, Zhongyang North Road & Lane 301, Section 3, Dadu Road"
+-2157_5294,北投區,Beitou District,知行大度路口,Zhixing–Dadu Intersection
+-2156_5294,北投區,Beitou District,大度立德路口,DaDu–Lide Intersection
+-2155_5294,北投區,Beitou District,大度路二段,DaDu Road Section 2
+-2154_5294,北投區,Beitou District,大度路與中央北路二段257巷口,"Section 2, Dadu Road & Lane 257, Section 2, Zhongyang North Road"
+-2153_5294,北投區,Beitou District,洲美快速道大度路口,Zhoumei Expressway–Dadu Intersection
+-2152_5294,北投區,Beitou District,大度承德路口,Dadu–Chengde Intersection
+-2151_5294,北投區,Beitou District,公舘西安街口,Gongguan–Xi'an St. Intersection
+-2150_5294,北投區,Beitou District,東華致遠三路口,Donghua–Zhiyuansan Intersection
+-2149_5294,北投區,Beitou District,立農街二段202巷口,"Entrance of Ln. 202, Sec. 2, Linong St."
+-2148_5294,北投區,Beitou District,天母石牌路口,Tianmu–Shipai Intersection
+-2147_5294,士林區,Shilin District,天母永和橋口,Tianmu–Yong-he Bridge Intersection
+-2146_5294,士林區,Shilin District,天母圓環中山路口,Tianmu Roundabout–Zhongshan Intersection
+-2145_5294,士林區,Shilin District,中山北路七段114巷78弄與中山北路七段114巷口,"Aly. 78, Ln. 114, Sec. 7, Zhongshan N. Rd. & Ln. 114, Sec. 7, Zhongshan N. Rd."
+-2144_5294,士林區,Shilin District,德行東路338巷,"Lane 338, Desing East Road"
+-2143_5294,士林區,Shilin District,仰德保甲路口,Yangde–Baojia Intersection
+-2142_5294,士林區,Shilin District,永公路（水坑福德宮）,Yong-gong Road (Shuikengfudegong)
+-2141_5294,士林區,Shilin District,永公路340巷,"Ln. 340, Yonggong Rd."
+-2140_5294,士林區,Shilin District,至善路三段71巷（儷人瀑布步道）,"Alley 71, Section 3, Jhihshan Road (Lirenpububudao)"
+-2139_5294,士林區,Shilin District,平菁街133巷口,"Entrance of Ln. 133, Pingjing St."
+-2138_5294,士林區,Shilin District,礁坑橋至善路口,Jiao-keng Bridge–Zhishan Intersection
+-2137_5294,士林區,Shilin District,至善路三段290巷與至善路三段150巷口,"Ln. 290, Sec. 3, Zhishan Rd. & Ln. 150, Sec. 3, Zhishan Rd."
+-2136_5294,士林區,Shilin District,至善路三段290巷（陽明山國家公園・東北側）,"Ln. 290, Sec. 3, Zhishan Rd. (Yangmingshan National Park, Northeast Side)"
+-2135_5294,士林區,Shilin District,長青路（陽明山國家公園・東北側）,"Zhangqing Rd. (Yangmingshan National Park, Northeast Side)"
+-2157_5295,北投區,Beitou District,立德立功街口,Lide–Ligong St. Intersection
+-2156_5295,北投區,Beitou District,立功街與立德路120巷口,"Ligong Street & Ln. 120, Lide Rd."
+-2155_5295,北投區,Beitou District,大度路二段附近,"Section 2, Dadu Road Vicinity"
+-2154_5295,北投區,Beitou District,中央北路二段257巷（西南側）,"Lane 257, Section 2, Zhongyang North Road (Southwest Side)"
+-2153_5295,北投區,Beitou District,農禪寺附近,Nung Chan Monastery Vicinity
+-2152_5295,北投區,Beitou District,北投西安橋口,Beitou–Xi-an Bridge Intersection
+-2151_5295,北投區,Beitou District,公舘橋公舘路口,Gong-guan Bridge–Gongguan Intersection
+-2150_5295,北投區,Beitou District,崇仰二崇仰一路口,Chongyanger–Chongyangyi Intersection
+-2149_5295,北投區,Beitou District,崇仰一崇仰三路口,Chongyangyi–Chung Yang Intersection
+-2148_5295,北投區,Beitou District,行義路10巷口,"Entrance of Lane 10, XingYi Road"
+-2147_5295,士林區,Shilin District,行義同德街口,XinYi–Tongde St. Intersection
+-2146_5295,士林區,Shilin District,天母圓環中山路口（中山北路七段190巷）,"Tianmu Roundabout–Zhongshan Intersection (Lane 190, Section 7, Jhongshan North Road)"
+-2145_5295,士林區,Shilin District,下東勢產業道路,Xiadongshichanyedao Rd.
+-2144_5295,士林區,Shilin District,仰德大道三段,Yangde Boulevard Section 3
+-2143_5295,士林區,Shilin District,中庸一中庸路口,Zhongyongyi–Zhongyong Intersection
+-2142_5295,士林區,Shilin District,新安路,Xin-an Road
+-2141_5295,士林區,Shilin District,關帝聖君廟,Guandishengjunmiao
+-2140_5295,士林區,Shilin District,平菁街116巷口,"Entrance of Ln. 116, Pingjing St."
+-2139_5295,士林區,Shilin District,平菁街105巷,"Lane 105, Pingjing Street"
+-2138_5295,士林區,Shilin District,至善路三段371巷20弄,"Aly. 20, Ln. 371, Sec. 3, Zhishan Rd."
+-2137_5295,士林區,Shilin District,至善路三段290巷與至善路三段336巷口,"Ln. 290, Sec. 3, Zhishan Rd. & Ln. 336, Sec. 3, Zhishan Rd."
+-2136_5295,士林區,Shilin District,至善路三段336巷（陽明山國家公園・東南側）,"Ln. 336, Sec. 3, Zhishan Rd. (Yangmingshan National Park, Southeast Side)"
+-2135_5295,士林區,Shilin District,忠孝汐萬路口,Zhongxiao–Xiwan Intersection
+-2158_5296,北投區,Beitou District,學園陽關大道口,Xueyuan Roadd–Yangguan Blvd. Intersection
+-2157_5296,北投區,Beitou District,立德橋立德路口,Lideqiao–Lide Intersection
+-2156_5296,北投區,Beitou District,大業路527巷（西側）,Da-ye Road Lane 527 (West Side)
+-2155_5296,北投區,Beitou District,大業路527巷（東側）,Da-ye Road Lane 527 (East Side)
+-2154_5296,北投區,Beitou District,中央北路二段257巷（東北側）,"Lane 257, Section 2, Zhongyang North Road (Northeast Side)"
+-2153_5296,北投區,Beitou District,大業大興街口,Daye–Daxing St. Intersection
+-2152_5296,北投區,Beitou District,大興中央路口,Daxing–Zhongyang Intersection
+-2151_5296,北投區,Beitou District,丹鳳山步道,Danfengshanbudao
+-2150_5296,北投區,Beitou District,崇仰七崇仰六路口,Chongyangqi–Chongyangliu Intersection
+-2149_5296,北投區,Beitou District,石牌路二段343巷8弄,"Aly. 8, Ln. 343, Sec. 2, Shipai Rd."
+-2148_5296,北投區,Beitou District,行義路186巷口,"Entrance of Lane 186, XinYi Road"
+-2147_5296,士林區,Shilin District,半嶺產業道猴洞產業道路口,Banlingchanyedao–Houdongchanyedao Intersection
+-2146_5296,士林區,Shilin District,下東勢產業道路與東山路25巷81弄口,"Xiadongshichanyedao Rd. & Aly. 81, Ln. 25, Dongshan Rd."
+-2145_5296,士林區,Shilin District,仰德大道四段,Yangde Boulevard Section 4
+-2144_5296,士林區,Shilin District,中庸一路,Zhongyongyi Rd.
+-2143_5296,士林區,Shilin District,新安路（燒粳寮福德廟）,Xin-an Road (Shaojingliaofudemiao)
+-2142_5296,士林區,Shilin District,小草山南峰,Mt. Xiaocao South Peak
+-2141_5296,士林區,Shilin District,永公路500巷口,"Entrance of Ln. 500, Yonggong Rd."
+-2140_5296,士林區,Shilin District,平菁街43巷口,"Entrance of Ln. 43, Pingjing St."
+-2139_5296,士林區,Shilin District,內厝橋與平菁街95巷口,"Neicuoqiao & Lane 95, Pingjing Street"
+-2138_5296,士林區,Shilin District,車登腳橋與至善路三段370巷口,"Chedengjiaoqiao & Ln. 370, Sec. 3, Zhishan Rd."
+-2137_5296,士林區,Shilin District,天溪一橋與至善路三段336巷口,"Tianxiyiqiao & Ln. 336, Sec. 3, Zhishan Rd."
+-2136_5296,士林區,Shilin District,萬溪主線產業道路與至善路三段336巷口,"Wanxizhuxianchanyedao Rd. & Ln. 336, Sec. 3, Zhishan Rd."
+-2157_5297,北投區,Beitou District,中央北路四段30巷口,"Entrance of Ln. 30, Sec. 4, Zhongyang N. Rd."
+-2156_5297,北投區,Beitou District,中央北路三段220巷口,"Entrance of Ln. 220, Sec. 3, Zhongyang N. Rd."
+-2155_5297,北投區,Beitou District,中央新興路口,Zhongyang–Xinxing Intersection
+-2154_5297,北投區,Beitou District,大業豐年路口,Daye–Fengnian Intersection
+-2153_5297,北投區,Beitou District,大業大同街口,Daye–Datong St. Intersection
+-2152_5297,北投區,Beitou District,光明七星橋口,Guangming–Qi-xing Bridge Intersection
+-2151_5297,北投區,Beitou District,中山銀星橋口,Zhongshan–Yinxingqiao Intersection
+-2150_5297,北投區,Beitou District,善光寺,Shanguangsi
+-2149_5297,北投區,Beitou District,磺溪山,Huangxi Shan
+-2148_5297,北投區,Beitou District,行義路300巷口,"Entrance of Ln. 300, Xingyi Rd."
+-2147_5297,士林區,Shilin District,半嶺產業道翠峰橋口,Banlingchanyedao–Cui-feng Bridge Intersection
+-2146_5297,士林區,Shilin District,光華凱旋路口,Guanghua–Kaixuan Intersection
+-2145_5297,士林區,Shilin District,仰德格致路口,Yangde–Gezhi Intersection
+-2144_5297,士林區,Shilin District,中庸路,Zhongyong Rd.
+-2143_5297,士林區,Shilin District,住六(公一)公園,Zhuliu(Gongyi)Park
+-2142_5297,士林區,Shilin District,永公路（小草山）,Yong-gong Road (Mt. Xiaocao)
+-2141_5297,士林區,Shilin District,平菁陳厝產業道路口,Pingjing–Chencuochanyedao Intersection
+-2140_5297,士林區,Shilin District,平菁街93巷16弄口,"Entrance of Aly. 16, Ln. 93, Pingjing St."
+-2139_5297,士林區,Shilin District,至善路三段370巷,"Ln. 370, Sec. 3, Zhishan Rd."
+-2138_5297,士林區,Shilin District,至善路三段336巷（陽明山國家公園・西北側）,"Ln. 336, Sec. 3, Zhishan Rd. (Yangmingshan National Park, Northwest Side)"
+-2137_5297,士林區,Shilin District,天溪二橋與至善路三段336巷口,"Tianxierqiao & Ln. 336, Sec. 3, Zhishan Rd."
+-2136_5297,士林區,Shilin District,萬崁公萬溪主線產業道路口,Wankangong–Wanxizhuxianchanyedao Intersection
+-2157_5298,北投區,Beitou District,忠義山親山步道,Zhongyishanqinshanbudao
+-2156_5298,北投區,Beitou District,崗山新興路口,Gangshan–Xinxing Intersection
+-2155_5298,北投區,Beitou District,秀山稻香路口,Xiushan–Daoxiang Intersection
+-2154_5298,北投區,Beitou District,中和大同街口,Zhonghe–Datong St. Intersection
+-2153_5298,北投區,Beitou District,中和橋中和街口,Zhong-he Bridge–Zhonghe St. Intersection
+-2152_5298,北投區,Beitou District,珠海翠雲街口,Zhuhai–Cuiyun St. Intersection
+-2151_5298,北投區,Beitou District,泉源新民路口,Quanyuan–Xinmin Intersection
+-2150_5298,北投區,Beitou District,泉源路,Quanyuan Road
+-2149_5298,北投區,Beitou District,行義路402巷口,"Entrance of Ln. 402, Xingyi Rd."
+-2148_5298,北投區,Beitou District,半嶺產業道紗帽路口,Banlingchanyedao–Shamao Intersection
+-2147_5298,北投區,Beitou District,猴洞產業道路,Houdongchanyedao Rd.
+-2146_5298,士林區,Shilin District,格致愛富三街口,GeZhi–AiFu 3rd St. Intersection
+-2145_5298,士林區,Shilin District,格致路157巷口,"Entrance of Ln. 157, Gezhi Rd."
+-2144_5298,士林區,Shilin District,菁山建賢街口,Jingshan–Jianxian St. Intersection
+-2143_5298,士林區,Shilin District,草東街,Caodong Street
+-2142_5298,士林區,Shilin District,菁山平菁街口,Jingshan–Pingjing St. Intersection
+-2141_5298,士林區,Shilin District,平菁街43巷,"Ln. 43, Pingjing St."
+-2140_5298,士林區,Shilin District,平菁街93巷（陽明山國家公園・東南側）,"Lane 93, Pingjing Street (Yangmingshan National Park, Southeast Side)"
+-2139_5298,士林區,Shilin District,至善路三段336巷（七星山自然文化景觀特別景觀區）,"Ln. 336, Sec. 3, Zhishan Rd. (Qixingshanziranwenhuajingguantebiejingguanqu)"
+-2138_5298,士林區,Shilin District,七星山自然文化景觀特別景觀區（東南側・1）,"Qixingshanziranwenhuajingguantebiejingguanqu (Southeast Side, 1)"
+-2137_5298,士林區,Shilin District,萬崁公路,Wankangong Rd.
+-2157_5299,北投區,Beitou District,小坪頂稻香路口,Xiaopingding–Daoxiang Intersection
+-2156_5299,北投區,Beitou District,稻香路,Daoxiang Road
+-2155_5299,北投區,Beitou District,秀山中和街口,Xiushan–Zhonghe St. Intersection
+-2154_5299,北投區,Beitou District,中和街錫安巷66弄與中和街錫安巷口,"Aly. 66, Zhonghejiexianxiang & Zhonghejiexianxiang"
+-2153_5299,北投區,Beitou District,登山西園街口,Dengshan–Xiyuan St. Intersection
+-2152_5299,北投區,Beitou District,登山路（郵政訓練所步道）,Dengshan Rd. (Youzhengxunliansuobudao)
+-2151_5299,北投區,Beitou District,東昇泉源路口,Dongsheng–Quanyuan Intersection
+-2150_5299,北投區,Beitou District,東昇行義路口,Dongsheng–Xingyi Intersection
+-2149_5299,北投區,Beitou District,泉源十八份產業道路口,Quanyuan–Shi-ba-fen Industrial Intersection
+-2148_5299,北投區,Beitou District,湖底湖底支產業道路口,Hudi–Hudizhichanyedao Intersection
+-2147_5299,北投區,Beitou District,紗帽路,Shamao Road
+-2146_5299,北投區,Beitou District,格致福壽橋口,GeZhi–Fu-shou Bridge Intersection
+-2145_5299,士林區,Shilin District,菁山路99巷,"Ln. 99, Jingshan Rd."
+-2144_5299,士林區,Shilin District,菁山路101巷口（陽明山國家公園・西南側）,"Entrance of Ln. 101, Jingshan Rd. (Yangmingshan National Park, Southwest Side)"
+-2143_5299,士林區,Shilin District,菁山路125巷口,"Entrance of Ln. 125, Jingshan Rd."
+-2142_5299,士林區,Shilin District,菁山路131巷,"Ln. 131, Jingshan Rd."
+-2141_5299,士林區,Shilin District,平菁街93巷（陽明山國家公園・西北側）,"Lane 93, Pingjing Street (Yangmingshan National Park, Northwest Side)"
+-2140_5299,士林區,Shilin District,七星山自然文化景觀特別景觀區（東南側・4）,"Qixingshanziranwenhuajingguantebiejingguanqu (Southeast Side, 4)"
+-2139_5299,士林區,Shilin District,七星山自然文化景觀特別景觀區（東南側・2）,"Qixingshanziranwenhuajingguantebiejingguanqu (Southeast Side, 2)"
+-2157_5300,北投區,Beitou District,小坪頂路,Xiaopingding Road
+-2156_5300,北投區,Beitou District,秀山路85巷（貴子坑水土保持教學園區）,"Ln. 85, Xiushan Rd. (Guizikeng Soil and Water Conservation Education Park)"
+-2155_5300,北投區,Beitou District,秀山路149巷口,"Entrance of Ln. 149, Xiushan Rd."
+-2154_5300,北投區,Beitou District,復興三路201巷2弄口,"Entrance of Aly. 2, Ln. 201, Fuxingsan Rd."
+-2153_5300,北投區,Beitou District,鳳梨宅橋與復興三路152巷口,Feng-li-zhai (Pineapple Dwelling) Bridge & Fuxing 3rd Road Lane 152
+-2152_5300,北投區,Beitou District,登山路（陽明山國家公園・東南側）,"Dengshan Rd. (Yangmingshan National Park, Southeast Side)"
+-2151_5300,北投區,Beitou District,映竹橋東昇路口,Ying-zhu Bridge–Dongsheng Intersection
+-2150_5300,北投區,Beitou District,東昇十八份產業道路口,Dongsheng–Shi-ba-fen Industrial Intersection
+-2149_5300,北投區,Beitou District,泉源鼎筆橋口,Quanyuan–Ding-bi Bridge Intersection
+-2148_5300,北投區,Beitou District,湖底路,Hudi Road
+-2147_5300,北投區,Beitou District,紗帽勝利街口,Shamao–Shengli St. Intersection
+-2146_5300,士林區,Shilin District,湖山陽明路口,Hushan–Yangming Intersection
+-2145_5300,士林區,Shilin District,菁山路101巷71弄,"Aly. 71, Ln. 101, Jingshan Rd."
+-2144_5300,士林區,Shilin District,菁山路101巷口（陽明山國家公園・東北側）,"Entrance of Lane 101, Jingshan Road (Yangmingshan National Park, Northeast Side)"
+-2143_5300,士林區,Shilin District,菁山路125巷,"Ln. 125, Jingshan Rd."
+-2142_5300,士林區,Shilin District,陽明山國家公園（東南側・1）,"Yangmingshan National Park (Southeast Side, 1)"
+-2141_5300,士林區,Shilin District,七星山自然文化景觀特別景觀區（東南側・6）,"Qixingshanziranwenhuajingguantebiejingguanqu (Southeast Side, 6)"
+-2140_5300,士林區,Shilin District,七星山自然文化景觀特別景觀區（東南側・5）,"Qixingshanziranwenhuajingguantebiejingguanqu (Southeast Side, 5)"
+-2139_5300,士林區,Shilin District,七星山自然文化景觀特別景觀區（東南側・3）,"Qixingshanziranwenhuajingguantebiejingguanqu (Southeast Side, 3)"
+-2156_5301,北投區,Beitou District,秀山路85巷（貴子坑山北峰）,"Ln. 85, Xiushan Rd. (Guizikengshanbeifeng)"
+-2155_5301,北投區,Beitou District,復興三路355巷口,"Entrance of Ln. 355, Fuxingsan Rd."
+-2154_5301,北投區,Beitou District,復興三路230巷與復興三路300巷口,"Ln. 230, Fuxingsan Rd. & Ln. 300, Fuxingsan Rd."
+-2153_5301,北投區,Beitou District,登山路（陽明山國家公園・西北側）,"Dengshan Rd. (Yangmingshan National Park, Northwest Side)"
+-2152_5301,北投區,Beitou District,陽明山國家公園（西南側・3）,"Yangmingshan National Park (Southwest Side, 3)"
+-2151_5301,北投區,Beitou District,陽明山國家公園（西南側・1）,"Yangmingshan National Park (Southwest Side, 1)"
+-2150_5301,北投區,Beitou District,東昇路（陽明山國家公園・東南側）,"Dongsheng Rd. (Yangmingshan National Park, Southeast Side)"
+-2149_5301,北投區,Beitou District,草山觀景平台,Caoshanguanjingpingtai
+-2148_5301,北投區,Beitou District,湖山湖底路口,Hushan–Hudi Intersection
+-2147_5301,北投區,Beitou District,湖山勝利街口,Hushan–Shengli St. Intersection
+-2146_5301,士林區,Shilin District,新園街75巷口,"Entrance of Ln. 75, Xinyuan St."
+-2145_5301,士林區,Shilin District,菁山路101巷（陽明山國家公園・西側）,"Lane 101, Jingshan Road (Yangmingshan National Park, West Side)"
+-2144_5301,士林區,Shilin District,菁山路101巷（陽明山國家公園・東側）,"Lane 101, Jingshan Road (Yangmingshan National Park, East Side)"
+-2143_5301,士林區,Shilin District,七星山自然文化景觀特別景觀區（南側）,Qixingshanziranwenhuajingguantebiejingguanqu (South Side)
+-2142_5301,士林區,Shilin District,七星山自然文化景觀特別景觀區（東南側・8）,"Qixingshanziranwenhuajingguantebiejingguanqu (Southeast Side, 8)"
+-2141_5301,士林區,Shilin District,七星山自然文化景觀特別景觀區（東南側・7）,"Qixingshanziranwenhuajingguantebiejingguanqu (Southeast Side, 7)"
+-2140_5301,士林區,Shilin District,七星山自然文化景觀特別景觀區（東側・1）,"Qixingshanziranwenhuajingguantebiejingguanqu (East Side, 1)"
+-2156_5302,北投區,Beitou District,觀雲橋與復興三路521巷口,"Guan-yun Bridge & Ln. 521, Fuxingsan Rd."
+-2155_5302,北投區,Beitou District,復興三青礐橋口,Fuxingsan–Qing-que Bridge Intersection
+-2154_5302,北投區,Beitou District,陽明山國家公園（西南側・7）,"Yangmingshan National Park (Southwest Side, 7)"
+-2153_5302,北投區,Beitou District,陽明山國家公園（西南側・4）,"Yangmingshan National Park (Southwest Side, 4)"
+-2152_5302,北投區,Beitou District,竹子湖路（陽明山國家公園・西南側・1）,"Zhuzihu Road (Yangmingshan National Park, Southwest Side, 1)"
+-2151_5302,北投區,Beitou District,東昇路（陽明山國家公園・西北側）,"Dongsheng Rd. (Yangmingshan National Park, Northwest Side)"
+-2150_5302,北投區,Beitou District,東昇雷隱橋口,Dongsheng–Lei-yin Bridge Intersection
+-2149_5302,北投區,Beitou District,湖山中興路口,Hushan–Zhongxing Intersection
+-2148_5302,北投區,Beitou District,竹子湖路（陽明山國家公園・南側）,"Zhuzihu Road (Yangmingshan National Park, South Side)"
+-2147_5302,北投區,Beitou District,七星山自然文化景觀特別景觀區（西側・3）,"Qixingshanziranwenhuajingguantebiejingguanqu (West Side, 3)"
+-2146_5302,士林區,Shilin District,七星山自然文化景觀特別景觀區（西側・1）,"Qixingshanziranwenhuajingguantebiejingguanqu (West Side, 1)"
+-2145_5302,士林區,Shilin District,冷水坑支線產業道路與菁山路101巷口（七星山自然文化景觀特別景觀區・西南側）,"Lengshuikengzhixianchanyedao Rd. & Lane 101, Jingshan Road (Qixingshanziranwenhuajingguantebiejingguanqu, Southwest Side)"
+-2144_5302,士林區,Shilin District,陽明山國家公園（東南側・2）,"Yangmingshan National Park (Southeast Side, 2)"
+-2143_5302,士林區,Shilin District,七星山自然文化景觀特別景觀區（東南側・9）,"Qixingshanziranwenhuajingguantebiejingguanqu (Southeast Side, 9)"
+-2142_5302,士林區,Shilin District,七星山自然文化景觀特別景觀區（東側・3）,"Qixingshanziranwenhuajingguantebiejingguanqu (East Side, 3)"
+-2141_5302,士林區,Shilin District,七星山自然文化景觀特別景觀區（東側・2）,"Qixingshanziranwenhuajingguantebiejingguanqu (East Side, 2)"
+-2156_5303,北投區,Beitou District,陽明山國家公園（西南側・11）,"Yangmingshan National Park (Southwest Side, 11)"
+-2155_5303,北投區,Beitou District,陽明山國家公園（西南側・10）,"Yangmingshan National Park (Southwest Side, 10)"
+-2154_5303,北投區,Beitou District,陽明山國家公園（西南側・8）,"Yangmingshan National Park (Southwest Side, 8)"
+-2153_5303,北投區,Beitou District,陽明山國家公園（西南側・5）,"Yangmingshan National Park (Southwest Side, 5)"
+-2152_5303,北投區,Beitou District,竹子湖路（陽明山國家公園・西南側・2）,"Zhuzihu Road (Yangmingshan National Park, Southwest Side, 2)"
+-2151_5303,北投區,Beitou District,陽明山國家公園（西南側・2）,"Yangmingshan National Park (Southwest Side, 2)"
+-2150_5303,北投區,Beitou District,猴崁產業道路,Houkanchanyedao Rd.
+-2149_5303,北投區,Beitou District,竹子湖中興路口,Zhuzihu–Zhongxing Intersection
+-2148_5303,北投區,Beitou District,七星山自然文化景觀特別景觀區（西側・5）,"Qixingshanziranwenhuajingguantebiejingguanqu (West Side, 5)"
+-2147_5303,北投區,Beitou District,七星山自然文化景觀特別景觀區（西側・4）,"Qixingshanziranwenhuajingguantebiejingguanqu (West Side, 4)"
+-2146_5303,北投區,Beitou District,七星山自然文化景觀特別景觀區（西側・2）,"Qixingshanziranwenhuajingguantebiejingguanqu (West Side, 2)"
+-2145_5303,士林區,Shilin District,冷水坑支線產業道路與菁山路101巷口（七星山自然文化景觀特別景觀區・東北側）,"Lengshuikengzhixianchanyedao Rd. & Lane 101, Jingshan Road (Qixingshanziranwenhuajingguantebiejingguanqu, Northeast Side)"
+-2144_5303,士林區,Shilin District,七星山自然文化景觀特別景觀區（北側・1）,"Qixingshanziranwenhuajingguantebiejingguanqu (North Side, 1)"
+-2143_5303,士林區,Shilin District,七星山自然文化景觀特別景觀區（東北側・1）,"Qixingshanziranwenhuajingguantebiejingguanqu (Northeast Side, 1)"
+-2142_5303,士林區,Shilin District,七星山自然文化景觀特別景觀區（東側・4）,"Qixingshanziranwenhuajingguantebiejingguanqu (East Side, 4)"
+-2156_5304,北投區,Beitou District,陽明山國家公園（西側・4）,"Yangmingshan National Park (West Side, 4)"
+-2155_5304,北投區,Beitou District,陽明山國家公園（西側・3）,"Yangmingshan National Park (West Side, 3)"
+-2154_5304,北投區,Beitou District,陽明山國家公園（西南側・9）,"Yangmingshan National Park (Southwest Side, 9)"
+-2153_5304,北投區,Beitou District,陽明山國家公園（西南側・6）,"Yangmingshan National Park (Southwest Side, 6)"
+-2152_5304,北投區,Beitou District,竹子湖路（陽明山國家公園・西南側・3）,"Zhuzihu Road (Yangmingshan National Park, Southwest Side, 3)"
+-2151_5304,北投區,Beitou District,猴崁產業道竹子湖路口,Houkanchanyedao–Zhuzihu Intersection
+-2150_5304,北投區,Beitou District,湖田橋竹子湖路口,Hu-tian Bridge–Zhuzihu Intersection
+-2149_5304,北投區,Beitou District,七星山自然文化景觀特別景觀區（西側・6）,"Qixingshanziranwenhuajingguantebiejingguanqu (West Side, 6)"
+-2148_5304,北投區,Beitou District,七星山自然文化景觀特別景觀區（西北側・2）,"Qixingshanziranwenhuajingguantebiejingguanqu (Northwest Side, 2)"
+-2147_5304,北投區,Beitou District,七星山自然文化景觀特別景觀區（西北側・1）,"Qixingshanziranwenhuajingguantebiejingguanqu (Northwest Side, 1)"
+-2146_5304,士林區,Shilin District,中湖戰備道路與菁山路101巷口,"Zhonghu Road of Armaments & Lane 101, Jingshan Road"
+-2145_5304,士林區,Shilin District,七星山自然文化景觀特別景觀區（北側・2）,"Qixingshanziranwenhuajingguantebiejingguanqu (North Side, 2)"
+-2144_5304,士林區,Shilin District,七星山自然文化景觀特別景觀區（東北側・2）,"Qixingshanziranwenhuajingguantebiejingguanqu (Northeast Side, 2)"
+-2153_5305,北投區,Beitou District,陽明山國家公園（西側・1）,"Yangmingshan National Park (West Side, 1)"
+-2152_5305,北投區,Beitou District,竹子湖路（陽明山國家公園・西側・1）,"Zhuzihu Road (Yangmingshan National Park, West Side, 1)"
+-2151_5305,北投區,Beitou District,竹子湖竹子湖頂湖產業道路口,Zhuzihu–Zhuzihudinghuchanyedao Intersection
+-2150_5305,北投區,Beitou District,小油坑橋竹子湖路口（七星山自然文化景觀特別景觀區）,Xiaoyoukengqiao–Zhuzihu Intersection (Qixingshanziranwenhuajingguantebiejingguanqu)
+-2149_5305,北投區,Beitou District,七星山自然文化景觀特別景觀區（西北側・4）,"Qixingshanziranwenhuajingguantebiejingguanqu (Northwest Side, 4)"
+-2148_5305,北投區,Beitou District,七星山自然文化景觀特別景觀區（西北側・3）,"Qixingshanziranwenhuajingguantebiejingguanqu (Northwest Side, 3)"
+-2147_5305,北投區,Beitou District,中湖戰備道路,Zhonghu Road of Armaments
+-2146_5305,士林區,Shilin District,七星山自然文化景觀特別景觀區（北側・4）,"Qixingshanziranwenhuajingguantebiejingguanqu (North Side, 4)"
+-2145_5305,士林區,Shilin District,七星山自然文化景觀特別景觀區（北側・3）,"Qixingshanziranwenhuajingguantebiejingguanqu (North Side, 3)"
+-2144_5305,士林區,Shilin District,七星山自然文化景觀特別景觀區（東北側・3）,"Qixingshanziranwenhuajingguantebiejingguanqu (Northeast Side, 3)"
+-2153_5306,北投區,Beitou District,陽明山國家公園（西側・2）,"Yangmingshan National Park (West Side, 2)"
+-2152_5306,北投區,Beitou District,竹子湖路（陽明山國家公園・西側・2）,"Zhuzihu Road (Yangmingshan National Park, West Side, 2)"
+-2151_5306,北投區,Beitou District,百拉卡公路（陽明山國家公園・東南側）,"Bailaka Highway (Yangmingshan National Park, Southeast Side)"
+-2150_5306,北投區,Beitou District,小油坑橋竹子湖路口（陽明山國家公園）,Xiaoyoukengqiao–Zhuzihu Intersection (Yangmingshan National Park)
+-2149_5306,北投區,Beitou District,竹子湖路（七星山自然文化景觀特別景觀區・西側）,"Zhuzihu Road (Qixingshanziranwenhuajingguantebiejingguanqu, West Side)"
+-2148_5306,北投區,Beitou District,竹子湖中湖戰備道路口,Zhuzihu–Zhonghu  of Armaments Intersection
+-2147_5306,北投區,Beitou District,竹子湖馬槽橋口,Zhuzihu–Ma-cao Bridge Intersection
+-2146_5306,士林區,Shilin District,竹子湖路（七星山自然文化景觀特別景觀區・東側・2）,"Zhuzihu Road (Qixingshanziranwenhuajingguantebiejingguanqu, East Side, 2)"
+-2145_5306,士林區,Shilin District,竹子湖路（七星山自然文化景觀特別景觀區・東側・1）,"Zhuzihu Road (Qixingshanziranwenhuajingguantebiejingguanqu, East Side, 1)"
+-2144_5306,士林區,Shilin District,上磺溪橋竹子湖路口,Shang-huang-xi Bridge–Zhuzihu Intersection
+-2153_5307,北投區,Beitou District,百拉卡公路（陽明山國家公園・西側）,"Bailaka Highway (Yangmingshan National Park, West Side)"
+-2152_5307,北投區,Beitou District,百拉卡公路（陽明山國家公園・東北側）,"Bailaka Highway (Yangmingshan National Park, Northeast Side)"
+-2151_5307,北投區,Beitou District,巴拉卡公百拉卡公路口,Bailika Highway–Bailaka Highway Intersection
+-2150_5307,北投區,Beitou District,竹子湖路（陽明山國家公園・北側）,"Zhuzihu Road (Yangmingshan National Park, North Side)"
+-2149_5307,北投區,Beitou District,竹子湖路（陽明山國家公園・東北側・4）,"Zhuzihu Road (Yangmingshan National Park, Northeast Side, 4)"
+-2148_5307,北投區,Beitou District,竹子湖路（陽明山國家公園・東北側・1）,"Zhuzihu Road (Yangmingshan National Park, Northeast Side, 1)"
+-2147_5307,北投區,Beitou District,竹子湖翠林橋口,Zhuzihu–Cui-lin Bridge Intersection
+-2146_5307,士林區,Shilin District,竹子湖路251巷口,"Entrance of Ln. 251, Zhuzihu Rd."
+-2145_5307,士林區,Shilin District,竹子湖路（陽明山國家公園・東側）,"Zhuzihu Road (Yangmingshan National Park, East Side)"
+-2152_5308,北投區,Beitou District,陽明山國家公園（北側）,Yangmingshan National Park (North Side)
+-2151_5308,北投區,Beitou District,陽明山國家公園（東北側・9）,"Yangmingshan National Park (Northeast Side, 9)"
+-2150_5308,北投區,Beitou District,陽明山國家公園（東北側・4）,"Yangmingshan National Park (Northeast Side, 4)"
+-2149_5308,北投區,Beitou District,竹子湖路（陽明山國家公園・東北側・5）,"Zhuzihu Road (Yangmingshan National Park, Northeast Side, 5)"
+-2148_5308,北投區,Beitou District,竹子湖路（陽明山國家公園・東北側・2）,"Zhuzihu Road (Yangmingshan National Park, Northeast Side, 2)"
+-2147_5308,士林區,Shilin District,竹子湖路251巷（陽明山國家公園・西南側）,"Ln. 251, Zhuzihu Rd. (Yangmingshan National Park, Southwest Side)"
+-2146_5308,士林區,Shilin District,竹子湖路251巷（陽明山國家公園・東南側）,"Ln. 251, Zhuzihu Rd. (Yangmingshan National Park, Southeast Side)"
+-2145_5308,士林區,Shilin District,陽明山國家公園（東側・1）,"Yangmingshan National Park (East Side, 1)"
+-2151_5309,北投區,Beitou District,陽明山國家公園（東北側・10）,"Yangmingshan National Park (Northeast Side, 10)"
+-2150_5309,北投區,Beitou District,陽明山國家公園（東北側・5）,"Yangmingshan National Park (Northeast Side, 5)"
+-2149_5309,北投區,Beitou District,陽明山國家公園（東北側・2）,"Yangmingshan National Park (Northeast Side, 2)"
+-2148_5309,北投區,Beitou District,竹子湖路（陽明山國家公園・東北側・3）,"Zhuzihu Road (Yangmingshan National Park, Northeast Side, 3)"
+-2147_5309,北投區,Beitou District,竹子湖路251巷（陽明山國家公園・北側）,"Ln. 251, Zhuzihu Rd. (Yangmingshan National Park, North Side)"
+-2146_5309,士林區,Shilin District,陽明山國家公園（東側・2）,"Yangmingshan National Park (East Side, 2)"
+-2151_5310,北投區,Beitou District,陽明山國家公園（東北側・11）,"Yangmingshan National Park (Northeast Side, 11)"
+-2150_5310,北投區,Beitou District,陽明山國家公園（東北側・6）,"Yangmingshan National Park (Northeast Side, 6)"
+-2149_5310,北投區,Beitou District,陽明山國家公園（東北側・3）,"Yangmingshan National Park (Northeast Side, 3)"
+-2148_5310,北投區,Beitou District,陽明山國家公園（東北側・1）,"Yangmingshan National Park (Northeast Side, 1)"
+-2151_5311,北投區,Beitou District,陽明山國家公園（東北側・12）,"Yangmingshan National Park (Northeast Side, 12)"
+-2150_5311,北投區,Beitou District,陽明山國家公園（東北側・7）,"Yangmingshan National Park (Northeast Side, 7)"
+-2151_5312,北投區,Beitou District,陽明山國家公園（東北側・13）,"Yangmingshan National Park (Northeast Side, 13)"
+-2150_5312,北投區,Beitou District,陽明山國家公園（東北側・8）,"Yangmingshan National Park (Northeast Side, 8)"

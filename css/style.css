@@ -1,0 +1,21 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f6f8fa; color: #193444; font-family: system-ui, sans-serif; }
+main { max-width: 1080px; margin: auto; padding: 24px; }
+.layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(210px, 1fr); gap: 16px; align-items: start; }
+svg, section { background: white; border: 1px solid #c5d1d6; border-radius: 8px; }
+svg { width: 100%; display: block; }
+section { padding: 20px; }
+h2 { margin-top: 0; }
+#detail { white-space: pre-line; line-height: 1.8; }
+.cell { cursor: pointer; stroke: #556c79; stroke-width: .4; }
+.cell[aria-pressed="true"] { fill: #fc862e; stroke: #502a0e; stroke-width: 1.4; }
+@media (max-width: 660px) { .layout { grid-template-columns: 1fr; } }
+.map-controls { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.selection-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.selection-controls button { font: inherit; padding: 4px 10px; }
+.selection-controls button[aria-pressed="true"] { background: #193444; color: white; }
+#selection-hint { margin: 0; }
+.hotspot-brush { display: none; }
+.box-select-active .hotspot-brush { display: inline; }
+.map-controls label { display: flex; align-items: center; gap: 8px; }
+.map-controls select, .map-controls input { font: inherit; padding: 4px; }

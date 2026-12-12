@@ -1,13 +1,35 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TRACE</title>
+  <title>TRACE | Taipei Traffic Accident Hotspots</title>
+  <link rel="stylesheet" href="./css/style.css">
   <script defer src="./lib/d3.v7.min.js"></script>
-  <script defer src="./js/main.js"></script>
+  <script defer src="./lib/topojson-client.min.js"></script>
+  <script defer src="./lib/proj4.js"></script>
+  <script type="module" src="./js/main.js"></script>
 </head>
 <body>
-  <p id="status" role="status"></p>
+  <main>
+    <h1>Taipei Traffic Accident Hotspots</h1>
+    <div class="map-controls">
+      <label>Hex radius
+        <select id="radius"><option value="150">150 m</option><option value="200">200 m</option><option value="250" selected>250 m</option><option value="300">300 m</option><option value="350">350 m</option><option value="400">400 m</option></select>
+      </label>
+      <label>District <select id="district"><option value="">All districts</option></select></label>
+      <label>Minimum accidents <input id="minimum" type="number" min="1" max="400" step="1" value="200" required></label>
+    </div>
+    <div class="selection-controls">
+      <button id="box-select" type="button" aria-pressed="false" aria-describedby="selection-hint">Box select</button>
+      <button id="clear-selection" type="button" disabled>Clear selection</button>
+      <p id="selection-hint">Turn on Box select, then drag across the map to select hotspots.</p>
+    </div>
+    <p id="status" role="status">Loading map…</p>
+    <div class="layout">
+      <svg id="map" viewBox="0 0 640 580" aria-label="Map of traffic accident hotspots in Taipei"></svg>
+      <section aria-live="polite"><h2>Selected hotspot</h2><p id="detail">Select hotspots to see their accident totals.</p></section>
+    </div>
+  </main>
 </body>
 </html>

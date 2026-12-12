@@ -1,0 +1,54 @@
+const tm2 = "+proj=tmerc +lat_0=0 +lon_0=121 +k=0.9999 +x_0=250000 +y_0=0 +ellps=GRS80 +units=m +no_defs";
+
+function cellGeometry(hotspot, transform) {
+  const { q, r, radius_m: radius } = hotspot;
+  const x = Math.sqrt(3) * radius * (q + r / 2);
+  const y = 1.5 * radius * r;
+  const ring = Array.from({ length: 6 }, (_, i) => {
+    const angle = (30 - 60 * i) * Math.PI / 180;
+    return transform.forward([x + radius * Math.cos(angle), y + radius * Math.sin(angle)]);
+  });
+  ring.push(ring[0]);
+  return { type: "Polygon", coordinates: [ring] };
+}
+
+export function drawMap(svg, districts, hotspots, select, selectedDistrict, chooseDistrict, selectBox) {
+  const projection = d3.geoMercator().fitExtent([[15, 15], [625, 565]], selectedDistrict ?? districts);
+  const path = d3.geoPath(projection);
+  const transform = proj4(tm2, "EPSG:4326");
+  const color = d3.scaleSequentialLog([1, d3.max(hotspots, h => h.accident_count) ?? 1], d3.interpolateBlues);
+
+  svg.append("g").selectAll("path").data(districts.features).join("path")
+    .attr("d", path).attr("fill", "#edf0f2").attr("stroke", "#9caeb8")
+    .attr("class", "district").attr("opacity", d => selectedDistrict && d !== selectedDistrict ? 0.22 : 1)
+    .style("cursor", "pointer").on("click", (_, d) => chooseDistrict(d.properties.id))
+    .append("title").text(d => d.properties.name_en);
+
+  const cells = svg.append("g").selectAll("path").data(hotspots, h => h.id).join("path")
+    .attr("class", "cell").attr("d", h => path(cellGeometry(h, transform)))
+    .attr("fill", h => color(h.accident_count)).attr("tabindex", 0)
+    .attr("role", "button").attr("aria-label", h => "Hotspot " + h.id)
+    .attr("aria-pressed", "false")
+    .on("click", (_, h) => select(h.id))
+    .on("keydown", (event, h) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        select(h.id);
+      }
+    });
+  const brushLayer = svg.append("g").attr("class", "hotspot-brush");
+  const brush = d3.brush().extent([[0, 0], [640, 580]]);
+  brush.on("end", event => {
+    if (!event.sourceEvent || !event.selection) return;
+    const [[x0, y0], [x1, y1]] = event.selection;
+    const ids = hotspots.filter(h => {
+      const [x, y] = path.centroid(cellGeometry(h, transform));
+      return x0 <= x && x <= x1 && y0 <= y && y <= y1;
+    }).map(h => h.id);
+    selectBox(ids);
+    brushLayer.call(brush.move, null);
+  });
+  brushLayer.call(brush);
+
+  return ids => cells.attr("aria-pressed", h => ids.has(h.id));
+}
