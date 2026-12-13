@@ -12,7 +12,7 @@ function cellGeometry(hotspot, transform) {
   return { type: "Polygon", coordinates: [ring] };
 }
 
-export function drawMap(svg, districts, hotspots, select, selectedDistrict, chooseDistrict, selectBox) {
+export function drawMap(svg, districts, hotspots, select, selectedDistrict, chooseDistrict, selectBox, hover) {
   const projection = d3.geoMercator().fitExtent([[15, 15], [625, 565]], selectedDistrict ?? districts);
   const path = d3.geoPath(projection);
   const transform = proj4(tm2, "EPSG:4326");
@@ -29,6 +29,8 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, choo
     .attr("fill", h => color(h.accident_count)).attr("tabindex", 0)
     .attr("role", "button").attr("aria-label", h => "Hotspot " + h.id)
     .attr("aria-pressed", "false")
+    .on("pointerenter focus", (_, h) => hover(h.id))
+    .on("pointerleave blur", () => hover(null))
     .on("click", (_, h) => select(h.id))
     .on("keydown", (event, h) => {
       if (event.key === "Enter" || event.key === " ") {
@@ -50,5 +52,8 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, choo
   });
   brushLayer.call(brush);
 
-  return ids => cells.attr("aria-pressed", h => ids.has(h.id));
+  return {
+    highlight: ids => cells.attr("aria-pressed", h => ids.has(h.id)),
+    hover: id => cells.classed("is-hovered", h => h.id === id)
+  };
 }

@@ -1,4 +1,6 @@
 import { drawMap } from "./hotspot-map.js";
+import { drawPca } from "./pca.js";
+import { createHeatmap, matchesTime, timeLabel } from "./time-heatmap.js";
 
 const radius = document.querySelector("#radius");
 const district = document.querySelector("#district");
@@ -8,8 +10,38 @@ const detail = document.querySelector("#detail");
 const boxSelect = document.querySelector("#box-select");
 const clearSelection = document.querySelector("#clear-selection");
 const svg = d3.select("#map");
-const events = d3.dispatch("select");
-const state = { selectedHotspotIds: new Set() };
+const pcaSvg = d3.select("#pca");
+const legend = d3.select("#pca-legend");
+const clusterCount = document.querySelector("#cluster-count");
+const events = d3.dispatch("select", "hover");
+
+function hover(id) {
+  events.call("hover", null, id);
+}
+const state = { selectedHotspotIds: new Set(), timeFilter: null };
+const clearTime = document.querySelector("#clear-time");
+const timeStatus = document.querySelector("#time-status");
+const updateHeatmap = createHeatmap(d3.select("#heatmap"), filter => {
+  const previous = state.timeFilter;
+  setTimeFilter(previous?.day === filter.day && previous?.hour === filter.hour ? null : filter);
+});
+clearTime.addEventListener("click", () => setTimeFilter(null));
+
+function setTimeFilter(filter) {
+  state.timeFilter = filter;
+  clearTime.disabled = filter === null;
+  render();
+}
+
+function inTimeWindow(hotspot) {
+  const rows = current.temporal[hotspot.id].filter(([bin]) => matchesTime(bin, state.timeFilter));
+  const sum = index => d3.sum(rows, row => row[index]);
+  return {
+    ...hotspot,
+    accident_count: sum(1),
+    profile: { ...hotspot.profile, death_count: sum(2), injure_count: sum(3) }
+  };
+}
 let current;
 let request = 0;
 
@@ -29,12 +61,25 @@ function render() {
   const regional = selectedDistrict ? current.hotspots.filter(h =>
     d3.geoContains(selectedDistrict, [h.centroid_lng, h.centroid_lat])
   ) : current.hotspots;
-  const visible = regional.filter(h => h.accident_count >= minimum.valueAsNumber);
+  const eligible = regional.filter(h => h.accident_count >= minimum.valueAsNumber);
+  const visible = state.timeFilter ? eligible.map(inTimeWindow).filter(h => h.accident_count > 0) : eligible;
+  const eligibleById = new Map(eligible.map(h => [h.id, h]));
+  events.on("select.time", ids => {
+    const scope = ids.size ? Array.from(ids, id => eligibleById.get(id)) : eligible;
+    updateHeatmap(scope, current.temporal, state.timeFilter);
+    const filterLabel = state.timeFilter ? timeLabel(state.timeFilter) : "All times";
+    timeStatus.textContent = filterLabel + " · " +
+      (ids.size ? "Selected hotspots" : "Hotspots matching map filters") + " · Taipei local time";
+  });
   const byId = new Map(visible.map(h => [h.id, h]));
   svg.selectAll("*").remove();
-  events.on("select.map", drawMap(
-    svg, current.districts, visible, toggleSelection, selectedDistrict, chooseDistrict, select
-  ));
+  pcaSvg.selectAll("*").remove();
+  const map = drawMap(
+    svg, current.districts, visible, toggleSelection, selectedDistrict, chooseDistrict, select, hover
+  );
+  const pca = drawPca(pcaSvg, legend, current.data, visible, Number(clusterCount.value), toggleSelection, select, hover);
+  events.on("select.map", map.highlight).on("select.pca", pca.highlight);
+  events.on("hover.map", map.hover).on("hover.pca", pca.hover);
   events.on("select.detail", ids => {
     const hotspots = Array.from(ids, id => byId.get(id));
     if (!hotspots.length) {
@@ -65,16 +110,22 @@ function render() {
 async function loadRadius() {
   const version = ++request;
   const meters = radius.value;
+  events.on("select.time", null);
   current = null;
   select([]);
+  updateHeatmap([], {}, state.timeFilter);
+  timeStatus.textContent = "Loading accident counts…";
   svg.selectAll("*").remove();
+  pcaSvg.selectAll("*").remove();
+  legend.selectAll("*").remove();
   detail.textContent = "Select hotspots to see their accident totals.";
   status.textContent = "Loading map…";
   try {
-    const [topology, data, names] = await Promise.all([
+    const [topology, data, names, temporal] = await Promise.all([
       d3.json("./geo/hex_" + meters + ".json"),
       d3.json("./data/hotspots_" + meters + ".json"),
-      d3.csv("./data/hex_grid_names_" + meters + ".csv")
+      d3.csv("./data/hex_grid_names_" + meters + ".csv"),
+      d3.json("./data/temporal_" + meters + ".json")
     ]);
     if (version !== request) return;
     const districts = topojson.feature(topology, topology.objects.map);
@@ -85,10 +136,13 @@ async function loadRadius() {
     }
     district.value = previous;
     const placeNames = new Map(names.map(row => [row.id, row.name_en.trim()]));
-    current = { districts, hotspots: data.hotspots, placeNames };
+    current = { districts, data, hotspots: data.hotspots, placeNames, temporal };
     render();
   } catch (error) {
-    if (version === request) status.textContent = "Unable to load the map: " + error.message;
+    if (version === request) {
+      status.textContent = "Unable to load the map: " + error.message;
+      timeStatus.textContent = "Accident counts unavailable.";
+    }
   }
 }
 
@@ -100,11 +154,14 @@ function chooseDistrict(id) {
 boxSelect.addEventListener("click", () => {
   const enabled = boxSelect.getAttribute("aria-pressed") === "false";
   boxSelect.setAttribute("aria-pressed", enabled);
+  hover(null);
   svg.classed("box-select-active", enabled);
+  pcaSvg.classed("box-select-active", enabled);
 });
 clearSelection.addEventListener("click", () => select([]));
 
 district.addEventListener("change", render);
+clusterCount.addEventListener("change", render);
 radius.addEventListener("change", loadRadius);
 minimum.addEventListener("input", render);
 minimum.addEventListener("change", () => {

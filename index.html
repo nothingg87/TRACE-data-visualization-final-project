@@ -19,16 +19,34 @@
       </label>
       <label>District <select id="district"><option value="">All districts</option></select></label>
       <label>Minimum accidents <input id="minimum" type="number" min="1" max="400" step="1" value="200" required></label>
+      <label>PCA clusters
+        <select id="cluster-count"><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option></select>
+      </label>
     </div>
     <div class="selection-controls">
       <button id="box-select" type="button" aria-pressed="false" aria-describedby="selection-hint">Box select</button>
       <button id="clear-selection" type="button" disabled>Clear selection</button>
-      <p id="selection-hint">Turn on Box select, then drag across the map to select hotspots.</p>
+      <p id="selection-hint">Turn on Box select, then drag across the map or PCA plot to select hotspots.</p>
     </div>
     <p id="status" role="status">Loading map…</p>
     <div class="layout">
       <svg id="map" viewBox="0 0 640 580" aria-label="Map of traffic accident hotspots in Taipei"></svg>
-      <section aria-live="polite"><h2>Selected hotspot</h2><p id="detail">Select hotspots to see their accident totals.</p></section>
+      <section class="pca-panel" aria-labelledby="pca-heading">
+        <h2 id="pca-heading">PCA of Hotspot Profiles</h2>
+        <p>Each point is a hotspot. Larger points indicate more accidents.</p>
+        <svg id="pca" viewBox="0 0 640 580" aria-label="Hotspot PCA scatterplot"></svg>
+        <div id="pca-legend" role="group" aria-label="Select a cluster"></div>
+      </section>
+      <section class="time-panel" aria-labelledby="heatmap-heading">
+        <h2 id="heatmap-heading">Accidents by Day and Hour</h2>
+        <div class="time-controls">
+          <p id="time-status">Loading accident counts…</p>
+          <button type="button" id="clear-time" disabled>Clear time filter</button>
+        </div>
+        <p>Select a day, hour, or cell to filter the map and PCA. The minimum applies to each hotspot’s all-period count.</p>
+        <div class="time-scroll"><div id="heatmap" role="group" aria-label="Accident counts by weekday and hour"></div></div>
+      </section>
+      <section class="details-panel" aria-live="polite"><h2>Selected hotspots</h2><p id="detail">Select hotspots to see their accident totals.</p></section>
     </div>
   </main>
 </body>
