@@ -12,7 +12,13 @@
 </head>
 <body>
   <main>
-    <h1>Taipei Traffic Accident Hotspots</h1>
+    <header class="app-header">
+      <span class="brand-icon" aria-hidden="true">TR</span>
+      <div><h1>TRACE <span>Taipei 2018–2025</span></h1>
+        <p>Traffic Risk Analysis &amp; Collision-scenario Explorer</p></div>
+      <button id="reset" type="button">Reset</button>
+    </header>
+    <div class="toolbar">
     <div class="map-controls">
       <label>Hex radius
         <select id="radius"><option value="150">150 m</option><option value="200">200 m</option><option value="250" selected>250 m</option><option value="300">300 m</option><option value="350">350 m</option><option value="400">400 m</option></select>
@@ -28,17 +34,26 @@
       <button id="clear-selection" type="button" disabled>Clear selection</button>
       <p id="selection-hint">Turn on Box select, then drag across the map or PCA plot to select hotspots.</p>
     </div>
-    <p id="status" role="status">Loading map…</p>
+    </div>
     <div class="layout">
-      <svg id="map" viewBox="0 0 640 580" aria-label="Map of traffic accident hotspots in Taipei"></svg>
+      <section class="map-panel" aria-labelledby="map-heading">
+        <h2 id="map-heading"><span class="view-id">V1</span> Taipei Hexagonal Hotspot Map</h2>
+        <div class="map-frame">
+          <svg id="map" viewBox="0 0 640 580" aria-label="Map of traffic accident hotspots in Taipei"></svg>
+        </div>
+        <div class="map-footer">
+          <div class="count-legend"><strong>Accident count</strong><span>0</span><span class="count-gradient" aria-hidden="true"></span><span id="legend-max">—</span></div>
+          <p id="status" role="status">Loading map…</p>
+        </div>
+      </section>
       <section class="pca-panel" aria-labelledby="pca-heading">
-        <h2 id="pca-heading">PCA of Hotspot Profiles</h2>
+        <h2 id="pca-heading"><span class="view-id">V2</span> Profile Projection (PCA)</h2>
         <p>Each point is a hotspot. Larger points indicate more accidents.</p>
         <svg id="pca" viewBox="0 0 640 580" aria-label="Hotspot PCA scatterplot"></svg>
         <div id="pca-legend" role="group" aria-label="Select a cluster"></div>
       </section>
       <section class="time-panel" aria-labelledby="heatmap-heading">
-        <h2 id="heatmap-heading">Accidents by Day and Hour</h2>
+        <h2 id="heatmap-heading"><span class="view-id">V3</span> Temporal Heatmap (Weekday × Hour)</h2>
         <div class="time-controls">
           <p id="time-status">Loading accident counts…</p>
           <button type="button" id="clear-time" disabled>Clear time filter</button>
@@ -46,7 +61,7 @@
         <p>Select a day, hour, or cell to filter the map and PCA. The minimum applies to each hotspot’s all-period count.</p>
         <div class="time-scroll"><div id="heatmap" role="group" aria-label="Accident counts by weekday and hour"></div></div>
       </section>
-      <section class="details-panel" aria-live="polite"><h2>Selected hotspots</h2><p id="detail">Select hotspots to see their accident totals.</p></section>
+      <section class="details-panel" aria-live="polite"><h2>Hotspot Details</h2><p id="detail">Select hotspots to see their accident totals.</p></section>
     </div>
   </main>
 </body>

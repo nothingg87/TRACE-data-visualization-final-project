@@ -16,7 +16,7 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, choo
   const projection = d3.geoMercator().fitExtent([[15, 15], [625, 565]], selectedDistrict ?? districts);
   const path = d3.geoPath(projection);
   const transform = proj4(tm2, "EPSG:4326");
-  const color = d3.scaleSequentialLog([1, d3.max(hotspots, h => h.accident_count) ?? 1], d3.interpolateBlues);
+  const color = d3.scaleSequential([0, d3.max(hotspots, h => h.accident_count) || 1], d3.interpolateYlOrRd);
 
   svg.append("g").selectAll("path").data(districts.features).join("path")
     .attr("d", path).attr("fill", "#edf0f2").attr("stroke", "#9caeb8")
@@ -38,6 +38,11 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, choo
         select(h.id);
       }
     });
+  svg.append("g").attr("class", "district-labels").attr("aria-hidden", "true")
+    .selectAll("text").data(selectedDistrict ? [selectedDistrict] : districts.features).join("text")
+    .attr("transform", d => "translate(" + path.centroid(d) + ")")
+    .text(d => d.properties.name_en.replace(/ Dist\.$/, ""));
+
   const brushLayer = svg.append("g").attr("class", "hotspot-brush");
   const brush = d3.brush().extent([[0, 0], [640, 580]]);
   brush.on("end", event => {

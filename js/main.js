@@ -102,9 +102,10 @@ function render() {
     detail.textContent = lines.join("\n");
   });
   select(Array.from(state.selectedHotspotIds).filter(id => byId.has(id)));
+  document.querySelector("#legend-max").textContent = (d3.max(visible, h => h.accident_count) ?? 0).toLocaleString("en-US");
   status.textContent = visible.length.toLocaleString("en-US") + " of " +
     regional.length.toLocaleString("en-US") + " hotspots shown in " +
-    (selectedDistrict?.properties.name_en ?? "Taipei") + " · Darker blue indicates more accidents.";
+    (selectedDistrict?.properties.name_en ?? "Taipei") + "";
 }
 
 async function loadRadius() {
@@ -119,6 +120,7 @@ async function loadRadius() {
   pcaSvg.selectAll("*").remove();
   legend.selectAll("*").remove();
   detail.textContent = "Select hotspots to see their accident totals.";
+  document.querySelector("#legend-max").textContent = "—";
   status.textContent = "Loading map…";
   try {
     const [topology, data, names, temporal] = await Promise.all([
@@ -159,6 +161,23 @@ boxSelect.addEventListener("click", () => {
   pcaSvg.classed("box-select-active", enabled);
 });
 clearSelection.addEventListener("click", () => select([]));
+
+document.querySelector("#reset").addEventListener("click", () => {
+  const reload = radius.value !== "250" || !current;
+  radius.value = "250";
+  minimum.value = "200";
+  district.value = "";
+  clusterCount.value = "4";
+  select([]);
+  if (boxSelect.getAttribute("aria-pressed") === "true") boxSelect.click();
+  if (reload) {
+    state.timeFilter = null;
+    clearTime.disabled = true;
+    loadRadius();
+  } else {
+    setTimeFilter(null);
+  }
+});
 
 district.addEventListener("change", render);
 clusterCount.addEventListener("change", render);

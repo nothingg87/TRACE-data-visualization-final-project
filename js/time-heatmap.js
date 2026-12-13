@@ -35,7 +35,7 @@ export function createHeatmap(grid, onFilter) {
     for (const hotspot of hotspots) {
       for (const [bin, count] of temporal[hotspot.id]) counts[bin] += count;
     }
-    const color = d3.scaleSequential([0, d3.max(counts) || 1], d3.interpolateBlues);
+    const color = d3.scaleSequential([0, d3.max(counts) || 1], d3.interpolateYlOrRd);
     for (const [bin, cell] of cells.entries()) {
       const day = Math.floor(bin / 24), hour = bin % 24;
       const description = timeLabel({ day, hour }) + " · Accidents: " + formatCount(counts[bin]);

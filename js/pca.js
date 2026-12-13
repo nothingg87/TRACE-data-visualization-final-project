@@ -18,6 +18,10 @@ export function drawPca(svg, legend, data, hotspots, k, toggleSelection, select,
   svg.append("rect").attr("x", left).attr("y", top)
     .attr("width", right - left).attr("height", bottom - top)
     .attr("fill", "transparent").on("click", () => select([]));
+  svg.append("g").attr("class", "plot-grid").attr("transform", "translate(0," + bottom + ")")
+    .call(d3.axisBottom(x).tickSize(top - bottom).tickFormat(() => ""));
+  svg.append("g").attr("class", "plot-grid").attr("transform", "translate(" + left + ",0)")
+    .call(d3.axisLeft(y).tickSize(left - right).tickFormat(() => ""));
   svg.append("g").attr("transform", "translate(0," + bottom + ")").call(d3.axisBottom(x));
   svg.append("g").attr("transform", "translate(" + left + ",0)").call(d3.axisLeft(y));
   svg.append("text").attr("x", (left + right) / 2).attr("y", height - 12)
