@@ -1,24 +1,43 @@
+import { drawClusterLegend } from "./cluster-style.js";
 import { drawMap } from "./hotspot-map.js";
+import { createRanking, scoreHotspots } from "./ranking.js";
+import { drawTimeNavigation, inMonthRange, rangeLabel, weekdayHour } from "./time-navigation.js";
+import { createIncidentTable } from "./incident-table.js";
 import { drawPca } from "./pca.js";
+import { createProfileComparison } from "./profile-comparison.js";
 import { createHeatmap, matchesTime, timeLabel } from "./time-heatmap.js";
 
 const radius = document.querySelector("#radius");
 const district = document.querySelector("#district");
 const minimum = document.querySelector("#minimum");
+const mapColor = document.querySelector("#map-color");
+const minimumCbi = document.querySelector("#minimum-cbi");
 const status = document.querySelector("#status");
 const detail = document.querySelector("#detail");
+const updateIncidents = createIncidentTable(document.querySelector("#incident-details"));
 const boxSelect = document.querySelector("#box-select");
 const clearSelection = document.querySelector("#clear-selection");
 const svg = d3.select("#map");
 const pcaSvg = d3.select("#pca");
 const legend = d3.select("#pca-legend");
+const mapLegend = d3.select("#map-cluster-legend");
 const clusterCount = document.querySelector("#cluster-count");
 const events = d3.dispatch("select", "hover");
+const ranking = createRanking(d3.select(".ranking-panel"), toggleSelection, hover);
+events.on("hover.ranking", ranking.hover);
+const updateProfile = createProfileComparison(d3.select(".profile-panel"));
 
 function hover(id) {
   events.call("hover", null, id);
 }
-const state = { selectedHotspotIds: new Set(), timeFilter: null };
+const state = { selectedHotspotIds: new Set(), timeFilter: null, monthRange: null };
+let updateTimeline;
+
+function setMonthRange(range) {
+  state.monthRange = range;
+  updateTimeline?.(range);
+  render();
+}
 const clearTime = document.querySelector("#clear-time");
 const timeStatus = document.querySelector("#time-status");
 const updateHeatmap = createHeatmap(d3.select("#heatmap"), filter => {
@@ -34,7 +53,10 @@ function setTimeFilter(filter) {
 }
 
 function inTimeWindow(hotspot) {
-  const rows = current.temporal[hotspot.id].filter(([bin]) => matchesTime(bin, state.timeFilter));
+  const rows = current.temporal[hotspot.id].filter(([slot]) =>
+    inMonthRange(slot, state.monthRange) &&
+    (!state.timeFilter || matchesTime(weekdayHour(slot), state.timeFilter))
+  );
   const sum = index => d3.sum(rows, row => row[index]);
   return {
     ...hotspot,
@@ -56,31 +78,56 @@ function toggleSelection(id) {
 }
 
 function render() {
-  if (!current || !minimum.value || !minimum.validity.valid) return;
+  if (!current || !minimum.validity.valid || !minimumCbi.validity.valid) return;
   const selectedDistrict = current.districts.features.find(d => d.properties.id === district.value);
   const regional = selectedDistrict ? current.hotspots.filter(h =>
     d3.geoContains(selectedDistrict, [h.centroid_lng, h.centroid_lat])
   ) : current.hotspots;
   const eligible = regional.filter(h => h.accident_count >= minimum.valueAsNumber);
-  const visible = state.timeFilter ? eligible.map(inTimeWindow).filter(h => h.accident_count > 0) : eligible;
+  const inWindow = state.timeFilter || state.monthRange ? eligible.map(inTimeWindow).filter(h => h.accident_count > 0) : eligible;
+  // Apply CBI filtering after normalization so changing the cutoff cannot change the scores.
+  const visible = scoreHotspots(inWindow).filter(h => h.cbi >= minimumCbi.valueAsNumber);
+  const nameOf = h => current.placeNames.get(h.q + "_" + h.r) || h.id;
+  events.on("select.ranking", ids => ranking.render(visible, ids, nameOf));
   const eligibleById = new Map(eligible.map(h => [h.id, h]));
   events.on("select.time", ids => {
-    const scope = ids.size ? Array.from(ids, id => eligibleById.get(id)) : eligible;
-    updateHeatmap(scope, current.temporal, state.timeFilter);
+    const scope = ids.size ? Array.from(ids, id => eligibleById.get(id)) :
+      minimumCbi.valueAsNumber > 0 ? visible : eligible;
+    updateHeatmap(scope, current.temporal, state.timeFilter, state.monthRange);
     const filterLabel = state.timeFilter ? timeLabel(state.timeFilter) : "All times";
-    timeStatus.textContent = filterLabel + " · " +
+    timeStatus.textContent = rangeLabel(state.monthRange) + " · " + filterLabel + " · " +
       (ids.size ? "Selected hotspots" : "Hotspots matching map filters") + " · Taipei local time";
   });
+  events.on("select.profile", ids => updateProfile({
+    city: current.hotspots,
+    radius: radius.value,
+    monthRange: state.monthRange,
+    hourFilter: state.timeFilter,
+    district: selectedDistrict ? regional : null,
+    districtName: selectedDistrict?.properties.name_en,
+    selected: Array.from(ids, id => eligibleById.get(id))
+  }));
   const byId = new Map(visible.map(h => [h.id, h]));
   svg.selectAll("*").remove();
   pcaSvg.selectAll("*").remove();
+  const k = Number(clusterCount.value);
+  const clusterMode = mapColor.value === "cluster";
+  mapLegend.property("hidden", !clusterMode);
+  document.querySelector(".count-legend").hidden = clusterMode;
+  const highlightMapLegend = clusterMode ?
+    drawClusterLegend(mapLegend, current.data.cluster_names[k], visible, k, select) : null;
   const map = drawMap(
-    svg, current.districts, visible, toggleSelection, selectedDistrict, chooseDistrict, select, hover
+    svg, current.districts, visible, toggleSelection, selectedDistrict, chooseDistrict, select, hover, mapColor.value, k
   );
-  const pca = drawPca(pcaSvg, legend, current.data, visible, Number(clusterCount.value), toggleSelection, select, hover);
-  events.on("select.map", map.highlight).on("select.pca", pca.highlight);
+  const pca = drawPca(pcaSvg, legend, current.data, visible, k, toggleSelection, select, hover);
+  events.on("select.map", map.highlight).on("select.pca", pca.highlight)
+    .on("select.mapLegend", highlightMapLegend);
   events.on("hover.map", map.hover).on("hover.pca", pca.hover);
   events.on("select.detail", ids => {
+    updateIncidents({
+      ids, radius: radius.value, hotspots: byId, nameOf,
+      monthRange: state.monthRange, hourFilter: state.timeFilter
+    });
     const hotspots = Array.from(ids, id => byId.get(id));
     if (!hotspots.length) {
       detail.textContent = "Select hotspots to see their accident totals.";
@@ -102,7 +149,11 @@ function render() {
     detail.textContent = lines.join("\n");
   });
   select(Array.from(state.selectedHotspotIds).filter(id => byId.has(id)));
-  document.querySelector("#legend-max").textContent = (d3.max(visible, h => h.accident_count) ?? 0).toLocaleString("en-US");
+  const cbiMode = mapColor.value === "cbi";
+  document.querySelector("#legend-label").textContent = cbiMode ? "Estimated CBI" : "Accident count";
+  document.querySelector(".count-gradient").classList.toggle("cbi-gradient", cbiMode);
+  document.querySelector("#legend-max").textContent = cbiMode ? "2" :
+    (d3.max(visible, h => h.accident_count) ?? 0).toLocaleString("en-US");
   status.textContent = visible.length.toLocaleString("en-US") + " of " +
     regional.length.toLocaleString("en-US") + " hotspots shown in " +
     (selectedDistrict?.properties.name_en ?? "Taipei") + "";
@@ -111,23 +162,29 @@ function render() {
 async function loadRadius() {
   const version = ++request;
   const meters = radius.value;
-  events.on("select.time", null);
+  events.on("select.time", null).on("select.profile", null).on("select.ranking", null);
+  ranking.render([], new Set(), h => h.id);
+  updateProfile({});
   current = null;
+  updateIncidents(null);
+  events.on("select.detail", null);
   select([]);
   updateHeatmap([], {}, state.timeFilter);
   timeStatus.textContent = "Loading accident counts…";
   svg.selectAll("*").remove();
   pcaSvg.selectAll("*").remove();
   legend.selectAll("*").remove();
+  mapLegend.selectAll("*").remove();
   detail.textContent = "Select hotspots to see their accident totals.";
   document.querySelector("#legend-max").textContent = "—";
   status.textContent = "Loading map…";
   try {
-    const [topology, data, names, temporal] = await Promise.all([
+    const [topology, data, names, temporal, monthlyCounts] = await Promise.all([
       d3.json("./geo/hex_" + meters + ".json"),
       d3.json("./data/hotspots_" + meters + ".json"),
       d3.csv("./data/hex_grid_names_" + meters + ".csv"),
-      d3.json("./data/temporal_" + meters + ".json")
+      d3.json("./data/temporal_" + meters + ".json"),
+      updateTimeline ? null : d3.json("./data/monthly.json")
     ]);
     if (version !== request) return;
     const districts = topojson.feature(topology, topology.objects.map);
@@ -139,11 +196,15 @@ async function loadRadius() {
     district.value = previous;
     const placeNames = new Map(names.map(row => [row.id, row.name_en.trim()]));
     current = { districts, data, hotspots: data.hotspots, placeNames, temporal };
+    if (!updateTimeline) updateTimeline = drawTimeNavigation(d3.select(".month-panel"), monthlyCounts, setMonthRange);
+    updateTimeline(state.monthRange);
     render();
   } catch (error) {
     if (version === request) {
       status.textContent = "Unable to load the map: " + error.message;
       timeStatus.textContent = "Accident counts unavailable.";
+      if (!updateTimeline) document.querySelector(".month-range").textContent = "Monthly counts unavailable.";
+      document.querySelector(".profile-summary").textContent = "Profiles unavailable.";
     }
   }
 }
@@ -166,6 +227,11 @@ document.querySelector("#reset").addEventListener("click", () => {
   const reload = radius.value !== "250" || !current;
   radius.value = "250";
   minimum.value = "200";
+  minimumCbi.value = "0";
+  mapColor.value = "count";
+  state.monthRange = null;
+  updateTimeline?.(null);
+  ranking.reset();
   district.value = "";
   clusterCount.value = "4";
   select([]);
@@ -183,6 +249,13 @@ district.addEventListener("change", render);
 clusterCount.addEventListener("change", render);
 radius.addEventListener("change", loadRadius);
 minimum.addEventListener("input", render);
+minimumCbi.addEventListener("input", render);
+minimumCbi.addEventListener("change", () => {
+  if (minimumCbi.validity.valid) return;
+  minimumCbi.value = Math.max(0, Math.min(2, Math.round((minimumCbi.valueAsNumber || 0) * 10) / 10));
+  render();
+});
+mapColor.addEventListener("change", render);
 minimum.addEventListener("change", () => {
   if (minimum.value && minimum.validity.valid) return;
   minimum.value = Math.max(1, Math.min(400, Math.round(minimum.valueAsNumber || 1)));

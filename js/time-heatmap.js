@@ -1,3 +1,5 @@
+import { inMonthRange, weekdayHour } from "./time-navigation.js";
+
 const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const hourLabel = hour => String(hour).padStart(2, "0");
 const formatCount = d3.format(",d");
@@ -30,10 +32,12 @@ export function createHeatmap(grid, onFilter) {
     return label;
   });
 
-  return (hotspots, temporal, filter) => {
+  return (hotspots, temporal, filter, monthRange) => {
     const counts = new Array(168).fill(0);
     for (const hotspot of hotspots) {
-      for (const [bin, count] of temporal[hotspot.id]) counts[bin] += count;
+      for (const [slot, count] of temporal[hotspot.id]) {
+        if (inMonthRange(slot, monthRange)) counts[weekdayHour(slot)] += count;
+      }
     }
     const color = d3.scaleSequential([0, d3.max(counts) || 1], d3.interpolateYlOrRd);
     for (const [bin, cell] of cells.entries()) {

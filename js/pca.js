@@ -1,5 +1,4 @@
-const colors = ["#0072b2", "#d55e00", "#008762", "#a34d8c", "#87612e", "#56606a"];
-const shapes = [d3.symbolCircle, d3.symbolSquare, d3.symbolTriangle, d3.symbolDiamond, d3.symbolCross, d3.symbolStar];
+import { clusterColor, clusterShape, drawClusterLegend } from "./cluster-style.js";
 
 export function drawPca(svg, legend, data, hotspots, k, toggleSelection, select, hover) {
   const width = 640;
@@ -32,8 +31,8 @@ export function drawPca(svg, legend, data, hotspots, k, toggleSelection, select,
   const points = svg.append("g").selectAll("path").data(hotspots, h => h.id).join("path")
     .attr("class", "pca-point")
     .attr("transform", h => "translate(" + x(h.pca.pc1) + "," + y(h.pca.pc2) + ")")
-    .attr("d", d3.symbol(h => shapes[cluster(h)], h => size(h.accident_count)))
-    .attr("fill", h => colors[cluster(h)])
+    .attr("d", d3.symbol(h => clusterShape(cluster(h)), h => size(h.accident_count)))
+    .attr("fill", h => clusterColor(cluster(h)))
     .attr("role", "button").attr("tabindex", 0)
     .attr("aria-label", h => "Hotspot " + h.id + ", Cluster " + (cluster(h) + 1))
     .attr("aria-pressed", "false")
@@ -72,29 +71,13 @@ export function drawPca(svg, legend, data, hotspots, k, toggleSelection, select,
   });
   brushLayer.call(brush);
 
-  const grouped = d3.group(hotspots, cluster);
-  const buttons = legend.selectAll("button").data(d3.range(k)).join("button")
-    .attr("type", "button")
-    .attr("title", c => data.cluster_names[k][c]?.name ?? null)
-    .attr("aria-pressed", "false")
-    .property("disabled", c => !grouped.has(c))
-    .on("click", function (_, c) {
-      select(this.getAttribute("aria-pressed") === "true" ? [] : grouped.get(c).map(h => h.id));
-    });
-  buttons.each(function (c) {
-    const button = d3.select(this);
-    button.selectAll("*").remove();
-    button.append("svg").attr("viewBox", "0 0 20 20").attr("aria-hidden", "true")
-      .append("path").attr("transform", "translate(10,10)")
-      .attr("d", d3.symbol(shapes[c], 70)()).attr("fill", colors[c]);
-    button.append("span").text("Cluster " + (c + 1) + " (" + (grouped.get(c)?.length ?? 0) + ")");
-  });
+  const highlightLegend = drawClusterLegend(legend, data.cluster_names[k], hotspots, k, select);
 
   return {
     highlight(ids) {
       points.attr("aria-pressed", h => ids.has(h.id));
       points.filter(h => ids.has(h.id)).raise();
-      buttons.attr("aria-pressed", c => grouped.has(c) && grouped.get(c).every(h => ids.has(h.id)));
+      highlightLegend(ids);
     },
     hover(id) {
       points.classed("is-hovered", h => h.id === id);
