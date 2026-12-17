@@ -1,50 +1,78 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TRACE | Taipei Traffic Accident Hotspots</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./css/style.css">
   <script defer src="./lib/d3.v7.min.js"></script>
   <script defer src="./lib/topojson-client.min.js"></script>
   <script defer src="./lib/proj4.js"></script>
   <script type="module" src="./js/main.js"></script>
 </head>
+
 <body>
   <main>
     <header class="app-header">
-      <span class="brand-icon" aria-hidden="true">TR</span>
-      <div><h1>TRACE <span>Taipei 2018–2025</span></h1>
-        <p>Traffic Risk Analysis &amp; Collision-scenario Explorer</p></div>
+      <span class="brand" aria-hidden="true">
+        <svg class="brand-icon" width="100%" height="100%">
+          <use href="./assets/logo.svg"></use>
+        </svg>
+      </span>
+      <div class="header-title">
+        <h1>TRACE</h1>
+        &dash;
+        <p>Taipei Traffic Risk Analysis &amp; Collision-scenario Explorer</p>
+        <span>2018–2025</span>
+      </div>
       <button id="reset" type="button">Reset</button>
     </header>
     <div class="toolbar">
-    <div class="map-controls">
-      <label>Hex radius
-        <select id="radius"><option value="150">150 m</option><option value="200">200 m</option><option value="250" selected>250 m</option><option value="300">300 m</option><option value="350">350 m</option><option value="400">400 m</option></select>
-      </label>
-      <label>District <select id="district"><option value="">All districts</option></select></label>
-      <label>Minimum accidents <input id="minimum" type="number" min="1" max="400" step="1" value="200" required></label>
-      <label>Map color <select id="map-color"><option value="count">Accident count</option><option value="cbi">Estimated CBI</option><option value="cluster">Contextual profile</option></select></label>
-      <label>Minimum CBI <input id="minimum-cbi" type="number" min="0" max="2" step="0.1" value="0" required></label>
-      <label>PCA clusters
-        <select id="cluster-count"><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option></select>
-      </label>
-    </div>
-    <div class="selection-controls">
-      <button id="box-select" type="button" aria-pressed="false" aria-describedby="selection-hint">Box select</button>
-      <button id="clear-selection" type="button" disabled>Clear selection</button>
-      <p id="selection-hint">Turn on Box select, then drag across the map or PCA plot to select hotspots.</p>
-    </div>
+      <div class="map-controls">
+        <label>Hex radius
+          <select id="radius">
+            <option value="150">150 m</option>
+            <option value="200">200 m</option>
+            <option value="250" selected>250 m</option>
+            <option value="300">300 m</option>
+            <option value="350">350 m</option>
+            <option value="400">400 m</option>
+          </select>
+        </label>
+        <label>Minimum accidents <input id="minimum" type="number" min="50" max="400" step="10" value="50"
+            required></label>
+        <label>Map color <select id="map-color">
+            <option value="count">Accident count</option>
+            <option value="cbi">Estimated CBI</option>
+            <option value="cluster">Contextual profile</option>
+          </select></label>
+        <label>Minimum CBI <input id="minimum-cbi" type="number" min="0" max="2" step="0.1" value="0" required></label>
+        <label>PCA clusters
+          <select id="cluster-count">
+            <option value="3">3</option>
+            <option value="4" selected>4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+          </select>
+        </label>
+      </div>
+      <div class="selection-controls">
+        <button id="box-select" type="button" aria-pressed="false" aria-describedby="selection-hint">Box select</button>
+        <button id="clear-selection" type="button" disabled>Clear selection</button>
+        <p id="selection-hint">Turn on Box select, then drag across the map or PCA plot to select hotspots.</p>
+      </div>
     </div>
     <section class="month-panel" aria-labelledby="month-heading">
-      <div class="month-heading-row">
+      <!-- <div class="month-heading-row">
         <h2 id="month-heading"><span class="view-id">V0</span> Monthly Accident Timeline</h2>
-        <span class="month-range" role="status">Loading months…</span>
-        <button id="clear-months" type="button" disabled>Clear month filter</button>
-      </div>
+        <button id="clear-months" type="button" disabled>Clear</button>
+      </div> -->
       <div class="month-content">
-        <svg viewBox="0 0 640 55" preserveAspectRatio="none" aria-label="Brush a range of months. Bars show citywide monthly accident counts."></svg>
+        <span class="month-range" role="status">Loading months…</span>
+        <svg viewBox="0 0 640 55" preserveAspectRatio="none"
+          aria-label="Brush a range of months. Bars show citywide monthly accident counts."></svg>
         <div class="month-years" role="group" aria-label="Filter by year"></div>
         <p class="month-hover" aria-hidden="true"></p>
       </div>
@@ -54,33 +82,75 @@
         <h2 id="map-heading"><span class="view-id">V1</span> Taipei Hexagonal Hotspot Map</h2>
         <div class="map-frame">
           <svg id="map" viewBox="0 0 640 580" aria-label="Map of traffic accident hotspots in Taipei"></svg>
-        </div>
-        <div class="map-footer">
-          <div class="count-legend"><strong id="legend-label">Accident count</strong><span>0</span><span class="count-gradient" aria-hidden="true"></span><span id="legend-max">—</span></div>
-          <div id="map-cluster-legend" class="cluster-legend" role="group" aria-label="Select a map cluster" hidden></div>
-          <p id="status" role="status">Loading map…</p>
+          <details class="details-panel" open>
+            <summary id="detail-heading">Hotspot Details<span class="details-toggle" aria-hidden="true"></span>
+            </summary>
+            <p id="detail" aria-live="polite">Select hotspots to see their accident totals.</p>
+            <details id="incident-details" hidden>
+              <summary>Incident records</summary>
+              <p class="incident-status" role="status"></p>
+              <div class="incident-scroll">
+                <table hidden aria-label="Filtered traffic accident records">
+                  <thead>
+                    <tr>
+                      <th scope="col">Date</th>
+                      <th scope="col">Time</th>
+                      <th scope="col">Hotspot</th>
+                      <th scope="col">Category</th>
+                      <th scope="col">Accident type</th>
+                      <th scope="col">Deaths</th>
+                      <th scope="col">Injuries</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="incident-pages" hidden>
+                <button class="incident-previous" type="button">Previous</button>
+                <span class="incident-page" aria-live="polite"></span>
+                <button class="incident-next" type="button">Next</button>
+              </div>
+            </details>
+          </details>
+          <div class="map-legend">
+            <p id="status" role="status">Loading map…</p>
+            <div class="count-legend">
+              <strong id="legend-label">Accident count</strong>
+              <span>0</span>
+              <span class="count-gradient" aria-hidden="true"></span>
+              <span id="legend-max">—</span>
+            </div>
+            <div id="map-cluster-legend" class="cluster-legend" role="group" aria-label="Select a map cluster"
+              hidden></div>
+          </div>
         </div>
       </section>
       <section class="pca-panel" aria-labelledby="pca-heading">
         <h2 id="pca-heading"><span class="view-id">V2</span> Profile Projection (PCA)</h2>
-        <p>Each point is a hotspot. Larger points indicate more accidents.</p>
+        <!-- <p>Each point is a hotspot. Larger points indicate more accidents.</p> -->
         <svg id="pca" viewBox="0 0 640 580" aria-label="Hotspot PCA scatterplot"></svg>
         <div id="pca-legend" class="cluster-legend" role="group" aria-label="Select a cluster"></div>
       </section>
       <section class="time-panel" aria-labelledby="heatmap-heading">
-        <h2 id="heatmap-heading"><span class="view-id">V3</span> Temporal Heatmap (Weekday × Hour)</h2>
+        <h2 id="heatmap-heading"><span class="view-id">V3</span> Temporal Heatmap</h2>
         <div class="time-controls">
           <p id="time-status">Loading accident counts…</p>
-          <button type="button" id="clear-time" disabled>Clear time filter</button>
+          <button type="button" id="clear-time" disabled>Clear</button>
         </div>
-        <p>Select a day, hour, or cell to filter the map and PCA. The minimum applies to each hotspot’s all-period count.</p>
-        <div class="time-scroll"><div id="heatmap" role="group" aria-label="Accident counts by weekday and hour"></div></div>
+        <!-- <p>Select a day, hour, or cell to filter the map and PCA. The minimum applies to each hotspot’s all-period count.</p> -->
+        <div class="time-scroll">
+          <div id="heatmap" role="group" aria-label="Accident counts by weekday and hour"></div>
+        </div>
       </section>
       <section class="profile-panel" aria-labelledby="profile-heading">
         <h2 id="profile-heading"><span class="view-id">V4</span> Profile vs. City Baseline</h2>
         <div class="profile-content">
-          <div class="profile-actions"><p class="profile-summary">Loading profiles…</p><button id="find-similar" type="button" disabled>Find similar</button></div>
-          <div class="profile-legend"><span class="city-key">Taipei baseline</span><span class="district-key">District baseline when comparing selected hotspots</span></div>
+          <div class="profile-actions">
+            <p class="profile-summary">Loading profiles…</p><button id="find-similar" type="button" disabled>Find
+              similar</button>
+          </div>
+          <div class="profile-legend"><span class="city-key">Taipei baseline</span><span class="district-key">District
+              baseline when comparing selected hotspots</span></div>
           <div class="profile-rows"></div>
           <p class="profile-period">Profiles use the full 2018–2025 period.</p>
         </div>
@@ -88,33 +158,23 @@
       <section class="ranking-panel" aria-labelledby="ranking-heading">
         <h2 id="ranking-heading"><span class="view-id">V5</span> Hotspot Ranking</h2>
         <div class="ranking-controls">
-          <label>View <select id="rank-mode"><option value="ranking">Ranking</option><option value="similar">Similar hotspots</option></select></label>
-          <label>Sort by <select id="rank-metric"><option value="cbi">CBI</option><option value="sri">SRI</option><option value="ssi">SSI</option></select></label>
+          <label>View <select id="rank-mode">
+              <option value="ranking">Ranking</option>
+              <option value="similar">Similar hotspots</option>
+            </select></label>
+          <label>Sort by <select id="rank-metric">
+              <option value="cbi">CBI</option>
+              <option value="sri">SRI</option>
+              <option value="ssi">SSI</option>
+            </select></label>
         </div>
         <p class="ranking-message">Loading hotspots…</p>
         <ol id="ranking-rows"></ol>
-        <p class="ranking-note">Estimated CBI = frequency (SRI) + severity (SSI). It uses recorded deaths. 30-day fatality coverage is unverified.</p>
-      </section>
-      <section class="details-panel" aria-labelledby="detail-heading">
-        <h2 id="detail-heading">Hotspot Details</h2>
-        <p id="detail" aria-live="polite">Select hotspots to see their accident totals.</p>
-        <details id="incident-details" hidden>
-          <summary>Incident records</summary>
-          <p class="incident-status" role="status"></p>
-          <div class="incident-scroll">
-            <table hidden aria-label="Filtered traffic accident records">
-              <thead><tr><th scope="col">Date</th><th scope="col">Time</th><th scope="col">Hotspot</th><th scope="col">Category</th><th scope="col">Accident type</th><th scope="col">Deaths</th><th scope="col">Injuries</th></tr></thead>
-              <tbody></tbody>
-            </table>
-          </div>
-          <div class="incident-pages" hidden>
-            <button class="incident-previous" type="button">Previous</button>
-            <span class="incident-page" aria-live="polite"></span>
-            <button class="incident-next" type="button">Next</button>
-          </div>
-        </details>
+        <p class="ranking-note">Estimated CBI = frequency (SRI) + severity (SSI). It uses recorded deaths. 30-day
+          fatality coverage is unverified.</p>
       </section>
     </div>
   </main>
 </body>
+
 </html>

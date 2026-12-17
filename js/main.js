@@ -8,7 +8,6 @@ import { createProfileComparison } from "./profile-comparison.js";
 import { createHeatmap, matchesTime, timeLabel } from "./time-heatmap.js";
 
 const radius = document.querySelector("#radius");
-const district = document.querySelector("#district");
 const minimum = document.querySelector("#minimum");
 const mapColor = document.querySelector("#map-color");
 const minimumCbi = document.querySelector("#minimum-cbi");
@@ -31,6 +30,7 @@ function hover(id) {
   events.call("hover", null, id);
 }
 const state = { selectedHotspotIds: new Set(), timeFilter: null, monthRange: null };
+let selectedDistrictId = "";
 let updateTimeline;
 
 function setMonthRange(range) {
@@ -79,7 +79,7 @@ function toggleSelection(id) {
 
 function render() {
   if (!current || !minimum.validity.valid || !minimumCbi.validity.valid) return;
-  const selectedDistrict = current.districts.features.find(d => d.properties.id === district.value);
+  const selectedDistrict = current.districts.features.find(d => d.properties.id === selectedDistrictId);
   const regional = selectedDistrict ? current.hotspots.filter(h =>
     d3.geoContains(selectedDistrict, [h.centroid_lng, h.centroid_lat])
   ) : current.hotspots;
@@ -96,7 +96,7 @@ function render() {
     updateHeatmap(scope, current.temporal, state.timeFilter, state.monthRange);
     const filterLabel = state.timeFilter ? timeLabel(state.timeFilter) : "All times";
     timeStatus.textContent = rangeLabel(state.monthRange) + " · " + filterLabel + " · " +
-      (ids.size ? "Selected hotspots" : "Hotspots matching map filters") + " · Taipei local time";
+      (ids.size ? "Selected hotspots" : "Hotspots matching map filters");
   });
   events.on("select.profile", ids => updateProfile({
     city: current.hotspots,
@@ -155,8 +155,7 @@ function render() {
   document.querySelector("#legend-max").textContent = cbiMode ? "2" :
     (d3.max(visible, h => h.accident_count) ?? 0).toLocaleString("en-US");
   status.textContent = visible.length.toLocaleString("en-US") + " of " +
-    regional.length.toLocaleString("en-US") + " hotspots shown in " +
-    (selectedDistrict?.properties.name_en ?? "Taipei") + "";
+    regional.length.toLocaleString("en-US");
 }
 
 async function loadRadius() {
@@ -188,12 +187,6 @@ async function loadRadius() {
     ]);
     if (version !== request) return;
     const districts = topojson.feature(topology, topology.objects.map);
-    const previous = district.value;
-    district.replaceChildren(new Option("All districts", ""));
-    for (const feature of districts.features) {
-      district.add(new Option(feature.properties.name_en, feature.properties.id));
-    }
-    district.value = previous;
     const placeNames = new Map(names.map(row => [row.id, row.name_en.trim()]));
     current = { districts, data, hotspots: data.hotspots, placeNames, temporal };
     if (!updateTimeline) updateTimeline = drawTimeNavigation(d3.select(".month-panel"), monthlyCounts, setMonthRange);
@@ -210,7 +203,7 @@ async function loadRadius() {
 }
 
 function chooseDistrict(id) {
-  district.value = district.value === id ? "" : id;
+  selectedDistrictId = selectedDistrictId === id ? "" : id;
   render();
 }
 
@@ -232,7 +225,7 @@ document.querySelector("#reset").addEventListener("click", () => {
   state.monthRange = null;
   updateTimeline?.(null);
   ranking.reset();
-  district.value = "";
+  selectedDistrictId = "";
   clusterCount.value = "4";
   select([]);
   if (boxSelect.getAttribute("aria-pressed") === "true") boxSelect.click();
@@ -245,7 +238,6 @@ document.querySelector("#reset").addEventListener("click", () => {
   }
 });
 
-district.addEventListener("change", render);
 clusterCount.addEventListener("change", render);
 radius.addEventListener("change", loadRadius);
 minimum.addEventListener("input", render);
