@@ -17,7 +17,7 @@ export function rangeLabel(range) {
 
 export function drawTimeNavigation(root, monthlyCounts, onFilter) {
   const status = root.select(".month-range");
-  const tooltip = root.select(".month-hover");
+  const tooltip = root.select(".month-tooltip");
   const svg = root.select("svg");
   const width = 640;
   const height = 55;
@@ -46,8 +46,16 @@ export function drawTimeNavigation(root, monthlyCounts, onFilter) {
   layer.call(brush);
   svg.on("pointermove", event => {
     const index = indexAt(d3.pointer(event, svg.node())[0]);
-    tooltip.text(monthName(index) + " · " + monthlyCounts[index].toLocaleString("en-US") + " accidents");
-  }).on("pointerleave", () => tooltip.text(""));
+    const element = tooltip.node();
+    tooltip.text(monthName(index) + " · " + monthlyCounts[index].toLocaleString("en-US") + " accidents")
+      .attr("aria-hidden", "false")
+      .style("display", "block");
+    const left = Math.max(8, Math.min(event.clientX + 12, window.innerWidth - element.offsetWidth - 8));
+    const top = Math.max(8, Math.min(event.clientY + 12, window.innerHeight - element.offsetHeight - 8));
+    tooltip.style("left", left + "px").style("top", top + "px");
+  }).on("pointerleave", () => {
+    tooltip.attr("aria-hidden", "true").style("display", "none");
+  });
 
   const years = root.select(".month-years").selectAll("button").data(d3.range(8)).join("button")
     .attr("type", "button")
