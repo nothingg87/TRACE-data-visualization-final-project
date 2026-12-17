@@ -14,30 +14,60 @@ function cellGeometry(hotspot, transform) {
   return { type: "Polygon", coordinates: [ring] };
 }
 
-export function drawMap(svg, districts, hotspots, select, selectedDistrict, chooseDistrict, selectBox, hover, colorMode, k) {
-  const projection = d3.geoMercator().fitExtent([[15, 15], [625, 565]], selectedDistrict ?? districts);
+export function drawMap(svg, districts, hotspots, select, selectedDistrict, previousDistrict, chooseDistrict, selectBox, hover, colorMode, k, nameOf, clusterNames) {
+  const projection = d3.geoMercator().fitExtent([[15, 15], [625, 565]], districts);
   const path = d3.geoPath(projection);
+  const startingTransform = d3.zoomTransform(svg.node());
   const transform = proj4(tm2, "EPSG:4326");
+  const frame = d3.select(svg.node().parentNode);
+  const tooltip = frame.select(".map-tooltip");
   const inClusterMode = colorMode === "cluster";
   const cluster = h => h.clusters[k];
   const color = colorMode === "cbi"
     ? d3.scaleQuantize([0, 2], d3.range(5).map(i => d3.interpolateYlOrRd(i / 4)))
     : d3.scaleSequential([0, d3.max(hotspots, h => h.accident_count) || 1], d3.interpolateYlOrRd);
 
-  svg.append("g").selectAll("path").data(districts.features).join("path")
-    .attr("d", path).attr("fill", "#edf0f2").attr("stroke", "#9caeb8")
-    .attr("class", "district").attr("opacity", d => selectedDistrict && d !== selectedDistrict ? 0.22 : 1)
-    .style("cursor", "pointer").on("click", (_, d) => chooseDistrict(d.properties.id))
-    .append("title").text(d => d.properties.name_en);
+  const mapLayer = svg.append("g").attr("class", "map-zoom-layer");
+  const districtFills = mapLayer.append("g").attr("class", "district-fills")
+    .selectAll("path").data(districts.features).join("path")
+    .attr("d", path).attr("fill", "#edf0f2")
+    .attr("fill-opacity", d => previousDistrict && d !== previousDistrict ? 0.22 : 0.55)
+    .attr("class", "district")
+    .style("cursor", "pointer").on("click", (_, d) => chooseDistrict(d.properties.id));
+  districtFills.append("title").text(d => d.properties.name_en);
+  districtFills.transition("district-opacity").duration(650)
+    .attr("fill-opacity", d => selectedDistrict && d !== selectedDistrict ? 0.22 : 0.55);
 
   const geometry = new Map(hotspots.map(h => [h.id, cellGeometry(h, transform)]));
-  const cells = svg.append("g").selectAll("path").data(hotspots, h => h.id).join("path")
+  const cells = mapLayer.append("g").attr("class", "hotspot-cells").selectAll("path").data(hotspots, h => h.id).join("path")
     .attr("class", "cell").attr("d", h => path(geometry.get(h.id)))
     .attr("fill", h => inClusterMode ? clusterColor(cluster(h)) : color(colorMode === "cbi" ? h.cbi : h.accident_count)).attr("tabindex", 0)
     .attr("role", "button").attr("aria-label", h => "Hotspot " + h.id + (inClusterMode ? ", Cluster " + (cluster(h) + 1) : ""))
     .attr("aria-pressed", "false")
-    .on("pointerenter focus", (_, h) => hover(h.id))
-    .on("pointerleave blur", () => hover(null))
+    .on("pointerenter focus", (event, h) => {
+      hover(h.id);
+      const location = nameOf(h) || h.id;
+      const clusterName = clusterNames[cluster(h)]?.name ?? "Cluster " + (cluster(h) + 1);
+      tooltip.text([
+        location,
+        "Accidents: " + h.accident_count.toLocaleString("en-US"),
+        "Deaths: " + h.profile.death_count.toLocaleString("en-US"),
+        "Injuries: " + h.profile.injure_count.toLocaleString("en-US"),
+        "Cluster: " + clusterName
+      ].join("\n"))
+        .attr("aria-hidden", "false").style("display", "block");
+      if (event.type === "focus") {
+        const bounds = event.currentTarget.getBoundingClientRect();
+        positionTooltip(bounds.left + bounds.width / 2, bounds.top + bounds.height / 2);
+      } else {
+        positionTooltip(event.clientX, event.clientY);
+      }
+    })
+    .on("pointermove", event => positionTooltip(event.clientX, event.clientY))
+    .on("pointerleave blur", () => {
+      hover(null);
+      tooltip.attr("aria-hidden", "true").style("display", "none");
+    })
     .on("click", (_, h) => select(h.id))
     .on("keydown", (event, h) => {
       if (event.key === "Enter" || event.key === " ") {
@@ -45,7 +75,7 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, choo
         select(h.id);
       }
     });
-  const symbols = svg.append("g").attr("class", "map-cluster-symbols").attr("aria-hidden", "true")
+  const symbols = mapLayer.append("g").attr("class", "map-cluster-symbols").attr("aria-hidden", "true")
     .selectAll("path").data(inClusterMode ? hotspots : []).join("path")
     .attr("transform", h => "translate(" + path.centroid(geometry.get(h.id)) + ")")
     .attr("d", d3.symbol(h => clusterShape(cluster(h)), h => {
@@ -53,10 +83,54 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, choo
       return Math.min(100, Math.min(x1 - x0, y1 - y0) ** 2 * 0.19);
     }));
 
-  svg.append("g").attr("class", "district-labels").attr("aria-hidden", "true")
-    .selectAll("text").data(selectedDistrict ? [selectedDistrict] : districts.features).join("text")
-    .attr("transform", d => "translate(" + path.centroid(d) + ")")
-    .text(d => d.properties.name_en.replace(/ Dist\.$/, ""));
+  const districtBoundaries = mapLayer.append("g").attr("class", "district-boundaries").attr("pointer-events", "none")
+    .selectAll("path").data(districts.features).join("path")
+    .attr("d", path).attr("fill", "none").attr("stroke", "#8296a3")
+    .attr("stroke-opacity", d => previousDistrict && d !== previousDistrict ? 0.3 : 0.8);
+  districtBoundaries.transition("district-opacity").duration(650)
+    .attr("stroke-opacity", d => selectedDistrict && d !== selectedDistrict ? 0.3 : 0.8);
+
+  const labelFeatures = selectedDistrict ? [selectedDistrict] : districts.features;
+  const labelGroup = mapLayer.append("g").attr("class", "district-labels");
+  const labels = labelGroup.selectAll("text").data(labelFeatures).join("text")
+    .attr("class", "district-label")
+    .attr("text-anchor", "middle")
+    .text(d => d.properties.name_en.replace(/ District$/, "").replace(/ Dist\.$/, ""));
+  let zoomTransform = startingTransform;
+  const labelPixelSize = 12;
+  const labelStrokeRatio = 2 / 13;
+  function updateLabelSize() {
+    const screenScale = svg.node().getScreenCTM()?.a || 1;
+    const fontSize = labelPixelSize / (screenScale * zoomTransform.k);
+    labelGroup.style("font-size", fontSize + "px")
+      .style("stroke-width", fontSize * labelStrokeRatio + "px");
+  }
+  updateLabelSize();
+  d3.select(window).on("resize.map-labels", updateLabelSize);
+
+  const placed = [];
+  const offsets = [
+    [0, 0], [0, -18], [0, 18], [-24, 0], [24, 0], [0, -36], [0, 36],
+    [-42, -18], [42, -18], [-42, 18], [42, 18], [-48, 0], [48, 0],
+    [0, -54], [0, 54], [-60, -30], [60, -30], [-60, 30], [60, 30]
+  ];
+  labels.each(function (district) {
+    const [x, y] = path.centroid(district);
+    const width = this.getComputedTextLength();
+    const height = this.getBBox().height;
+    const offset = offsets.find(([dx, dy]) => {
+      const box = { x0: x + dx - width / 2, x1: x + dx + width / 2, y0: y + dy - height / 2, y1: y + dy + height / 2 };
+      const clear = placed.every(other =>
+        box.x1 + 4 < other.x0 || box.x0 - 4 > other.x1 || box.y1 + 4 < other.y0 || box.y0 - 4 > other.y1
+      );
+      if (clear) placed.push(box);
+      return clear;
+    });
+    if (offset) d3.select(this).attr("transform", "translate(" + (x + offset[0]) + "," + (y + offset[1]) + ")");
+    else d3.select(this).attr("visibility", "hidden");
+  });
+  labels.on("pointerenter", function () { d3.select(this).classed("is-hovered", true); })
+    .on("pointerleave", function () { d3.select(this).classed("is-hovered", false); });
 
   const brushLayer = svg.append("g").attr("class", "hotspot-brush");
   const brush = d3.brush().extent([[0, 0], [640, 580]]);
@@ -64,13 +138,25 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, choo
     if (!event.sourceEvent || !event.selection) return;
     const [[x0, y0], [x1, y1]] = event.selection;
     const ids = hotspots.filter(h => {
-      const [x, y] = path.centroid(geometry.get(h.id));
+      const [x, y] = zoomTransform.apply(path.centroid(geometry.get(h.id)));
       return x0 <= x && x <= x1 && y0 <= y && y <= y1;
     }).map(h => h.id);
     selectBox(ids);
     brushLayer.call(brush.move, null);
   });
   brushLayer.call(brush);
+
+  const zoom = d3.zoom().scaleExtent([1, 12])
+    .filter(event => !svg.classed("box-select-active") && !event.button)
+    .on("zoom", event => {
+      zoomTransform = event.transform;
+      mapLayer.attr("transform", zoomTransform);
+      updateLabelSize();
+    });
+  const targetTransform = selectedDistrict ? zoomToDistrict(selectedDistrict, path) : d3.zoomIdentity;
+  mapLayer.attr("transform", startingTransform);
+  svg.call(zoom).on("dblclick.zoom", null).call(zoom.transform, startingTransform);
+  svg.transition("map-zoom").duration(750).call(zoom.transform, targetTransform);
 
   return {
     highlight(ids) {
@@ -82,4 +168,25 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, choo
       symbols.classed("is-hovered", h => h.id === id);
     }
   };
+
+  function positionTooltip(x, y) {
+    const node = tooltip.node();
+    if (!node) return;
+    const left = Math.min(window.innerWidth - node.offsetWidth - 8, x + 12);
+    const top = Math.min(window.innerHeight - node.offsetHeight - 8, y + 12);
+    tooltip.style("left", Math.max(8, left) + "px").style("top", Math.max(8, top) + "px");
+  }
+
+  function zoomToDistrict(district, geoPath) {
+    const [[x0, y0], [x1, y1]] = geoPath.bounds(district);
+    const padding = 48;
+    const scale = Math.max(1, Math.min(
+      12,
+      (640 - padding * 2) / Math.max(1, x1 - x0),
+      (580 - padding * 2) / Math.max(1, y1 - y0)
+    ));
+    return d3.zoomIdentity
+      .translate(320 - scale * (x0 + x1) / 2, 290 - scale * (y0 + y1) / 2)
+      .scale(scale);
+  }
 }

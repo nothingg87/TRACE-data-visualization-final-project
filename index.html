@@ -41,7 +41,7 @@
             <option value="400">400 m</option>
           </select>
         </label>
-        <label>Minimum accidents <input id="minimum" type="number" min="50" max="400" step="10" value="50"
+        <label>Minimum accidents <input id="minimum" type="number" min="10" max="400" step="10" value="50"
             required></label>
         <label>Map color <select id="map-color">
             <option value="count">Accident count</option>
@@ -82,6 +82,7 @@
         <h2 id="map-heading"><span class="view-id">V1</span> Taipei Hexagonal Hotspot Map</h2>
         <div class="map-frame">
           <svg id="map" viewBox="0 0 640 580" aria-label="Map of traffic accident hotspots in Taipei"></svg>
+          <div class="map-tooltip" role="tooltip" aria-hidden="true"></div>
           <details class="details-panel" open>
             <summary id="detail-heading">Hotspot Details<span class="details-toggle" aria-hidden="true"></span>
             </summary>

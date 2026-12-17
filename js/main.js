@@ -31,6 +31,7 @@ function hover(id) {
 }
 const state = { selectedHotspotIds: new Set(), timeFilter: null, monthRange: null };
 let selectedDistrictId = "";
+let renderedDistrictId = "";
 let updateTimeline;
 
 function setMonthRange(range) {
@@ -80,6 +81,7 @@ function toggleSelection(id) {
 function render() {
   if (!current || !minimum.validity.valid || !minimumCbi.validity.valid) return;
   const selectedDistrict = current.districts.features.find(d => d.properties.id === selectedDistrictId);
+  const previousDistrict = current.districts.features.find(d => d.properties.id === renderedDistrictId);
   const regional = selectedDistrict ? current.hotspots.filter(h =>
     d3.geoContains(selectedDistrict, [h.centroid_lng, h.centroid_lat])
   ) : current.hotspots;
@@ -117,8 +119,10 @@ function render() {
   const highlightMapLegend = clusterMode ?
     drawClusterLegend(mapLegend, current.data.cluster_names[k], visible, k, select) : null;
   const map = drawMap(
-    svg, current.districts, visible, toggleSelection, selectedDistrict, chooseDistrict, select, hover, mapColor.value, k
+    svg, current.districts, visible, toggleSelection, selectedDistrict, previousDistrict, chooseDistrict, select, hover,
+    mapColor.value, k, h => nameOf(h), current.data.cluster_names[k]
   );
+  renderedDistrictId = selectedDistrict?.properties.id ?? "";
   const pca = drawPca(pcaSvg, legend, current.data, visible, k, toggleSelection, select, hover);
   events.on("select.map", map.highlight).on("select.pca", pca.highlight)
     .on("select.mapLegend", highlightMapLegend);
@@ -155,7 +159,7 @@ function render() {
   document.querySelector("#legend-max").textContent = cbiMode ? "2" :
     (d3.max(visible, h => h.accident_count) ?? 0).toLocaleString("en-US");
   status.textContent = visible.length.toLocaleString("en-US") + " of " +
-    regional.length.toLocaleString("en-US");
+    regional.length.toLocaleString("en-US") + " Hotspots";
 }
 
 async function loadRadius() {
@@ -219,7 +223,7 @@ clearSelection.addEventListener("click", () => select([]));
 document.querySelector("#reset").addEventListener("click", () => {
   const reload = radius.value !== "250" || !current;
   radius.value = "250";
-  minimum.value = "200";
+  minimum.value = "50";
   minimumCbi.value = "0";
   mapColor.value = "count";
   state.monthRange = null;

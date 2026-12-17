@@ -319,6 +319,53 @@ section h2 {
 #map {
     height: 100%;
     min-height: 0;
+    touch-action: none;
+    cursor: grab;
+}
+
+#map:active {
+    cursor: grabbing;
+}
+
+.district-boundaries {
+    pointer-events: none;
+}
+
+.district-labels {
+    pointer-events: none;
+    text-anchor: middle;
+    fill: #435873;
+    fill-opacity: .62;
+    stroke: #f6f8fb;
+    stroke-width: 2;
+    paint-order: stroke;
+    font-weight: 700;
+}
+
+.district-label {
+    pointer-events: auto;
+    cursor: default;
+    transition: fill-opacity .12s ease;
+}
+
+.district-label.is-hovered {
+    fill-opacity: 1;
+}
+
+.map-tooltip {
+    position: fixed;
+    z-index: 10;
+    display: none;
+    max-width: min(280px, calc(100vw - 16px));
+    padding: 7px 9px;
+    border-radius: 5px;
+    background: #172236;
+    color: white;
+    box-shadow: 0 2px 8px #18233835;
+    font-size: .76rem;
+    line-height: 1.45;
+    white-space: pre-line;
+    pointer-events: none;
 }
 
 .pca-panel {
@@ -353,17 +400,6 @@ section h2 {
 .cell[aria-pressed="true"] {
     stroke: #111b30;
     stroke-width: 2.7;
-}
-
-.district-labels {
-    pointer-events: none;
-    text-anchor: middle;
-    fill: #435873;
-    stroke: #f6f8fb;
-    stroke-width: 2;
-    paint-order: stroke;
-    font-size: 13px;
-    font-weight: 700;
 }
 
 .hotspot-brush {

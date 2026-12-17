@@ -19,7 +19,8 @@ export function drawClusterLegend(legend, names, hotspots, k, select) {
       select(this.getAttribute("aria-pressed") === "true" ? [] : groups.get(c).map(h => h.id));
     });
   buttons.select("path").attr("d", c => d3.symbol(clusterShape(c), 70)()).attr("fill", clusterColor);
-  buttons.select("span").text(c => "Cluster " + (c + 1) + " (" + (groups.get(c)?.length ?? 0) + ")");
+  // buttons.select("span").text(c => "Cluster " + (c + 1) + " (" + (groups.get(c)?.length ?? 0) + ")");
+  buttons.select("span").text(c => (names[c]?.name ?? null) + " (" + (groups.get(c)?.length ?? 0) + ")");
 
   return ids => buttons.attr("aria-pressed", c => groups.has(c) && groups.get(c).every(h => ids.has(h.id)));
 }
