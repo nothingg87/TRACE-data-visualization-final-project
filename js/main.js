@@ -83,10 +83,12 @@ function repositionVisibleTooltips() {
 window.addEventListener("resize", repositionVisibleTooltips);
 window.addEventListener("scroll", repositionVisibleTooltips, true);
 
-const radius = document.querySelector("#radius");
+const radiusGroup = document.querySelector("#radius-group");
 const minimum = document.querySelector("#minimum");
-const mapColor = document.querySelector("#map-color");
+const minimumOutput = document.querySelector("#minimum-value");
+const mapColorControl = document.querySelector(".map-color-control");
 const minimumCbi = document.querySelector("#minimum-cbi");
+const minimumCbiOutput = document.querySelector("#minimum-cbi-value");
 const status = document.querySelector("#status");
 const detail = document.querySelector("#detail");
 const updateIncidents = createIncidentTable(document.querySelector("#incident-details"));
@@ -95,11 +97,29 @@ const svg = d3.select("#map");
 const pcaSvg = d3.select("#pca");
 const legend = d3.select("#pca-legend");
 const mapLegend = d3.select("#map-cluster-legend");
-const clusterCount = document.querySelector("#cluster-count");
+const clusterCountGroup = document.querySelector("#cluster-count-group");
 const events = d3.dispatch("select", "hover");
 const ranking = createRanking(d3.select(".ranking-panel"), toggleSelection, hover);
 events.on("hover.ranking", ranking.hover);
 const updateProfile = createProfileComparison(d3.select(".profile-panel"));
+
+function buttonGroupValue(group) {
+  return group.querySelector('button[aria-pressed="true"]').value;
+}
+
+function setButtonGroupValue(group, value) {
+  group.querySelectorAll("button").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.value === value));
+  });
+}
+
+function mapColorValue() {
+  return mapColorControl.querySelector('input[name="map-color"]:checked').value;
+}
+
+function updateRangeOutput(input, output, digits = 0) {
+  output.value = input.valueAsNumber.toFixed(digits);
+}
 
 function hover(id) {
   events.call("hover", null, id);
@@ -181,7 +201,7 @@ function render() {
   });
   events.on("select.profile", ids => updateProfile({
     city: current.hotspots,
-    radius: radius.value,
+    radius: buttonGroupValue(radiusGroup),
     monthRange: state.monthRange,
     hourFilter: state.timeFilter,
     district: selectedDistrict ? regional : null,
@@ -190,15 +210,16 @@ function render() {
   }));
   const byId = new Map(visible.map(h => [h.id, h]));
   svg.selectAll("*").remove();
-  const k = Number(clusterCount.value);
-  const clusterMode = mapColor.value === "cluster";
+  const k = Number(buttonGroupValue(clusterCountGroup));
+  const colorMode = mapColorValue();
+  const clusterMode = colorMode === "cluster";
   mapLegend.property("hidden", !clusterMode);
   document.querySelector(".count-legend").hidden = clusterMode;
   const highlightMapLegend = clusterMode ?
     drawClusterLegend(mapLegend, current.data.cluster_names[k], visible, k, select) : null;
   const map = drawMap(
     svg, current.districts, visible, toggleSelection, selectedDistrict, previousDistrict, chooseDistrict, select, hover,
-    mapColor.value, k, h => nameOf(h), current.data.cluster_names[k], beginBoxSelection, endBoxSelection
+    colorMode, k, h => nameOf(h), current.data.cluster_names[k], beginBoxSelection, endBoxSelection
   );
   renderedDistrictId = selectedDistrict?.properties.id ?? "";
   const pca = drawPca(pcaSvg, legend, current.data, visible, k, toggleSelection, select, hover,
@@ -208,7 +229,7 @@ function render() {
   events.on("hover.map", map.hover).on("hover.pca", pca.hover);
   events.on("select.detail", ids => {
     updateIncidents({
-      ids, radius: radius.value, hotspots: byId, nameOf,
+      ids, radius: buttonGroupValue(radiusGroup), hotspots: byId, nameOf,
       monthRange: state.monthRange, hourFilter: state.timeFilter
     });
     const hotspots = Array.from(ids, id => byId.get(id));
@@ -232,7 +253,7 @@ function render() {
     detail.textContent = lines.join("\n");
   });
   select(Array.from(state.selectedHotspotIds).filter(id => byId.has(id)));
-  const cbiMode = mapColor.value === "cbi";
+  const cbiMode = colorMode === "cbi";
   document.querySelector("#legend-label").textContent = cbiMode ? "Estimated CBI" : "Accident count";
   document.querySelector(".count-gradient").classList.toggle("cbi-gradient", cbiMode);
   document.querySelector("#legend-max").textContent = cbiMode ? "2" :
@@ -243,7 +264,7 @@ function render() {
 
 async function loadRadius() {
   const version = ++request;
-  const meters = radius.value;
+  const meters = buttonGroupValue(radiusGroup);
   events.on("select.time", null).on("select.profile", null).on("select.ranking", null);
   ranking.render([], new Set(), h => h.id);
   updateProfile({});
@@ -332,16 +353,18 @@ function endBoxSelection(sourceEvent) {
 clearSelection.addEventListener("click", () => select([]));
 
 document.querySelector("#reset").addEventListener("click", () => {
-  const reload = radius.value !== "250" || !current;
-  radius.value = "250";
+  const reload = buttonGroupValue(radiusGroup) !== "250" || !current;
+  setButtonGroupValue(radiusGroup, "250");
   minimum.value = "50";
+  updateRangeOutput(minimum, minimumOutput);
   minimumCbi.value = "0";
-  mapColor.value = "count";
+  updateRangeOutput(minimumCbi, minimumCbiOutput, 1);
+  mapColorControl.querySelector('input[value="count"]').checked = true;
   state.monthRange = null;
   updateTimeline?.(null);
   ranking.reset();
   selectedDistrictId = "";
-  clusterCount.value = "4";
+  setButtonGroupValue(clusterCountGroup, "4");
   select([]);
   setBoxSelectActive(false);
   if (reload) {
@@ -353,19 +376,25 @@ document.querySelector("#reset").addEventListener("click", () => {
   }
 });
 
-clusterCount.addEventListener("change", render);
-radius.addEventListener("change", loadRadius);
-minimum.addEventListener("input", render);
-minimumCbi.addEventListener("input", render);
-minimumCbi.addEventListener("change", () => {
-  if (minimumCbi.validity.valid) return;
-  minimumCbi.value = Math.max(0, Math.min(2, Math.round((minimumCbi.valueAsNumber || 0) * 10) / 10));
+radiusGroup.addEventListener("click", event => {
+  const button = event.target instanceof Element ? event.target.closest("button[value]") : null;
+  if (!button || buttonGroupValue(radiusGroup) === button.value) return;
+  setButtonGroupValue(radiusGroup, button.value);
+  loadRadius();
+});
+clusterCountGroup.addEventListener("click", event => {
+  const button = event.target instanceof Element ? event.target.closest("button[value]") : null;
+  if (!button || buttonGroupValue(clusterCountGroup) === button.value) return;
+  setButtonGroupValue(clusterCountGroup, button.value);
   render();
 });
-mapColor.addEventListener("change", render);
-minimum.addEventListener("change", () => {
-  if (minimum.value && minimum.validity.valid) return;
-  minimum.value = Math.max(1, Math.min(400, Math.round(minimum.valueAsNumber || 1)));
+minimum.addEventListener("input", () => {
+  updateRangeOutput(minimum, minimumOutput);
   render();
 });
+minimumCbi.addEventListener("input", () => {
+  updateRangeOutput(minimumCbi, minimumCbiOutput, 1);
+  render();
+});
+mapColorControl.addEventListener("change", render);
 loadRadius();

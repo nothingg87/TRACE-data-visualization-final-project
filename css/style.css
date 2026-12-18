@@ -77,7 +77,7 @@ main {
     min-height: 100vh;
     display: grid;
     /* grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); */
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
     grid-template-rows: auto auto minmax(0, 1fr);
     grid-template-areas:
         "header header"
@@ -211,31 +211,123 @@ main {
 
 .map-controls {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 4px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 18px;
     width: 100%;
 }
 
-.map-controls .control-input {
+.control-input {
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
+    grid-template-columns: minmax(90px, auto) minmax(0, 1fr);
     align-items: center;
-    gap: 6px;
-    font-size: .9rem;
+    gap: 8px;
+    min-width: 0;
 }
 
-.map-controls .control-input label {
+.control-label,
+.slider-control {
+    font-size: .84rem;
+    /* font-weight: 600; */
+}
+
+.control-label {
+    white-space: nowrap;
+}
+
+.segmented-control {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    border: 1px solid #c9d5e5;
+    border-radius: 6px;
+    background: white;
+}
+
+.segmented-control button {
+    flex: 1 1 0;
+    min-width: 0;
+    border: 0;
+    border-right: 1px solid #c9d5e5;
+    border-radius: 0;
+    padding: 2px 6px;
+    font-size: .68rem;
+    white-space: nowrap;
+}
+
+.segmented-control button:last-child {
+    border-right: 0;
+}
+
+.slider-control {
+    grid-template-columns: minmax(0, 1fr) minmax(90px, 1fr);
+    gap: 10px;
+}
+
+.slider-caption {
     display: flex;
     align-items: center;
-    gap: 5px;
-}
-.map-controls .control-input input,
-.map-controls .control-input select {
-    width: fit-content;
+    justify-content: space-between;
+    gap: 7px;
+    white-space: nowrap;
 }
 
-#minimum {
-    width: 70px;
+.slider-caption output {
+    min-width: 4ch;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.slider-control input[type="range"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    min-width: 0;
+    height: 5px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: #cbd5e1;
+    cursor: pointer;
+}
+
+.slider-control input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    border: 1.5px solid white;
+    border-radius: 50%;
+    background: #000;
+    box-shadow: 0 0 3px 0px var(--muted);
+}
+
+.slider-control input[type="range"]::-moz-range-track {
+    height: 5px;
+    border: 0;
+    border-radius: 999px;
+    background: #cbd5e1;
+}
+
+.slider-control input[type="range"]::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border: 1.5px solid white;
+    border-radius: 50%;
+    background: #000;
+    box-shadow: 0 0 3px 0px var(--muted);
+}
+
+.segmented-control button:focus-visible,
+.slider-control input:focus-visible,
+.map-color-control input:focus-visible {
+    outline: 2px solid #4355b6;
+    outline-offset: 3px;
+}
+
+.segmented-control button:focus-visible {
+    outline-offset: -2px;
 }
 
 .selection-hint {
@@ -387,6 +479,42 @@ section {
     display: grid;
     align-items: center;
     overflow: hidden;
+}
+
+.map-color-control {
+    position: absolute;
+    z-index: 2;
+    top: 10px;
+    right: 10px;
+    display: grid;
+    gap: 6px;
+    min-width: 142px;
+    margin: 0;
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: rgb(255 255 255 / 94%);
+    box-shadow: 0 2px 8px #18233824;
+}
+
+.map-color-control legend {
+    padding: 0 3px;
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.map-color-control label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: .76rem;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.map-color-control input {
+    margin: 0;
+    accent-color: #4355b6;
 }
 
 .map-legend {
@@ -860,6 +988,18 @@ section {
 }
 
 @media (max-width: 640px) {
+    .map-controls {
+        grid-template-columns: 1fr;
+    }
+
+    .control-input {
+        grid-template-columns: 90px minmax(0, 1fr);
+    }
+
+    .slider-control {
+        grid-template-columns: minmax(0, 1fr) minmax(120px, 1fr);
+    }
+
     .layout {
         grid-template-columns: 1fr;
     }
@@ -968,10 +1108,6 @@ section {
 
 .district-marker {
     background: #167483;
-}
-
-#minimum-cbi {
-    width: 62px;
 }
 
 .cbi-gradient {

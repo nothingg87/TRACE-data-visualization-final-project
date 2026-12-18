@@ -32,47 +32,40 @@
     <div class="toolbar">
       <div class="map-controls">
         <div class="control-input">
-          <label>Hex radius</label>
-          <select id="radius">
-            <!-- <option value="150">150 m</option> -->
-            <option value="200">200 m</option>
-            <option value="250" selected>250 m</option>
-            <option value="300">300 m</option>
-            <option value="350">350 m</option>
-            <option value="400">400 m</option>
-          </select>
+          <span class="control-label" id="radius-label">Hex radius (m)</span>
+          <div class="segmented-control" id="radius-group" role="group" aria-labelledby="radius-label">
+            <button type="button" value="200" aria-pressed="false">200</button>
+            <button type="button" value="250" aria-pressed="true">250</button>
+            <button type="button" value="300" aria-pressed="false">300</button>
+            <button type="button" value="350" aria-pressed="false">350</button>
+            <button type="button" value="400" aria-pressed="false">400</button>
+          </div>
         </div>
         <div class="control-input">
-          <label>Min accidents </label>
-          <input id="minimum" type="number" min="10" max="400" step="10" value="50" required>
+          <span class="control-label" id="cluster-count-label">PCA clusters</span>
+          <div class="segmented-control" id="cluster-count-group" role="group" aria-labelledby="cluster-count-label">
+            <button type="button" value="3" aria-pressed="false">3</button>
+            <button type="button" value="4" aria-pressed="true">4</button>
+            <button type="button" value="5" aria-pressed="false">5</button>
+          </div>
         </div>
-        <div class="control-input">
-          <label>Map color</label>
-          <select id="map-color">
-            <option value="count">Accident count</option>
-            <option value="cbi">Estimated CBI</option>
-            <option value="cluster">Contextual profile</option>
-          </select>
-        </div>
-        <div class="control-input">
-          <label>Min CBI
+        <label class="control-input slider-control">
+          <span class="slider-caption">Min accidents <output id="minimum-value" for="minimum">50</output></span>
+          <input id="minimum" type="range" min="10" max="400" step="10" value="50">
+        </label>
+        <label class="control-input slider-control">
+          <span class="slider-caption">
+            <span>Min CBI
             <span class="hint-trigger ranking-note" tabindex="0" aria-describedby="ranking-note-text">
               <span class="hint-icon" aria-hidden="true">?</span>
               <span class="hint-text" id="ranking-note-text" role="tooltip">Estimated CBI = frequency (SRI) + severity
                 (SSI). It uses recorded deaths. 30-day fatality coverage is unverified.</span>
             </span>
-          </label>
-          <input id="minimum-cbi" type="number" min="0" max="2" step="0.1" value="0" required>
-        </div>
-        <div class="control-input">
-          <label>PCA clusters</label>
-          <select id="cluster-count">
-            <option value="3">3</option>
-            <option value="4" selected>4</option>
-            <option value="5">5</option>
-            <!-- <option value="6">6</option> -->
-          </select>
-        </div>
+            </span>
+            <output id="minimum-cbi-value" for="minimum-cbi">0.0</output>
+          </span>
+          <input id="minimum-cbi" type="range" min="0" max="2" step="0.1" value="0">
+        </label>
       </div>
       <div class="selection-controls">
       </div>
@@ -107,6 +100,12 @@
         </div>
         <div class="panel-content map-frame">
           <svg id="map" viewBox="0 0 640 580" aria-label="Map of traffic accident hotspots in Taipei"></svg>
+          <fieldset class="map-color-control">
+            <legend>Map color</legend>
+            <label><input type="radio" name="map-color" value="count" checked>Accident count</label>
+            <label><input type="radio" name="map-color" value="cbi">Estimated CBI</label>
+            <label><input type="radio" name="map-color" value="cluster">Contextual profile</label>
+          </fieldset>
           <div class="map-tooltip" role="tooltip" aria-hidden="true"></div>
           <details class="details-panel" open>
             <summary id="detail-heading">Hotspot Details<span class="details-toggle" aria-hidden="true"></span>
