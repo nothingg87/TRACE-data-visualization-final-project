@@ -52,11 +52,109 @@ const percent = value => value.toFixed(1) + "%";
 
 export function createProfileComparison(root) {
   const summary = root.select(".profile-summary");
+  const comparisonLabels = root.select(".profile-comparison-labels");
   const rows = root.select(".profile-rows");
+  const tooltip = root.append("div")
+    .attr("id", "profile-bar-tooltip")
+    .attr("class", "map-tooltip profile-tooltip")
+    .attr("role", "tooltip")
+    .attr("aria-hidden", "true");
+  const tooltipTitle = tooltip.append("strong").attr("class", "profile-tooltip-title");
+  const tooltipValueHeading = tooltip.append("div").attr("class", "profile-tooltip-values");
+  const tooltipValueRows = tooltip.append("div").attr("class", "profile-tooltip-value-rows");
+  const tooltipBaselineHeading = tooltip.append("div").attr("class", "profile-tooltip-baseline-title");
+  const tooltipBaselineRows = tooltip.append("div").attr("class", "profile-tooltip-baselines");
+
+  function positionTooltip(x, y) {
+    const element = tooltip.node();
+    const left = Math.max(8, Math.min(x + 12, window.innerWidth - element.offsetWidth - 8));
+    const top = Math.max(8, Math.min(y + 12, window.innerHeight - element.offsetHeight - 8));
+    tooltip.style("left", left + "px").style("top", top + "px");
+  }
+
+  function signedDifference(value, baseline) {
+    if (value == null || baseline == null) return "No data";
+    const difference = value - baseline;
+    return (difference < 0 ? "−" : "+") + Math.abs(difference).toFixed(1) + "pp";
+  }
+
+  function tooltipBaselines(d) {
+    const baselines = [];
+    if (d.selectedCount > 0 && d.district != null) {
+      baselines.push({ name: d.districtName, value: d.district });
+    }
+    baselines.push({ name: "Taipei City", value: d.city });
+    return baselines;
+  }
+
+  function tooltipDescription(d) {
+    const comparing = d.peer != null;
+    const valueRows = comparing ? [
+      { text: "A: " + (d.value == null ? "No data" : percent(d.value)) },
+      { text: "B: " + percent(d.peer) },
+      { text: "A − B: " + signedDifference(d.value, d.peer) }
+    ] : [];
+    const baselines = d.selectedCount === 0 && d.district == null ? [] : tooltipBaselines(d);
+    const baselineRows = baselines.map(baseline => ({
+      text: baseline.name + ": " + (baseline.value == null ? "No data" : percent(baseline.value)) +
+        (comparing
+          ? " (A: " + signedDifference(d.value, baseline.value) +
+            " / B: " + signedDifference(d.peer, baseline.value) + ")"
+          : " (" + signedDifference(d.value, baseline.value) + ")")
+    }));
+    const value = comparing
+      ? ["Value:", ...valueRows.map(row => row.text)]
+      : ["Value: " + (d.value == null ? "No data" : percent(d.value))];
+    return {
+      comparing,
+      value: value[0],
+      valueRows,
+      baselineRows,
+      label: [
+        d.label,
+        ...value,
+        ...(baselineRows.length ? ["Baseline:", ...baselineRows.map(row => row.text)] : [])
+      ].join(". ")
+    };
+  }
+
+  function showTooltip(event, d) {
+    const description = tooltipDescription(d);
+    tooltipTitle.text(d.label);
+    tooltipValueHeading.text(description.value);
+    tooltipValueRows.selectAll(".profile-tooltip-value-row")
+      .data(description.valueRows)
+      .join("div")
+      .attr("class", "profile-tooltip-value-row")
+      .text(row => row.text);
+    tooltipBaselineHeading
+      .text(description.baselineRows.length ? "Baseline:" : "")
+      .style("display", description.baselineRows.length ? null : "none");
+    tooltipBaselineRows.selectAll(".profile-tooltip-baseline")
+      .data(description.baselineRows)
+      .join("div")
+      .attr("class", "profile-tooltip-baseline")
+      .text(row => row.text);
+    tooltip.attr("aria-label", description.label)
+      .attr("aria-hidden", "false")
+      .style("display", "block");
+    if (event.type === "focus") {
+      const bounds = event.currentTarget.getBoundingClientRect();
+      positionTooltip(bounds.left + bounds.width / 2, bounds.top + bounds.height / 2);
+    } else {
+      positionTooltip(event.clientX, event.clientY);
+    }
+  }
+
+  function hideTooltip() {
+    tooltip.attr("aria-hidden", "true").style("display", "none");
+  }
 
   function paint({ city, district, districtName, selected, peer, nameOf }, counts) {
+    hideTooltip();
     if (!city) {
       summary.text("Loading profiles…");
+      comparisonLabels.selectAll("*").remove();
       rows.selectAll("*").remove();
       return;
     }
@@ -64,39 +162,78 @@ export function createProfileComparison(root) {
     const local = district ? profileShares(district, counts) : null;
     const subject = selected.length ? profileShares(selected, counts) : local ?? reference;
     const candidate = peer ? profileShares([peer], counts) : null;
-    summary.text(peer ? "A: " + nameOf(selected[0]) + " · B: " + nameOf(peer) : selected.length ? selected.length + " selected hotspot" + (selected.length === 1 ? "" : "s") :
-      districtName ?? "Taipei citywide profile");
+    const subjectName = selected.length ? selected.map(nameOf).join(", ") : districtName ?? "Taipei City";
+    const districtLabel = districtName ? ` · <font class="text-muted fw-normal">${districtName}</font>` : "";
+    summary.html(peer ? "Comparison" + districtLabel : selected.length ?
+      selected.length + " Hotspot" + (selected.length === 1 ? "" : "s") + districtLabel :
+      districtName ?? "Taipei City");
+
+    const comparedHotspots = peer ? [
+      { key: "A", name: nameOf(selected[0]) },
+      { key: "B", name: nameOf(peer) }
+    ] : [];
+    comparisonLabels
+      .attr("hidden", comparedHotspots.length === 0 ? "" : null)
+      .selectAll(".profile-comparison-name")
+      .data(comparedHotspots, d => d.key)
+      .join(enter => {
+        const name = enter.append("span").attr("class", "profile-comparison-name");
+        name.append("span").attr("class", "profile-comparison-key").attr("aria-hidden", "true");
+        name.append("span").attr("class", "profile-comparison-text");
+        return name;
+      })
+      .attr("class", d => "profile-comparison-name profile-comparison-name--" + d.key.toLowerCase())
+      .select(".profile-comparison-key")
+      .text(d => d.key);
+    comparisonLabels.selectAll(".profile-comparison-name .profile-comparison-text")
+      .text((_, i) => comparedHotspots[i].name);
 
     const data = features.map(([label], i) => ({
-      label, value: subject[i], city: reference[i], district: selected.length ? local?.[i] : null, peer: candidate?.[i]
+      label, value: subject[i], city: reference[i], district: local?.[i], districtName,
+      subjectName, peerName: peer ? nameOf(peer) : null, peer: candidate?.[i], selectedCount: selected.length
     }));
     const items = rows.selectAll(".profile-row").data(data, d => d.label).join(enter => {
       const item = enter.append("div").attr("class", "profile-row");
       const text = item.append("div").attr("class", "profile-values");
       text.append("strong");
-      text.append("span").attr("class", "profile-numbers");
-      const track = item.append("div").attr("class", "profile-track").attr("aria-hidden", "true");
+      const numbers = text.append("span").attr("class", "profile-numbers");
+      numbers.append("span").attr("class", "profile-value");
+      numbers.append("span").attr("class", "profile-delta");
+      const track = item.append("div").attr("class", "profile-track")
+        .attr("role", "img").attr("tabindex", 0).attr("aria-describedby", "profile-bar-tooltip");
       track.append("span").attr("class", "profile-bar");
       track.append("span").attr("class", "city-marker");
       track.append("span").attr("class", "district-marker");
-      item.append("div").attr("class", "profile-peer-track").attr("aria-hidden", "true")
+      item.append("div").attr("class", "profile-peer-track")
+        .attr("role", "img").attr("tabindex", 0).attr("aria-describedby", "profile-bar-tooltip")
         .append("span").attr("class", "profile-peer-bar");
       return item;
     });
     items.select("strong").text(d => d.label);
-    items.select(".profile-numbers").text(d => {
-      if (d.value === null) return "No data";
-      if (d.peer != null) {
-        const gap = d.value - d.peer;
-        return "A " + percent(d.value) + " · B " + percent(d.peer) + " · A − B " +
-          (gap < 0 ? "−" : "+") + Math.abs(gap).toFixed(1) + " pp · City " + percent(d.city);
-      }
-      const delta = d.value - d.city;
-      const comparison = (delta >= 0 ? "+" : "−") + Math.abs(delta).toFixed(1) + " pp";
-      const localValue = d.district == null ? "" : " · District " + percent(d.district);
-      return percent(d.value) + " · City " + percent(d.city) + " (" + comparison + ")" + localValue;
-    });
+    items.select(".profile-value")
+      .text(d => d.value == null ? "No data" : percent(d.value));
+    items.select(".profile-delta")
+      .text(d => {
+        if (d.value == null) return "";
+        if (d.peer != null) return " (" + signedDifference(d.value, d.peer) + ")";
+        if (d.selectedCount === 0 && d.district == null) return "";
+        const baseline = d.selectedCount > 0 && d.district != null ? d.district : d.city;
+        return " (" + signedDifference(d.value, baseline) + ")";
+      })
+      .classed("district-baseline", d => d.peer == null && d.selectedCount > 0 && d.district != null)
+      .classed("city-baseline", d => d.peer == null && !(d.selectedCount > 0 && d.district != null))
+      .classed("peer-baseline", d => d.peer != null);
+    items.select(".profile-track")
+      .attr("aria-label", d => tooltipDescription(d).label)
+      .on("pointerenter focus", (event, d) => showTooltip(event, d))
+      .on("pointermove", event => positionTooltip(event.clientX, event.clientY))
+      .on("pointerleave blur", hideTooltip);
     items.select(".profile-peer-track").attr("hidden", d => d.peer == null ? "" : null);
+    items.select(".profile-peer-track")
+      .attr("aria-label", d => tooltipDescription(d).label)
+      .on("pointerenter focus", (event, d) => showTooltip(event, d))
+      .on("pointermove", event => positionTooltip(event.clientX, event.clientY))
+      .on("pointerleave blur", hideTooltip);
     items.select(".profile-peer-bar").style("width", d => (d.peer ?? 0) + "%");
     items.select(".profile-bar").style("width", d => (d.value ?? 0) + "%");
     items.select(".city-marker").style("display", d => d.city == null ? "none" : null)
