@@ -1445,8 +1445,7 @@ section {
     font-variant-numeric: tabular-nums;
 }
 
-.ranking-score-heading,
-.rank-score {
+.ranking-score-heading {
     text-align: right !important;
 }
 
@@ -1529,16 +1528,55 @@ section {
 }
 
 .rank-score {
+    text-align: center !important;
     font-variant-numeric: tabular-nums;
     font-weight: 700;
     white-space: nowrap;
 }
 
+.rank-score-layout {
+    display: block;
+}
+
+.rank-score-split .rank-score-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    align-items: center;
+}
+
+.rank-score-split .rank-change {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: start;
+}
+
+.rank-score-split .rank-score-value {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+}
+
 .rank-change {
-    margin-left: 4px;
     color: var(--muted);
     font-size: .7rem;
     font-weight: 500;
+    text-align: left;
+}
+
+.rank-change-up {
+    color: #16824a;
+}
+
+.rank-change-down {
+    color: #c72553;
+}
+
+[data-theme="dark"] .rank-change-up {
+    color: #67d391;
+}
+
+[data-theme="dark"] .rank-change-down {
+    color: #ff7180;
 }
 
 .rank-compare-cell {

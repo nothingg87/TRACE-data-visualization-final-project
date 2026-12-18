@@ -64,6 +64,7 @@ export function createRanking(root, select, hover, showPeers) {
       }));
     const candidates = similar ? similarCandidates : ranked.slice(0, 15);
     const sortedRanks = new Map(ranked.map((h, i) => [h.id, i + 1]));
+    const rankDifference = h => baseline.get(h.id) - sortedRanks.get(h.id);
 
     message.text(similar ? single ?
       nameOf(single) :
@@ -87,8 +88,9 @@ export function createRanking(root, select, hover, showPeers) {
       bar.append("span").attr("class", "rank-ssi");
       button.append("span").attr("class", "rank-subtitle");
       const score = item.append("td").attr("class", "rank-score");
-      score.append("span").attr("class", "rank-score-value");
-      score.append("span").attr("class", "rank-change");
+      const scoreLayout = score.append("span").attr("class", "rank-score-layout");
+      scoreLayout.append("span").attr("class", "rank-score-value");
+      scoreLayout.append("span").attr("class", "rank-change");
       const compareCell = item.append("td").attr("class", "rank-compare-cell");
       const compareButton = compareCell.append("button").attr("type", "button").attr("class", "rank-compare");
       compareButton.append("svg").attr("viewBox", "0 0 24 24").attr("aria-hidden", "true")
@@ -115,19 +117,24 @@ export function createRanking(root, select, hover, showPeers) {
         const district = districtOf(h);
         return district ? district + " District" : "Taipei City";
       });
+    entries.select(".rank-score")
+      .classed("rank-score-split", !similar && metric !== "cbi");
     entries.select(".rank-score-value")
       .text(h => format(similar ? h.distance : h.cbi))
       .attr("aria-label", h => similar ? "Profile distance" : "CBI");
     entries.select(".rank-change")
       .property("hidden", similar || metric === "cbi")
+      .classed("rank-change-up", h => !similar && metric !== "cbi" && rankDifference(h) > 0)
+      .classed("rank-change-down", h => !similar && metric !== "cbi" && rankDifference(h) < 0)
+      .classed("rank-change-neutral", h => !similar && metric !== "cbi" && rankDifference(h) === 0)
       .text(h => {
         if (similar || metric === "cbi") return "";
-        const change = baseline.get(h.id) - sortedRanks.get(h.id);
-        return change > 0 ? "▲" + change : change < 0 ? "▼" + Math.abs(change) : "";
+        const change = rankDifference(h);
+        return change > 0 ? "▲" + change : change < 0 ? "▼" + Math.abs(change) : "-";
       })
       .attr("aria-label", h => {
         if (similar || metric === "cbi") return "";
-        const change = baseline.get(h.id) - sortedRanks.get(h.id);
+        const change = rankDifference(h);
         return change ? Math.abs(change) + " places " + (change > 0 ? "higher" : "lower") +
           " than its CBI rank" : "Same as CBI rank";
       });
