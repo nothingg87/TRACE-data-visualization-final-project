@@ -200,7 +200,10 @@ function render() {
   // Apply CBI filtering after normalization so changing the cutoff cannot change the scores.
   const visible = scoreHotspots(inWindow).filter(h => h.cbi >= minimumCbi.valueAsNumber);
   const nameOf = h => current.placeNames.get(h.q + "_" + h.r) || h.id;
-  events.on("select.ranking", ids => ranking.render(visible, ids, nameOf));
+  const districtOf = h => current.districts.features.find(d =>
+    d3.geoContains(d, [h.centroid_lng, h.centroid_lat])
+  )?.properties.name_en.replace(/ District$/, "").replace(/ Dist\.$/, "") || "";
+  events.on("select.ranking", ids => ranking.render(visible, ids, nameOf, districtOf));
   const eligibleById = new Map(eligible.map(h => [h.id, h]));
   events.on("select.time", ids => {
     const scope = ids.size ? Array.from(ids, id => eligibleById.get(id)) :

@@ -137,9 +137,19 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, prev
     return Math.min(2, baseWidth * screenScale * zoomTransform.k) / (screenScale * zoomTransform.k);
   };
   let selectedIds = new Set();
+  let peerIds = new Set();
+  let peersActive = false;
   let previewIds = null;
   let previewFrame = null;
   let pendingSelection = null;
+  function updatePeerOpacity() {
+    const opacity = peersActive
+      ? h => selectedIds.has(h.id) || peerIds.has(h.id) ? 1 : 0.6
+      : null;
+    cells.style("opacity", opacity);
+    symbols.style("opacity", opacity);
+  }
+
   function updateSelectedOutlines() {
     const visibleIds = previewIds ?? selectedIds;
     cells.attr("aria-pressed", h => visibleIds.has(h.id));
@@ -315,8 +325,11 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, prev
       previewIds = null;
       updateSelectedOutlines();
       symbols.classed("is-selected", h => ids.has(h.id));
+      updatePeerOpacity();
     },
     peers(ids, comparison, active, animate) {
+      peerIds = new Set(ids);
+      peersActive = active;
       if (animate) animatePeerLinks(ids);
       else if (!active) clearSimilarityLinks();
       peerOutlines.selectAll("path")
@@ -324,12 +337,7 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, prev
         .join("path")
         .attr("d", h => path(geometry.get(h.id)))
         .classed("is-comparison", h => h.id === comparison);
-      cells.style("opacity", active
-        ? h => selectedIds.has(h.id) || ids.has(h.id) ? 1 : 0.6
-        : null);
-      symbols.style("opacity", active
-        ? h => selectedIds.has(h.id) || ids.has(h.id) ? 1 : 0.6
-        : null);
+      updatePeerOpacity();
     },
     hover(id) {
       cells.classed("is-hovered", h => h.id === id);

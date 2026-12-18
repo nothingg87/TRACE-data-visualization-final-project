@@ -265,18 +265,35 @@
         </div>
         <div class="panel-content">
           <div class="ranking-controls">
-            <label>View <select id="rank-mode">
-                <option value="ranking">Ranking</option>
-                <option value="similar">Similar hotspots</option>
-              </select></label>
-            <label>Sort by <select id="rank-metric">
-                <option value="cbi">CBI</option>
-                <option value="sri">SRI</option>
-                <option value="ssi">SSI</option>
-              </select></label>
+            <div class="segmented-control ranking-mode" id="rank-mode" role="group"
+              aria-label="Hotspot ranking view">
+              <button type="button" value="ranking" aria-pressed="true">Ranking</button>
+              <button type="button" value="similar" aria-pressed="false" disabled>Similar Hotspots</button>
+            </div>
           </div>
-          <p class="ranking-message">Loading hotspots…</p>
-          <ol id="ranking-rows"></ol>
+          <p class="ranking-message" role="status">Loading hotspots…</p>
+          <div class="ranking-table-scroll">
+            <table class="ranking-table" aria-label="Hotspot ranking">
+              <thead>
+                <tr>
+                  <th scope="col" class="ranking-number-heading">#</th>
+                  <th scope="col">Hotspot</th>
+                  <th scope="col" class="ranking-score-heading">
+                    <span class="ranking-sort-group" aria-label="Sort ranking by score">
+                      <button type="button" value="cbi" aria-pressed="true">CBI</button>
+                      <span>=</span>
+                      <button type="button" value="sri" aria-pressed="false">SRI</button>
+                      <span>+</span>
+                      <button type="button" value="ssi" aria-pressed="false">SSI</button>
+                    </span>
+                    <span class="ranking-similarity-label" hidden>Profile distance</span>
+                  </th>
+                  <th scope="col" class="ranking-compare-heading" hidden></th>
+                </tr>
+              </thead>
+              <tbody id="ranking-rows"></tbody>
+            </table>
+          </div>
         </div>
       </section>
     </div>

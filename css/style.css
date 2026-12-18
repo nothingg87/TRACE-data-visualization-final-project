@@ -1394,8 +1394,18 @@ section {
 }
 
 .ranking-controls {
-    padding: 8px 10px 0;
     justify-content: flex-start;
+    width: 100%;
+}
+
+.ranking-mode {
+    width: 100%;
+}
+
+.ranking-mode button {
+    flex: 1 1;
+    padding: 4px 10px;
+    font-size: .75rem;
 }
 
 .ranking-message {
@@ -1404,33 +1414,87 @@ section {
     color: var(--muted);
 }
 
-#ranking-rows {
+.ranking-table-scroll {
     flex: 1;
     min-height: 0;
-    margin: 0;
-    padding: 3px 8px;
-    list-style: none;
-    max-height: 360px;
-    overflow-y: auto;
+    overflow: auto;
 }
 
-.rank-entry button {
+.ranking-table {
     width: 100%;
-    display: grid;
-    grid-template-columns: 20px minmax(0, 1fr) auto;
-    align-items: center;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: .78rem;
+}
+
+.ranking-table th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 5px 4px;
+    background: var(--wash);
+    border-bottom: 1px solid var(--line);
     text-align: left;
-    gap: 7px;
-    margin-bottom: 4px;
+    white-space: nowrap;
 }
 
-.rank-entry.rank-hovered button {
-    border-color: #4355b6;
+.ranking-table .ranking-number-heading,
+.ranking-table .rank-number {
+    width: 20px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
 }
 
-.rank-info {
+.ranking-score-heading,
+.rank-score {
+    text-align: right !important;
+}
+
+
+.ranking-sort-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.ranking-sort-group[hidden],
+.ranking-similarity-label[hidden] {
+    display: none;
+}
+
+.ranking-sort-group button {
+    border: 0;
+    padding: 2px 3px;
+    background: transparent;
+    font-weight: 700;
+}
+
+.ranking-sort-group button[aria-pressed="true"] {
+    color: var(--control-accent)
+}
+
+
+.ranking-table td {
+    /* padding: 3px 4px; */
+    border-bottom: 1px solid var(--line);
+}
+
+.rank-select {
     display: grid;
+    width: 100%;
     gap: 3px;
+    padding: 2px 4px;
+    border-color: transparent;
+    background: transparent;
+    text-align: left;
+}
+
+.rank-select strong {
+    overflow-wrap: anywhere;
+}
+
+.rank-entry.rank-hovered .rank-select {
+    border-color: #4355b6;
 }
 
 .rank-bar {
@@ -1445,6 +1509,17 @@ section {
     display: none;
 }
 
+.rank-subtitle {
+    color: var(--muted);
+    font-size: .7rem;
+}
+
+.rank-subtitle[hidden],
+.rank-change[hidden],
+.rank-compare-cell[hidden] {
+    display: none;
+}
+
 .rank-sri {
     background: #fbbe28;
 }
@@ -1453,14 +1528,36 @@ section {
     background: #a71340;
 }
 
-.rank-number,
-.rank-components {
-    font-size: .76rem;
-}
-
 .rank-score {
     font-variant-numeric: tabular-nums;
     font-weight: 700;
+    white-space: nowrap;
+}
+
+.rank-change {
+    margin-left: 4px;
+    color: var(--muted);
+    font-size: .7rem;
+    font-weight: 500;
+}
+
+.rank-compare-cell {
+    text-align: right;
+}
+
+.rank-compare {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.rank-compare svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
 }
 
 .month-panel {
@@ -1567,10 +1664,9 @@ section {
         flex: 1;
     }
 
-    #ranking-rows {
+    .ranking-table-scroll {
         flex: 1;
         min-height: 0;
-        max-height: none;
     }
 }
 
@@ -1660,8 +1756,7 @@ section {
 .map-peer-outlines .is-comparison { stroke-width: 3.25px; stroke-dasharray: none; }
 #pca .pca-point.is-peer { stroke: #3631a6; stroke-width: 2; stroke-dasharray: 2.5 1.4; fill-opacity: 1; opacity: 1; }
 #pca .pca-point.is-comparison { stroke-width: 3; stroke-dasharray: none; }
-.rank-entry .rank-compare { width: auto; display: inline-block; font-size: .78rem; margin: 0 0 5px 26px; }
-.rank-entry .rank-compare[hidden], .profile-peer-track[hidden] { display: none; }
+.profile-peer-track[hidden] { display: none; }
 .profile-peer-track { height: 6px; background: #edf1f6; border-radius: 4px; margin-top: 3px; }
 .profile-peer-bar { display: block; height: 100%; border-radius: inherit; background: var(--profile-peer-color); }
 @media (max-width: 640px) {
@@ -2051,7 +2146,7 @@ input {
 }
 
 /* Ranking */
-[data-theme="dark"] .rank-entry.rank-hovered button {
+[data-theme="dark"] .rank-entry.rank-hovered .rank-select {
     border-color: var(--accent);
 }
 
