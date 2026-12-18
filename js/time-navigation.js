@@ -41,7 +41,6 @@ export function drawTimeNavigation(root, monthlyCounts, onFilter) {
       }
       const [left, right] = event.selection;
       onFilter([indexAt(left), Math.max(indexAt(left), indexAt(right - 0.001))]);
-      layer.call(brush.move, null);
     });
   layer.call(brush);
   svg.on("pointermove", event => {
@@ -68,6 +67,7 @@ export function drawTimeNavigation(root, monthlyCounts, onFilter) {
   return range => {
     status.text(rangeLabel(range));
     bars.classed("muted-month", (_, i) => range && (i < range[0] || i > range[1]));
+    layer.call(brush.move, range ? [range[0] * monthWidth, (range[1] + 1) * monthWidth] : null);
     years.attr("aria-pressed", i => !!range && range[0] === i * 12 && range[1] === i * 12 + 11);
     clear.property("disabled", !range);
   };

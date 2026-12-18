@@ -28,6 +28,7 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, prev
     ? d3.scaleQuantize([0, 2], d3.range(5).map(i => d3.interpolateYlOrRd(i / 4)))
     : d3.scaleSequential([0, d3.max(hotspots, h => h.accident_count) || 1], d3.interpolateYlOrRd);
 
+  let zoomTransform = startingTransform;
   const mapLayer = svg.append("g").attr("class", "map-zoom-layer");
   const districtFills = mapLayer.append("g").attr("class", "district-fills")
     .selectAll("path").data(districts.features).join("path")
@@ -97,17 +98,22 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, prev
     .attr("class", "district-label")
     .attr("text-anchor", "middle")
     .text(d => d.properties.name_en.replace(/ District$/, "").replace(/ Dist\.$/, ""));
-  let zoomTransform = startingTransform;
   const labelPixelSize = 12;
   const labelStrokeRatio = 2 / 13;
-  function updateLabelSize() {
+  function updateZoomDependentStyles() {
     const screenScale = svg.node().getScreenCTM()?.a || 1;
     const fontSize = labelPixelSize / (screenScale * zoomTransform.k);
     labelGroup.style("font-size", fontSize + "px")
       .style("stroke-width", fontSize * labelStrokeRatio + "px");
+    const cellStrokeWidth = baseWidth =>
+      Math.min(2, baseWidth * screenScale * zoomTransform.k) / (screenScale * zoomTransform.k);
+    cells
+      .style("--cell-stroke-width", cellStrokeWidth(0.65) + "px")
+      .style("--cell-selected-stroke-width", cellStrokeWidth(2.7) + "px")
+      .style("--cell-hovered-stroke-width", cellStrokeWidth(3) + "px");
   }
-  updateLabelSize();
-  d3.select(window).on("resize.map-labels", updateLabelSize);
+  updateZoomDependentStyles();
+  d3.select(window).on("resize.map-labels", updateZoomDependentStyles);
 
   const placed = [];
   const offsets = [
@@ -168,7 +174,7 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, prev
     .on("zoom", event => {
       zoomTransform = event.transform;
       mapLayer.attr("transform", zoomTransform);
-      updateLabelSize();
+      updateZoomDependentStyles();
     });
   const targetTransform = selectedDistrict ? zoomToDistrict(selectedDistrict, path) : d3.zoomIdentity;
   mapLayer.attr("transform", startingTransform);
@@ -182,6 +188,8 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, prev
     },
     hover(id) {
       cells.classed("is-hovered", h => h.id === id);
+      if (id === null) cells.order();
+      else cells.filter(h => h.id === id).raise();
       symbols.classed("is-hovered", h => h.id === id);
     }
   };

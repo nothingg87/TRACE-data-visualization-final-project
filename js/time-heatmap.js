@@ -3,34 +3,260 @@ import { inMonthRange, weekdayHour } from "./time-navigation.js";
 const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const hourLabel = hour => String(hour).padStart(2, "0");
 const formatCount = d3.format(",d");
+const selectedDays = filter => filter?.days ?? (filter?.day === undefined ? [] : [filter.day]);
+const selectedHours = filter => filter?.hours ?? (filter?.hour === undefined ? [] : [filter.hour]);
 
-export function timeLabel({ day, hour }) {
-  const dayLabel = day === undefined ? "All days" : days[day];
-  return hour === undefined ? dayLabel : dayLabel + " · " + hourLabel(hour) + ":00";
+function filterParts(filter) {
+  if (!filter) return [];
+  if (filter.parts) return filter.parts;
+  return [{ days: selectedDays(filter), hours: selectedHours(filter) }];
+}
+
+export function toggleTimeSelection(current, selection) {
+  const selected = new Set(current ? d3.range(168).filter(bin => matchesTime(bin, current)) : []);
+  for (const bin of d3.range(168)) {
+    if (!matchesTime(bin, selection)) continue;
+    if (selected.has(bin)) selected.delete(bin);
+    else selected.add(bin);
+  }
+  return selected.size ? { bins: Array.from(selected).sort((a, b) => a - b) } : null;
+}
+
+export function timeLabel(filter) {
+  const daySelection = d3.range(7).filter(day =>
+    d3.range(24).some(hour => matchesTime(day * 24 + hour, filter))
+  );
+  const hourSelection = d3.range(24).filter(hour =>
+    d3.range(7).some(day => matchesTime(day * 24 + hour, filter))
+  );
+  const dayLabel = daySelection.length === 7 ? "All days" :
+    daySelection.length === 1 ? days[daySelection[0]] :
+      daySelection.length + " days";
+  const hoursLabel = hourSelection.length === 24 ? "" :
+    hourSelection.length === 1 ? hourLabel(hourSelection[0]) + ":00" :
+      hourSelection.length + " hours";
+  return [dayLabel, hoursLabel].filter(Boolean).join(" · ");
 }
 
 export function matchesTime(bin, filter) {
-  return (filter.day === undefined || Math.floor(bin / 24) === filter.day) &&
-    (filter.hour === undefined || bin % 24 === filter.hour);
+  if (!filter) return true;
+  if (Array.isArray(filter.bins)) return filter.bins.includes(bin);
+  const day = Math.floor(bin / 24);
+  const hour = bin % 24;
+  return filterParts(filter).some(part =>
+    (!part.days.length || part.days.includes(day)) &&
+    (!part.hours.length || part.hours.includes(hour))
+  );
 }
 
 export function createHeatmap(grid, onFilter) {
-  grid.append("span").text("Day / Hour");
-  const hourButtons = grid.selectAll(".hour-label").data(d3.range(24)).join("button")
-    .attr("class", "hour-label").attr("type", "button")
-    .attr("aria-label", hour => timeLabel({ hour }))
-    .text(hourLabel).on("click", (_, hour) => onFilter({ hour }));
+  const width = 640, height = 205;
+  const x = d3.scaleBand().domain(d3.range(24)).range([54, width - 8]).padding(0.08);
+  const y = d3.scaleBand().domain(d3.range(7)).range([27, height - 4]).padding(0.12);
+  const svg = grid.append("svg")
+    .attr("viewBox", `0 0 ${width} ${height}`)
+    .attr("preserveAspectRatio", "none")
+    .attr("role", "group")
+    .attr("aria-label", "Accident counts by weekday and hour");
+  const tooltip = grid.append("div")
+    .attr("class", "heatmap-tooltip")
+    .attr("role", "tooltip")
+    .attr("aria-hidden", "true");
 
-  const cells = [];
-  const dayButtons = days.map((name, day) => {
-    const label = grid.append("button").attr("class", "day-label").attr("type", "button")
-      .attr("aria-label", name).text(name.slice(0, 3)).on("click", () => onFilter({ day }));
-    for (let hour = 0; hour < 24; hour++) {
-      cells.push(grid.append("button").attr("type", "button").attr("class", "heat-cell")
-        .on("click", () => onFilter({ day, hour })));
+  const cells = d3.cross(d3.range(7), d3.range(24), (day, hour) => ({ day, hour }))
+    .map(({ day, hour }) => ({ day, hour, bin: day * 24 + hour }));
+  const cellMarks = svg.append("g").attr("class", "heat-cells")
+    .selectAll("rect").data(cells).join("rect")
+    .attr("class", "heat-cell")
+    .attr("x", d => x(d.hour))
+    .attr("y", d => y(d.day))
+    .attr("width", x.bandwidth())
+    .attr("height", y.bandwidth())
+    .attr("rx", 3)
+    .attr("role", "button")
+    .attr("tabindex", 0)
+    .on("keydown", (event, d) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        onFilter({ days: [d.day], hours: [d.hour] });
+      }
+    });
+
+  const hourLabels = svg.append("g").attr("class", "heat-labels")
+    .selectAll("text").data(d3.range(24)).join("text")
+    .attr("class", "hour-label")
+    .attr("x", hour => x(hour) + x.bandwidth() / 2)
+    .attr("y", 17)
+    .attr("role", "button")
+    .attr("tabindex", 0)
+    .attr("text-anchor", "middle")
+    .text(hourLabel)
+    .attr("aria-label", hour => `Select hour ${hourLabel(hour)}:00; drag across labels to select a range`);
+
+  const dayLabels = svg.append("g").attr("class", "heat-labels")
+    .selectAll("text").data(d3.range(7)).join("text")
+    .attr("class", "day-label")
+    .attr("x", 48)
+    .attr("y", day => y(day) + y.bandwidth() / 2)
+    .attr("dy", "0.35em")
+    .attr("text-anchor", "end")
+    .attr("role", "button")
+    .attr("tabindex", 0)
+    .text(day => days[day].slice(0, 3))
+    .attr("aria-label", day => `Select ${days[day]}; drag across labels to select a range`);
+
+  function fitLabelAspect() {
+    const bounds = svg.node().getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+    const scaleY = (bounds.width / width) / (bounds.height / height);
+    hourLabels.attr("transform", `translate(0 17) scale(1 ${scaleY}) translate(0 -17)`);
+    dayLabels.attr("transform", day => {
+      const labelY = y(day) + y.bandwidth() / 2;
+      return `translate(0 ${labelY}) scale(1 ${scaleY}) translate(0 ${-labelY})`;
+    });
+  }
+  fitLabelAspect();
+  new ResizeObserver(fitLabelAspect).observe(svg.node());
+
+  function showTooltip(event, d) {
+    const description = timeLabel({ days: [d.day], hours: [d.hour] }) +
+      " · Accidents: " + formatCount(d.count);
+    tooltip.text(description).attr("aria-hidden", "false").style("display", "block");
+    const element = tooltip.node();
+    const left = Math.max(8, Math.min(event.clientX + 12, window.innerWidth - element.offsetWidth - 8));
+    const top = Math.max(8, Math.min(event.clientY + 12, window.innerHeight - element.offsetHeight - 8));
+    tooltip.style("left", left + "px").style("top", top + "px");
+  }
+
+  function hideTooltip() {
+    tooltip.attr("aria-hidden", "true").style("display", "none");
+  }
+
+  function paint(filter) {
+    const selectedBins = new Set(filter
+      ? cells.filter(cell => matchesTime(cell.bin, filter)).map(cell => cell.bin)
+      : []);
+    cellMarks
+      .attr("aria-pressed", d => selectedBins.has(d.bin))
+      .classed("is-muted", d => filter !== null && !selectedBins.has(d.bin));
+    dayLabels
+      .attr("aria-pressed", day => cells.some(cell => cell.day === day && selectedBins.has(cell.bin)))
+      .classed("is-muted", day => filter !== null &&
+        !cells.some(cell => cell.day === day && selectedBins.has(cell.bin)));
+    hourLabels
+      .attr("aria-pressed", hour => cells.some(cell => cell.hour === hour && selectedBins.has(cell.bin)))
+      .classed("is-muted", hour => filter !== null &&
+        !cells.some(cell => cell.hour === hour && selectedBins.has(cell.bin)));
+  }
+
+  function filterForSelection(selection) {
+    const [[left, top], [right, bottom]] = selection;
+    const selected = cells.filter(d =>
+      x(d.hour) < right && x(d.hour) + x.bandwidth() > left &&
+      y(d.day) < bottom && y(d.day) + y.bandwidth() > top
+    );
+    const daysInSelection = Array.from(new Set(selected.map(d => d.day)));
+    const hoursInSelection = Array.from(new Set(selected.map(d => d.hour)));
+    return daysInSelection.length && hoursInSelection.length
+      ? { days: daysInSelection, hours: hoursInSelection }
+      : null;
+  }
+
+  function filterAtPoint([px, py]) {
+    const day = d3.range(7).find(value => py >= y(value) && py <= y(value) + y.bandwidth());
+    const hour = d3.range(24).find(value => px >= x(value) && px <= x(value) + x.bandwidth());
+    return day === undefined || hour === undefined ? null : { days: [day], hours: [hour] };
+  }
+
+  function filterForDrag(axis, selection) {
+    return axis === "days" ? { days: selection } : { hours: selection };
+  }
+
+  svg.on("pointermove.tooltip", event => {
+    const point = d3.pointer(event, svg.node());
+    const filter = filterAtPoint(point);
+    if (!filter) {
+      hideTooltip();
+      return;
     }
-    return label;
-  });
+    const day = filter.days[0], hour = filter.hours[0];
+    showTooltip(event, cells[day * 24 + hour]);
+  }).on("pointerleave.tooltip", hideTooltip);
+
+  let brushMoved = false, brushStartPoint, brushAdditive = false;
+  let activeFilter = null;
+
+  function installLabelDrag(labels, axis) {
+    let start, selection, additive = false;
+    labels.call(d3.drag()
+      .container(svg.node())
+      .on("start", (event, value) => {
+        event.sourceEvent.preventDefault();
+        start = value;
+        additive = event.sourceEvent.shiftKey;
+        selection = [value];
+        labels.filter(label => label === value).classed("is-dragging", true);
+      })
+      .on("drag", event => {
+        const value = axis === "days"
+          ? d3.range(7).find(day => event.y >= y(day) && event.y <= y(day) + y.bandwidth())
+          : d3.range(24).find(hour => event.x >= x(hour) && event.x <= x(hour) + x.bandwidth());
+        if (value === undefined) return;
+        const low = Math.min(start, value), high = Math.max(start, value);
+        selection = d3.range(low, high + 1);
+        const preview = filterForDrag(axis, selection);
+        paint(additive ? toggleTimeSelection(activeFilter, preview) : preview);
+      })
+      .on("end", () => {
+        labels.classed("is-dragging", false);
+        onFilter(filterForDrag(axis, selection), { additive });
+      }));
+  }
+
+  installLabelDrag(hourLabels, "hours");
+  installLabelDrag(dayLabels, "days");
+
+  for (const labels of [hourLabels, dayLabels]) {
+    labels.on("keydown", (event, value) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      const axis = d3.select(event.currentTarget).classed("hour-label") ? "hours" : "days";
+      onFilter(axis === "days" ? { days: [value] } : { hours: [value] }, { additive: event.shiftKey });
+    });
+  }
+
+  const brushLayer = svg.append("g").attr("class", "heat-brush");
+  const brush = d3.brush()
+    .keyModifiers(false)
+    .extent([[x(0), y(0)], [x(23) + x.bandwidth(), y(6) + y.bandwidth()]])
+    .on("start", event => {
+      brushMoved = false;
+      if (!event.sourceEvent) return;
+      brushStartPoint = d3.pointer(event.sourceEvent, svg.node());
+      brushAdditive = event.sourceEvent.shiftKey;
+    })
+    .on("brush", event => {
+      if (!event.sourceEvent || !event.selection) return;
+      const point = d3.pointer(event.sourceEvent, svg.node());
+      if (Math.abs(point[0] - brushStartPoint[0]) > 1 || Math.abs(point[1] - brushStartPoint[1]) > 1) {
+        brushMoved = true;
+      }
+      const filter = filterForSelection(event.selection);
+      if (filter) paint(brushAdditive ? toggleTimeSelection(activeFilter, filter) : filter);
+    })
+    .on("end", event => {
+      if (!event.sourceEvent) return;
+      if (!brushMoved) {
+        const filter = filterAtPoint(d3.pointer(event.sourceEvent, svg.node()));
+        brushLayer.call(brush.move, null);
+        if (filter) onFilter(filter, { additive: brushAdditive });
+        return;
+      }
+      const filter = event.selection && filterForSelection(event.selection);
+      brushLayer.call(brush.move, null);
+      if (filter) onFilter(filter, { additive: brushAdditive });
+    });
+  brushLayer.call(brush);
 
   return (hotspots, temporal, filter, monthRange) => {
     const counts = new Array(168).fill(0);
@@ -40,15 +266,10 @@ export function createHeatmap(grid, onFilter) {
       }
     }
     const color = d3.scaleSequential([0, d3.max(counts) || 1], d3.interpolateYlOrRd);
-    for (const [bin, cell] of cells.entries()) {
-      const day = Math.floor(bin / 24), hour = bin % 24;
-      const description = timeLabel({ day, hour }) + " · Accidents: " + formatCount(counts[bin]);
-      cell.attr("title", description).attr("aria-label", description)
-        .attr("aria-pressed", filter !== null && matchesTime(bin, filter))
-        .style("background-color", color(counts[bin]));
-    }
-    hourButtons.attr("aria-pressed", hour => filter?.hour === hour && filter.day === undefined);
-    dayButtons.forEach((button, day) =>
-      button.attr("aria-pressed", filter?.day === day && filter.hour === undefined));
+    cellMarks.each(function (d) { d.count = counts[d.bin]; })
+      .attr("fill", d => color(d.count))
+      .attr("aria-label", d => `${timeLabel({ days: [d.day], hours: [d.hour] })} · Accidents: ${formatCount(d.count)}`);
+    activeFilter = filter;
+    paint(filter);
   };
 }

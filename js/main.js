@@ -5,7 +5,7 @@ import { drawTimeNavigation, inMonthRange, rangeLabel, weekdayHour } from "./tim
 import { createIncidentTable } from "./incident-table.js";
 import { drawPca } from "./pca.js";
 import { createProfileComparison } from "./profile-comparison.js";
-import { createHeatmap, matchesTime, timeLabel } from "./time-heatmap.js";
+import { createHeatmap, matchesTime, timeLabel, toggleTimeSelection } from "./time-heatmap.js";
 
 const radius = document.querySelector("#radius");
 const minimum = document.querySelector("#minimum");
@@ -41,9 +41,13 @@ function setMonthRange(range) {
 }
 const clearTime = document.querySelector("#clear-time");
 const timeStatus = document.querySelector("#time-status");
-const updateHeatmap = createHeatmap(d3.select("#heatmap"), filter => {
+const updateHeatmap = createHeatmap(d3.select("#heatmap"), (filter, { additive = false } = {}) => {
   const previous = state.timeFilter;
-  setTimeFilter(previous?.day === filter.day && previous?.hour === filter.hour ? null : filter);
+  if (additive) {
+    setTimeFilter(toggleTimeSelection(previous, filter));
+    return;
+  }
+  setTimeFilter(previous && JSON.stringify(previous) === JSON.stringify(filter) ? null : filter);
 });
 clearTime.addEventListener("click", () => setTimeFilter(null));
 
