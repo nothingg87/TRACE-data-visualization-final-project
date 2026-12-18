@@ -90,7 +90,17 @@ const mapColorControl = document.querySelector(".map-color-control");
 const minimumCbi = document.querySelector("#minimum-cbi");
 const minimumCbiOutput = document.querySelector("#minimum-cbi-value");
 const status = document.querySelector("#status");
-const detail = document.querySelector("#detail");
+const detailBadge = document.querySelector("#det-selected-badge");
+const detailHotspotCount = document.querySelector("#det-hotspot-count");
+const detailTotalCount = document.querySelector("#det-total-count");
+const detailDeaths = document.querySelector("#det-deaths");
+const detailInjuries = document.querySelector("#det-injuries");
+const detailSelection = document.querySelector("#det-selection");
+const detailSelectionTitle = document.querySelector("#det-selection-title");
+const detailSelectedAccidents = document.querySelector("#det-selected-accidents");
+const detailSelectedDeaths = document.querySelector("#det-selected-deaths");
+const detailSelectedInjuries = document.querySelector("#det-selected-injuries");
+const detailTargetInfo = document.querySelector("#det-target-info");
 const updateIncidents = createIncidentTable(document.querySelector("#incident-details"));
 const clearSelection = document.querySelector("#clear-selection");
 const svg = d3.select("#map");
@@ -197,7 +207,7 @@ function render() {
       minimumCbi.valueAsNumber > 0 ? visible : eligible;
     updateHeatmap(scope, current.temporal, state.timeFilter, state.monthRange);
     const filterLabel = state.timeFilter ? timeLabel(state.timeFilter) : "All times";
-    timeStatus.textContent = rangeLabel(state.monthRange) + " · " + filterLabel + " · " +
+    timeStatus.textContent = filterLabel + " · " +
       (ids.size ? "Selected hotspots" : "Hotspots matching map filters");
   });
   events.on("peers.profile", (_, peerId) => updateProfile({
@@ -236,25 +246,33 @@ function render() {
       ids, radius: buttonGroupValue(radiusGroup), hotspots: byId, nameOf,
       monthRange: state.monthRange, hourFilter: state.timeFilter
     });
-    const hotspots = Array.from(ids, id => byId.get(id));
-    if (!hotspots.length) {
-      detail.textContent = "Select hotspots to see their accident totals.";
-      return;
+    const selected = Array.from(ids, id => byId.get(id)).filter(Boolean);
+    const metricsFor = hotspots => ({
+      accidents: d3.sum(hotspots, h => h.accident_count),
+      deaths: d3.sum(hotspots, h => h.profile.death_count),
+      injuries: d3.sum(hotspots, h => h.profile.injure_count)
+    });
+    const visibleMetrics = metricsFor(visible);
+    const districtName = selectedDistrict?.properties.name_en
+      .replace(/ District$/, "").replace(/ Dist\.$/, "");
+    detailBadge.textContent = districtName ? districtName + " District" : "Taipei City";
+    detailHotspotCount.textContent = visible.length.toLocaleString("en-US");
+    detailTotalCount.textContent = visibleMetrics.accidents.toLocaleString("en-US");
+    detailDeaths.textContent = visibleMetrics.deaths.toLocaleString("en-US");
+    detailInjuries.textContent = visibleMetrics.injuries.toLocaleString("en-US");
+    detailSelection.hidden = selected.length === 0;
+    if (selected.length) {
+      const selectedMetrics = metricsFor(selected);
+      detailSelectionTitle.textContent = selected.length === 1
+        ? nameOf(selected[0])
+        : selected.length.toLocaleString("en-US") + " selected hotspots";
+      detailSelectedAccidents.textContent = selectedMetrics.accidents.toLocaleString("en-US");
+      detailSelectedDeaths.textContent = selectedMetrics.deaths.toLocaleString("en-US");
+      detailSelectedInjuries.textContent = selectedMetrics.injuries.toLocaleString("en-US");
     }
-
-    const lines = [
-      "Selected hotspots: " + hotspots.length.toLocaleString("en-US"),
-      "Accidents: " + d3.sum(hotspots, h => h.accident_count).toLocaleString("en-US"),
-      "Deaths: " + d3.sum(hotspots, h => h.profile.death_count).toLocaleString("en-US"),
-      "Injuries: " + d3.sum(hotspots, h => h.profile.injure_count).toLocaleString("en-US")
-    ];
-    if (hotspots.length === 1) {
-      const hotspot = hotspots[0];
-      // Naming tables are keyed by axial coordinates within the current radius.
-      const name = current.placeNames.get(hotspot.q + "_" + hotspot.r);
-      lines.unshift("Location: " + (name || "English name unavailable"), hotspot.id);
-    }
-    detail.textContent = lines.join("\n");
+    detailTargetInfo.textContent = selectedDistrict
+      ? "▲ Click the district again to clear the filter."
+      : "";
   });
   select(Array.from(state.selectedHotspotIds).filter(id => byId.has(id)));
   const cbiMode = colorMode === "cbi";
@@ -283,7 +301,13 @@ async function loadRadius() {
   pcaSvg.selectAll("*").remove();
   legend.selectAll("*").remove();
   mapLegend.selectAll("*").remove();
-  detail.textContent = "Select hotspots to see their accident totals.";
+  detailBadge.textContent = "Taipei City";
+  detailHotspotCount.textContent = "—";
+  detailTotalCount.textContent = "—";
+  detailDeaths.textContent = "—";
+  detailInjuries.textContent = "—";
+  detailSelection.hidden = true;
+  detailTargetInfo.textContent = "Loading accident statistics…";
   document.querySelector("#legend-max").textContent = "—";
   status.textContent = "Loading map…";
   try {

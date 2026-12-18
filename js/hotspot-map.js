@@ -100,6 +100,19 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, prev
     .attr("stroke-opacity", d => previousDistrict && d !== previousDistrict ? 0.3 : 0.8);
   districtBoundaries.transition("district-opacity").duration(650)
     .attr("stroke-opacity", d => selectedDistrict && d !== selectedDistrict ? 0.3 : 0.8);
+  const districtHoverOutline = mapLayer.append("path")
+    .attr("class", "district-hover-outline")
+    .attr("fill", "none")
+    .attr("pointer-events", "none")
+    .attr("aria-hidden", "true");
+  function updateDistrictHover(event) {
+    const [x, y] = zoomTransform.invert(d3.pointer(event, svg.node()));
+    const location = projection.invert([x, y]);
+    const district = location && districts.features.find(feature => d3.geoContains(feature, location));
+    districtHoverOutline.datum(district ?? null).attr("d", district ? path(district) : null);
+  }
+  svg.on("pointermove.district-hover", updateDistrictHover)
+    .on("pointerleave.district-hover", () => districtHoverOutline.attr("d", null));
 
   // Peer and selection outlines go below the district labels so a cell's
   // border never covers the district name text.
