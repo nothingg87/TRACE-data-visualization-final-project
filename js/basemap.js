@@ -6,7 +6,7 @@
 // visible to anyone who opens the page; restrict it to your domain in CARTO).
 const CARTO_KEY = "cb1_5s2q_1_554b997c6ddd130a7d341976";
 // Light theme uses Voyager, dark theme uses Dark Matter; both without place labels.
-const STYLES = { light: "voyager_nolabels", dark: "dark_matter_nolabels" };
+const STYLES = { light: "voyager_nolabels", dark: "voyager_nolabels" };
 const currentTheme = () => document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 export const basemapUrl = (theme = currentTheme()) =>
   "https://basemaps.cartocdn.com/rastertiles/" + STYLES[theme] + "/{z}/{x}/{y}{r}.png?key=" + CARTO_KEY;

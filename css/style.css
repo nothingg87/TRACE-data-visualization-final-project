@@ -2309,3 +2309,9 @@ input {
 #heatmap .heat-cell.is-empty {
     fill: var(--heat-empty);
 }
+
+
+[data-theme="dark"] .basemap-tiles {
+    filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}
+
