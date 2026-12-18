@@ -111,7 +111,6 @@ function render() {
   }));
   const byId = new Map(visible.map(h => [h.id, h]));
   svg.selectAll("*").remove();
-  pcaSvg.selectAll("*").remove();
   const k = Number(clusterCount.value);
   const clusterMode = mapColor.value === "cluster";
   mapLegend.property("hidden", !clusterMode);

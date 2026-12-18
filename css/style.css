@@ -19,6 +19,10 @@ body {
 
 .flex {
     display: flex;
+    align-items: center;
+}
+.flex-fill {
+    flex: 1 1;
 }
 
 
@@ -37,6 +41,7 @@ input {
     border-radius: 6px;
     background: white;
     padding: 4px 7px;
+    font-size: 12px;
 }
 
 button:not(:disabled),
@@ -220,6 +225,9 @@ main {
     font-size: .66rem;
 }
 
+
+
+/* Layout */
 .layout {
     display: grid;
     grid-area: layout;
@@ -240,16 +248,43 @@ section {
     box-shadow: 0 1px 2px #1823380c;
 }
 
-section h2 {
+.panel-card {
+    min-width: 0;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px #1823380c;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    margin: 0;
+}
+
+.panel-content {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 6px;
+}
+
+.panel-heading {
     margin: 0;
     padding: 7px 10px;
     background: var(--wash);
     border-bottom: 1px solid var(--line);
-    font-size: .9rem;
     display: flex;
     align-items: center;
     gap: 8px;
 }
+.panel-heading h2 {
+    font-size: .9rem;
+    margin: 0;
+    flex: 1 1;
+}
+
 
 .view-id {
     font-family: ui-monospace, monospace;
@@ -261,9 +296,6 @@ section h2 {
 
 .map-panel {
     grid-row: 1 / 3;
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
 }
 
 .map-frame {
@@ -338,6 +370,7 @@ section h2 {
     fill-opacity: .62;
     stroke: #f6f8fb;
     stroke-width: 2;
+    vector-effect: non-scaling-stroke;
     paint-order: stroke;
     font-weight: 700;
 }
@@ -368,18 +401,71 @@ section h2 {
     pointer-events: none;
 }
 
-.pca-panel {
-    display: flex;
-    flex-direction: column;
+.pca-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 128px;
+    flex: 1;
     min-height: 0;
 }
 
 #pca {
     color: #394960;
     font-size: 14px;
-    flex: 1;
-    height: 0;
+    width: 100%;
+    height: 100%;
     min-height: 0;
+}
+
+#pca .axis text {
+    font-size: 18px;
+}
+
+#pca .pca-axis-label {
+    font-size: 21px;
+    font-weight: 600;
+}
+
+#pca-legend {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 5px;
+    min-width: 0;
+    padding: 8px;
+    overflow-y: auto;
+}
+
+#pca-legend button {
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    padding: 2px;
+    font-size: .68rem;
+    text-align: left;
+    white-space: normal;
+}
+
+#pca-legend button[aria-pressed="true"] {
+    color: var(--ink);
+    font-weight: 700;
+}
+
+#pca-legend button:focus-visible {
+    outline: 2px solid #4355b6;
+    outline-offset: 1px;
+}
+
+#pca-legend button svg {
+    flex: none;
+    width: 12px;
+    height: 12px;
+}
+
+#pca-legend button span {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 #pca .plot-grid .domain {
@@ -436,11 +522,17 @@ section h2 {
     fill-opacity: 1;
 }
 
-#pca-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    padding: 0 12px 12px;
+#pca.cluster-filter-active .pca-point:not([aria-pressed="true"]) {
+    opacity: .14;
+}
+
+#pca.cluster-filter-active .pca-point[aria-pressed="true"],
+#pca.cluster-filter-active .pca-point.is-hovered {
+    stroke-width: .65;
+}
+
+#pca-legend.cluster-filter-active button:not([aria-pressed="true"]) {
+    opacity: .3;
 }
 
 .cluster-legend button {
@@ -456,13 +548,13 @@ section h2 {
 }
 
 .time-controls {
-    padding: 10px 12px 0;
     font-size: .82rem;
 }
 
 .time-scroll {
+    flex: 1;
+    min-height: 0;
     overflow-x: auto;
-    padding: 8px 12px 12px;
 }
 
 #heatmap {
@@ -595,6 +687,13 @@ section h2 {
         grid-template-columns: 1fr;
     }
 
+    .pca-content {
+        flex: none;
+        height: min(55vh, 420px);
+        min-height: 300px;
+        grid-template-columns: minmax(0, 1fr) 112px;
+    }
+
     .map-panel {
         height: auto;
     }
@@ -617,12 +716,6 @@ section h2 {
     padding: 10px 12px;
     min-height: 0;
     overflow-y: auto;
-}
-
-.profile-panel,
-.ranking-panel {
-    display: flex;
-    flex-direction: column;
 }
 
 .profile-content {
@@ -800,27 +893,8 @@ section h2 {
     border-left: 0;
 }
 
-.month-heading-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 5px 8px;
-    padding-right: 7px;
-    background: var(--wash);
-    border-bottom: 1px solid var(--line);
-}
-
-.month-heading-row h2 {
-    border: 0;
-    padding: 5px 8px;
-}
-
 .month-range {
     color: var(--muted);
-}
-
-.month-heading-row button {
-    margin-left: auto;
 }
 
 .month-content {

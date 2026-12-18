@@ -17,6 +17,7 @@ function cellGeometry(hotspot, transform) {
 export function drawMap(svg, districts, hotspots, select, selectedDistrict, previousDistrict, chooseDistrict, selectBox, hover, colorMode, k, nameOf, clusterNames) {
   const projection = d3.geoMercator().fitExtent([[15, 15], [625, 565]], districts);
   const path = d3.geoPath(projection);
+  const [[mapX0, mapY0], [mapX1, mapY1]] = path.bounds(districts);
   const startingTransform = d3.zoomTransform(svg.node());
   const transform = proj4(tm2, "EPSG:4326");
   const frame = d3.select(svg.node().parentNode);
@@ -147,6 +148,22 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, prev
   brushLayer.call(brush);
 
   const zoom = d3.zoom().scaleExtent([1, 12])
+    .constrain((transform, extent) => {
+      const [[x0, y0], [x1, y1]] = extent;
+      const centerX = (x0 + x1) / 2;
+      const centerY = (y0 + y1) / 2;
+      const minTranslateX = centerX - transform.k * mapX1;
+      const maxTranslateX = centerX - transform.k * mapX0;
+      const minTranslateY = centerY - transform.k * mapY1;
+      const maxTranslateY = centerY - transform.k * mapY0;
+      const x = transform.k * (mapX1 - mapX0) < (x1 - x0) / 2
+        ? centerX - transform.k * (mapX0 + mapX1) / 2
+        : Math.max(minTranslateX, Math.min(maxTranslateX, transform.x));
+      const y = transform.k * (mapY1 - mapY0) < (y1 - y0) / 2
+        ? centerY - transform.k * (mapY0 + mapY1) / 2
+        : Math.max(minTranslateY, Math.min(maxTranslateY, transform.y));
+      return d3.zoomIdentity.translate(x, y).scale(transform.k);
+    })
     .filter(event => !svg.classed("box-select-active") && !event.button)
     .on("zoom", event => {
       zoomTransform = event.transform;

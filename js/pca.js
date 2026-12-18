@@ -4,33 +4,72 @@ export function drawPca(svg, legend, data, hotspots, k, toggleSelection, select,
   const width = 640;
   const height = 580;
   const left = 64, right = width - 24, top = 24, bottom = height - 58;
-  const x = d3.scaleLinear(d3.extent(data.hotspots, h => h.pca.pc1), [left, right]).nice();
-  const y = d3.scaleLinear(d3.extent(data.hotspots, h => h.pca.pc2), [bottom, top]).nice();
+  const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 450;
+  const transition = svg.transition("pca-update").duration(duration);
+  const paddedExtent = accessor => {
+    const [min, max] = d3.extent(hotspots, accessor);
+    if (min === undefined || max === undefined) return [-1, 1];
+    const padding = max === min ? Math.max(Math.abs(min) * 0.1, 1) : (max - min) * 0.05;
+    return [min - padding, max + padding];
+  };
+  const x = d3.scaleLinear(paddedExtent(h => h.pca.pc1), [left, right]).nice();
+  const y = d3.scaleLinear(paddedExtent(h => h.pca.pc2), [bottom, top]).nice();
   const size = d3.scaleSqrt([1, d3.max(data.hotspots, h => h.accident_count)], [22, 230]);
   const cluster = h => h.clusters[k];
+  const clusterGroups = d3.group(hotspots, cluster);
   const format = d3.format(".1%");
   const axisLabel = (index, component) => {
     const variance = data.pca_explained_variance[index];
     return component + " (" + format(variance) + " explained variance)";
   };
 
-  svg.append("rect").attr("x", left).attr("y", top)
+  svg.classed("cluster-filter-active", false);
+  legend.classed("cluster-filter-active", false);
+  svg.selectAll(".pca-plot-background").data([null]).join("rect")
+    .attr("class", "pca-plot-background")
+    .attr("x", left).attr("y", top)
     .attr("width", right - left).attr("height", bottom - top)
     .attr("fill", "transparent").on("click", () => select([]));
-  svg.append("g").attr("class", "plot-grid").attr("transform", "translate(0," + bottom + ")")
-    .call(d3.axisBottom(x).tickSize(top - bottom).tickFormat(() => ""));
-  svg.append("g").attr("class", "plot-grid").attr("transform", "translate(" + left + ",0)")
-    .call(d3.axisLeft(y).tickSize(left - right).tickFormat(() => ""));
-  svg.append("g").attr("transform", "translate(0," + bottom + ")").call(d3.axisBottom(x));
-  svg.append("g").attr("transform", "translate(" + left + ",0)").call(d3.axisLeft(y));
-  svg.append("text").attr("x", (left + right) / 2).attr("y", height - 12)
+  const xGrid = svg.selectAll(".plot-grid.x-grid").data([null]).join("g")
+    .attr("class", "plot-grid x-grid").attr("transform", "translate(0," + bottom + ")");
+  const yGrid = svg.selectAll(".plot-grid.y-grid").data([null]).join("g")
+    .attr("class", "plot-grid y-grid").attr("transform", "translate(" + left + ",0)");
+  xGrid.transition(transition).call(d3.axisBottom(x).tickSize(top - bottom).tickFormat(() => ""));
+  yGrid.transition(transition).call(d3.axisLeft(y).tickSize(left - right).tickFormat(() => ""));
+  const xAxis = svg.selectAll(".axis.x-axis").data([null]).join("g")
+    .attr("class", "axis x-axis").attr("transform", "translate(0," + bottom + ")");
+  const yAxis = svg.selectAll(".axis.y-axis").data([null]).join("g")
+    .attr("class", "axis y-axis").attr("transform", "translate(" + left + ",0)");
+  xAxis.transition(transition).call(d3.axisBottom(x));
+  yAxis.transition(transition).call(d3.axisLeft(y));
+  svg.selectAll(".pca-axis-label.x-label").data([null]).join("text")
+    .attr("class", "pca-axis-label x-label")
+    .attr("x", (left + right) / 2).attr("y", height - 12)
     .attr("text-anchor", "middle").text(axisLabel(0, "PC1"));
-  svg.append("text").attr("transform", "translate(18," + (top + bottom) / 2 + ") rotate(-90)")
+  svg.selectAll(".pca-axis-label.y-label").data([null]).join("text")
+    .attr("class", "pca-axis-label y-label")
+    .attr("transform", "translate(18," + (top + bottom) / 2 + ") rotate(-90)")
     .attr("text-anchor", "middle").text(axisLabel(1, "PC2"));
 
-  const points = svg.append("g").selectAll("path").data(hotspots, h => h.id).join("path")
-    .attr("class", "pca-point")
-    .attr("transform", h => "translate(" + x(h.pca.pc1) + "," + y(h.pca.pc2) + ")")
+  const pointLayer = svg.selectAll(".pca-points").data([null]).join("g")
+    .attr("class", "pca-points");
+  const points = pointLayer.selectAll(".pca-point").data(hotspots, h => h.id).join(
+    enter => enter.append("path")
+      .attr("class", "pca-point")
+      .attr("opacity", 0)
+      .attr("transform", h =>
+        "translate(" + x(h.pca.pc1) + "," + y(h.pca.pc2) + ") scale(0)"
+      ),
+    update => update,
+    exit => exit.transition(transition)
+      .attrTween("transform", function () {
+        const current = this.getAttribute("transform");
+        const translation = current.match(/translate\([^)]+\)/)?.[0] ?? current;
+        return d3.interpolateTransformSvg(current, translation + " scale(0)");
+      })
+      .attr("opacity", 0)
+      .remove()
+  )
     .attr("d", d3.symbol(h => clusterShape(cluster(h)), h => size(h.accident_count)))
     .attr("fill", h => clusterColor(cluster(h)))
     .attr("role", "button").attr("tabindex", 0)
@@ -45,16 +84,21 @@ export function drawPca(svg, legend, data, hotspots, k, toggleSelection, select,
         toggleSelection(h.id);
       }
     });
-  points.append("title").text(h =>
+  points.transition(transition)
+    .attr("opacity", 1)
+    .attr("transform", h => "translate(" + x(h.pca.pc1) + "," + y(h.pca.pc2) + ")");
+  points.selectAll("title").data(h => [h]).join("title").text(h =>
     h.id + "\nCluster " + (cluster(h) + 1) + "\nAccidents: " + h.accident_count.toLocaleString("en-US")
   );
 
-  if (!hotspots.length) {
-    svg.append("text").attr("x", (left + right) / 2).attr("y", (top + bottom) / 2)
-      .attr("text-anchor", "middle").attr("pointer-events", "none").text("No hotspots match the current filters.");
-  }
+  svg.selectAll(".pca-empty-state").data(hotspots.length ? [] : [null]).join("text")
+    .attr("class", "pca-empty-state")
+    .attr("x", (left + right) / 2).attr("y", (top + bottom) / 2)
+    .attr("text-anchor", "middle").attr("pointer-events", "none")
+    .text("No hotspots match the current filters.");
 
-  const brushLayer = svg.append("g").attr("class", "hotspot-brush");
+  const brushLayer = svg.selectAll(".hotspot-brush").data([null]).join("g")
+    .attr("class", "hotspot-brush");
   const brush = d3.brush().extent([[left, top], [right, bottom]]).on("end", event => {
     if (!event.sourceEvent) return;
     const bounds = event.selection;
@@ -75,6 +119,12 @@ export function drawPca(svg, legend, data, hotspots, k, toggleSelection, select,
 
   return {
     highlight(ids) {
+      const selectedCluster = Array.from(clusterGroups).find(([, members]) =>
+        members.length === ids.size && members.every(h => ids.has(h.id))
+      );
+      const clusterFilterActive = selectedCluster !== undefined;
+      svg.classed("cluster-filter-active", clusterFilterActive);
+      legend.classed("cluster-filter-active", clusterFilterActive);
       points.attr("aria-pressed", h => ids.has(h.id));
       points.filter(h => ids.has(h.id)).raise();
       highlightLegend(ids);
