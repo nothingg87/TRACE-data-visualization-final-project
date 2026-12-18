@@ -14,7 +14,8 @@ export function drawPca(svg, legend, data, hotspots, k, toggleSelection, select,
   };
   const x = d3.scaleLinear(paddedExtent(h => h.pca.pc1), [left, right]).nice();
   const y = d3.scaleLinear(paddedExtent(h => h.pca.pc2), [bottom, top]).nice();
-  const size = d3.scaleSqrt([1, d3.max(data.hotspots, h => h.accident_count)], [22, 230]);
+  const sizeExtent = d3.extent(hotspots, h => h.accident_count);
+  const size = d3.scaleSqrt(sizeExtent[0] === undefined ? [0, 1] : sizeExtent, [22, 230]);
   const cluster = h => h.clusters[k];
   const clusterGroups = d3.group(hotspots, cluster);
   const format = d3.format(".1%");
@@ -56,6 +57,7 @@ export function drawPca(svg, legend, data, hotspots, k, toggleSelection, select,
   const points = pointLayer.selectAll(".pca-point").data(hotspots, h => h.id).join(
     enter => enter.append("path")
       .attr("class", "pca-point")
+      .attr("d", h => d3.symbol(clusterShape(cluster(h)), size(h.accident_count))())
       .attr("opacity", 0)
       .attr("transform", h =>
         "translate(" + x(h.pca.pc1) + "," + y(h.pca.pc2) + ") scale(0)"
@@ -70,7 +72,6 @@ export function drawPca(svg, legend, data, hotspots, k, toggleSelection, select,
       .attr("opacity", 0)
       .remove()
   )
-    .attr("d", d3.symbol(h => clusterShape(cluster(h)), h => size(h.accident_count)))
     .attr("fill", h => clusterColor(cluster(h)))
     .attr("role", "button").attr("tabindex", 0)
     .attr("aria-label", h => "Hotspot " + h.id + ", Cluster " + (cluster(h) + 1))
@@ -85,6 +86,7 @@ export function drawPca(svg, legend, data, hotspots, k, toggleSelection, select,
       }
     });
   points.transition(transition)
+    .attr("d", d3.symbol(h => clusterShape(cluster(h)), h => size(h.accident_count)))
     .attr("opacity", 1)
     .attr("transform", h => "translate(" + x(h.pca.pc1) + "," + y(h.pca.pc2) + ")");
   points.selectAll("title").data(h => [h]).join("title").text(h =>

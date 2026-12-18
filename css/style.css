@@ -233,7 +233,8 @@ main {
     grid-area: layout;
     min-height: 0;
     grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(2, minmax(0, 1fr));
+    /* grid-template-rows: repeat(2, minmax(0, 1fr)); */
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1.2fr);
     gap: 9px;
     padding: 9px;
     align-items: stretch;
@@ -406,6 +407,7 @@ section {
     grid-template-columns: minmax(0, 1fr) 128px;
     flex: 1;
     min-height: 0;
+    gap: 4px;
 }
 
 #pca {
@@ -426,25 +428,38 @@ section {
 }
 
 #pca-legend {
+    align-self: center;
     display: flex;
     flex-direction: column;
     flex-wrap: nowrap;
-    align-items: flex-start;
-    justify-content: center;
+    align-items: center;
+    justify-content: flex-start;
     gap: 5px;
     min-width: 0;
-    padding: 8px;
+    min-height: 0;
+    height: 100%;
+    /* padding: 8px; */
     overflow-y: auto;
 }
 
 #pca-legend button {
+    width: 100%;
     border: 0;
     border-radius: 4px;
     background: transparent;
     padding: 2px;
+    flex: none;
     font-size: .68rem;
     text-align: left;
     white-space: normal;
+}
+
+#pca-legend button:first-child {
+    margin-block-start: auto;
+}
+
+#pca-legend button:last-child {
+    margin-block-end: auto;
 }
 
 #pca-legend button[aria-pressed="true"] {
@@ -467,6 +482,19 @@ section {
     min-width: 0;
     overflow-wrap: anywhere;
 }
+
+.cluster-legend button {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: .75rem;
+}
+
+.cluster-legend svg {
+    width: 16px;
+    height: 16px;
+}
+
 
 #pca .plot-grid .domain {
     display: none;
@@ -533,18 +561,6 @@ section {
 
 #pca-legend.cluster-filter-active button:not([aria-pressed="true"]) {
     opacity: .3;
-}
-
-.cluster-legend button {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    font-size: .77rem;
-}
-
-.cluster-legend svg {
-    width: 16px;
-    height: 16px;
 }
 
 .time-controls {
