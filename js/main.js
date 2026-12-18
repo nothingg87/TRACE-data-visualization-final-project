@@ -98,8 +98,9 @@ const pcaSvg = d3.select("#pca");
 const legend = d3.select("#pca-legend");
 const mapLegend = d3.select("#map-cluster-legend");
 const clusterCountGroup = document.querySelector("#cluster-count-group");
-const events = d3.dispatch("select", "hover");
-const ranking = createRanking(d3.select(".ranking-panel"), toggleSelection, hover);
+const events = d3.dispatch("select", "hover", "peers");
+const ranking = createRanking(d3.select(".ranking-panel"), toggleSelection, hover,
+  (ids, comparison) => events.call("peers", null, ids, comparison));
 events.on("hover.ranking", ranking.hover);
 const updateProfile = createProfileComparison(d3.select(".profile-panel"));
 
@@ -199,14 +200,16 @@ function render() {
     timeStatus.textContent = rangeLabel(state.monthRange) + " · " + filterLabel + " · " +
       (ids.size ? "Selected hotspots" : "Hotspots matching map filters");
   });
-  events.on("select.profile", ids => updateProfile({
+  events.on("peers.profile", (_, peerId) => updateProfile({
     city: current.hotspots,
     radius: buttonGroupValue(radiusGroup),
     monthRange: state.monthRange,
     hourFilter: state.timeFilter,
     district: selectedDistrict ? regional : null,
     districtName: selectedDistrict?.properties.name_en,
-    selected: Array.from(ids, id => eligibleById.get(id))
+    selected: Array.from(state.selectedHotspotIds, id => eligibleById.get(id)),
+    peer: peerId ? eligibleById.get(peerId) : null,
+    nameOf
   }));
   const byId = new Map(visible.map(h => [h.id, h]));
   svg.selectAll("*").remove();
@@ -227,6 +230,7 @@ function render() {
   events.on("select.map", map.highlight).on("select.pca", pca.highlight)
     .on("select.mapLegend", highlightMapLegend);
   events.on("hover.map", map.hover).on("hover.pca", pca.hover);
+  events.on("peers.map", map.peers).on("peers.pca", pca.peers);
   events.on("select.detail", ids => {
     updateIncidents({
       ids, radius: buttonGroupValue(radiusGroup), hotspots: byId, nameOf,
@@ -265,7 +269,8 @@ function render() {
 async function loadRadius() {
   const version = ++request;
   const meters = buttonGroupValue(radiusGroup);
-  events.on("select.time", null).on("select.profile", null).on("select.ranking", null);
+  events.on("select.time", null).on("select.ranking", null);
+  events.on("peers.profile", null).on("peers.map", null).on("peers.pca", null);
   ranking.render([], new Set(), h => h.id);
   updateProfile({});
   current = null;

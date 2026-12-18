@@ -1,5 +1,6 @@
 import { clusterColor, clusterShape } from "./cluster-style.js";
 import { drawBoxSelection } from "./box-selection.js";
+import { createBasemap, BASEMAP_ATTRIBUTION } from "./basemap.js";
 
 const tm2 = "+proj=tmerc +lat_0=0 +lon_0=121 +k=0.9999 +x_0=250000 +y_0=0 +ellps=GRS80 +units=m +no_defs";
 
@@ -31,15 +32,22 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, prev
 
   let zoomTransform = startingTransform;
   const mapLayer = svg.append("g").attr("class", "map-zoom-layer");
+  const updateBasemap = createBasemap(svg, mapLayer.append("g"), projection);
+  // Fade the basemap outside Taipei so the eye stays on the city.
+  mapLayer.append("path").attr("class", "basemap-veil").attr("aria-hidden", "true")
+    .attr("pointer-events", "none").attr("fill-rule", "evenodd")
+    .attr("d", "M-20000,-20000H20640V20580H-20000Z" + path(districts));
+  frame.selectAll(".map-attribution").data([BASEMAP_ATTRIBUTION]).join("div")
+    .attr("class", "map-attribution").text(d => d);
   const districtFills = mapLayer.append("g").attr("class", "district-fills")
     .selectAll("path").data(districts.features).join("path")
-    .attr("d", path).attr("fill", "#edf0f2")
-    .attr("fill-opacity", d => previousDistrict && d !== previousDistrict ? 0.22 : 0.55)
+    .attr("d", path).style("fill", "var(--district-fill)")
+    .attr("fill-opacity", d => previousDistrict && d !== previousDistrict ? 0.55 : 0.2)
     .attr("class", "district")
     .style("cursor", "pointer").on("click", (_, d) => chooseDistrict(d.properties.id));
   districtFills.append("title").text(d => d.properties.name_en);
   districtFills.transition("district-opacity").duration(650)
-    .attr("fill-opacity", d => selectedDistrict && d !== selectedDistrict ? 0.22 : 0.55);
+    .attr("fill-opacity", d => selectedDistrict && d !== selectedDistrict ? 0.55 : 0.2);
 
   const geometry = new Map(hotspots.map(h => [h.id, cellGeometry(h, transform)]));
   const cells = mapLayer.append("g").attr("class", "hotspot-cells").selectAll("path").data(hotspots, h => h.id).join("path")
@@ -88,21 +96,25 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, prev
 
   const districtBoundaries = mapLayer.append("g").attr("class", "district-boundaries").attr("pointer-events", "none")
     .selectAll("path").data(districts.features).join("path")
-    .attr("d", path).attr("fill", "none").attr("stroke", "#8296a3")
+    .attr("d", path).attr("fill", "none").style("stroke", "var(--district-stroke)")
     .attr("stroke-opacity", d => previousDistrict && d !== previousDistrict ? 0.3 : 0.8);
   districtBoundaries.transition("district-opacity").duration(650)
     .attr("stroke-opacity", d => selectedDistrict && d !== selectedDistrict ? 0.3 : 0.8);
 
+  // Peer and selection outlines go below the district labels so a cell's
+  // border never covers the district name text.
+  const peerOutlines = mapLayer.append("g").attr("class", "map-peer-outlines")
+    .attr("aria-hidden", "true").attr("pointer-events", "none");
+  const selectedCellOutlines = mapLayer.append("g")
+    .attr("class", "selected-cell-outlines")
+    .attr("aria-hidden", "true")
+    .attr("pointer-events", "none");
   const labelFeatures = selectedDistrict ? [selectedDistrict] : districts.features;
   const labelGroup = mapLayer.append("g").attr("class", "district-labels");
   const labels = labelGroup.selectAll("text").data(labelFeatures).join("text")
     .attr("class", "district-label")
     .attr("text-anchor", "middle")
     .text(d => d.properties.name_en.replace(/ District$/, "").replace(/ Dist\.$/, ""));
-  const selectedCellOutlines = mapLayer.append("g")
-    .attr("class", "selected-cell-outlines")
-    .attr("aria-hidden", "true")
-    .attr("pointer-events", "none");
   const cellStrokeWidth = baseWidth => {
     const screenScale = svg.node().getScreenCTM()?.a || 1;
     return Math.min(2, baseWidth * screenScale * zoomTransform.k) / (screenScale * zoomTransform.k);
@@ -122,21 +134,25 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, prev
       .style("stroke-width", cellStrokeWidth(2.7) + "px");
   }
   const labelPixelSize = 12;
-  const labelStrokeRatio = 2 / 13;
+  // Halo thickness relative to the font size; the theme can override it with --label-halo.
+  const labelHaloRatio = () =>
+    parseFloat(getComputedStyle(svg.node()).getPropertyValue("--label-halo")) || 2 / 13;
   function updateZoomDependentStyles() {
     const screenScale = svg.node().getScreenCTM()?.a || 1;
     const fontSize = labelPixelSize / (screenScale * zoomTransform.k);
     labelGroup.style("font-size", fontSize + "px")
-      .style("stroke-width", fontSize * labelStrokeRatio + "px");
+      .style("stroke-width", fontSize * labelHaloRatio() + "px");
     cells
       .style("--cell-stroke-width", cellStrokeWidth(0.65) + "px")
       .style("--cell-selected-stroke-width", cellStrokeWidth(2.7) + "px")
       .style("--cell-hovered-stroke-width", cellStrokeWidth(3) + "px");
     selectedCellOutlines.selectAll("path")
       .style("stroke-width", cellStrokeWidth(2.7) + "px");
+    updateBasemap(zoomTransform);
   }
   updateZoomDependentStyles();
-  d3.select(window).on("resize.map-labels", updateZoomDependentStyles);
+  d3.select(window).on("resize.map-labels", updateZoomDependentStyles)
+    .on("themechange.map-labels", updateZoomDependentStyles);
 
   const placed = [];
   const offsets = [
@@ -252,6 +268,13 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, prev
       previewIds = null;
       updateSelectedOutlines();
       symbols.classed("is-selected", h => ids.has(h.id));
+    },
+    peers(ids, comparison) {
+      peerOutlines.selectAll("path")
+        .data(hotspots.filter(h => ids.has(h.id)), h => h.id)
+        .join("path")
+        .attr("d", h => path(geometry.get(h.id)))
+        .classed("is-comparison", h => h.id === comparison);
     },
     hover(id) {
       cells.classed("is-hovered", h => h.id === id);

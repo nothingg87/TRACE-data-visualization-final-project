@@ -11,12 +11,13 @@ export function scoreHotspots(hotspots) {
   });
 }
 
-export function createRanking(root, select, hover) {
+export function createRanking(root, select, hover, showPeers) {
   const metric = root.select("#rank-metric");
   const mode = root.select("#rank-mode");
   const message = root.select(".ranking-message");
   const rows = root.select("#ranking-rows");
-  const findSimilar = d3.select("#find-similar");
+  const findSimilar = d3.selectAll("#find-similar, #detail-similar");
+  let comparison;
   let current = { hotspots: [], ids: new Set(), nameOf: h => h.id };
 
   function compare(key) {
@@ -41,13 +42,13 @@ export function createRanking(root, select, hover) {
       (key === "cbi" ? base : hotspots.slice().sort(compare(key))).slice(0, 15);
 
     message.text(similar ? single ?
-      (candidates.length ? "Closest visible matches to " + nameOf(single) + "." : "No precomputed neighbors match the current filters.") :
+      (candidates.length ? "Closest visible matches to " + nameOf(single) + ". Outlined on the map and PCA." : "No precomputed neighbors match the current filters.") :
       "Select one hotspot to find similar hotspots." :
       (candidates.length ? "Top " + candidates.length + " visible hotspots." : "No hotspots match the current filters."));
 
     const entries = rows.selectAll(".rank-entry").data(candidates, h => h.id).join(enter => {
       const item = enter.append("li").attr("class", "rank-entry");
-      const button = item.append("button").attr("type", "button");
+      const button = item.append("button").attr("type", "button").attr("class", "rank-select");
       button.append("span").attr("class", "rank-number");
       const info = button.append("span").attr("class", "rank-info");
       info.append("strong");
@@ -56,9 +57,10 @@ export function createRanking(root, select, hover) {
       bar.append("span").attr("class", "rank-ssi");
       info.append("span").attr("class", "rank-components");
       button.append("span").attr("class", "rank-score");
+      item.append("button").attr("type", "button").attr("class", "rank-compare").text("Compare");
       return item;
     });
-    entries.select("button")
+    entries.select(".rank-select")
       .attr("aria-pressed", h => ids.has(h.id))
       .on("click", (_, h) => select(h.id))
       .on("pointerenter focus", (_, h) => hover(h.id))
@@ -75,6 +77,17 @@ export function createRanking(root, select, hover) {
         (key === "cbi" ? "" : " · vs. CBI " + (change > 0 ? "+" : "") + change);
     });
     entries.select(".rank-score").text(h => format(similar ? h.distance : h[key]));
+    const peerIds = new Set(similar ? candidates.map(h => h.id) : []);
+    if (!single || comparison?.anchor !== single.id || !peerIds.has(comparison.peer)) comparison = undefined;
+    entries.select(".rank-compare")
+      .property("hidden", !similar)
+      .attr("aria-label", h => "Compare with " + nameOf(h))
+      .attr("aria-pressed", h => comparison?.peer === h.id)
+      .on("click", (_, h) => {
+        comparison = comparison?.peer === h.id ? undefined : { anchor: single.id, peer: h.id };
+        update();
+      });
+    showPeers(peerIds, comparison?.peer);
   }
 
   root.selectAll("#rank-mode, #rank-metric").on("change", update);

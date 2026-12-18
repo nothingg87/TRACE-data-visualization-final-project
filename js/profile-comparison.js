@@ -54,7 +54,7 @@ export function createProfileComparison(root) {
   const summary = root.select(".profile-summary");
   const rows = root.select(".profile-rows");
 
-  function paint({ city, district, districtName, selected }, counts) {
+  function paint({ city, district, districtName, selected, peer, nameOf }, counts) {
     if (!city) {
       summary.text("Loading profiles…");
       rows.selectAll("*").remove();
@@ -63,11 +63,12 @@ export function createProfileComparison(root) {
     const reference = profileShares(city, counts);
     const local = district ? profileShares(district, counts) : null;
     const subject = selected.length ? profileShares(selected, counts) : local ?? reference;
-    summary.text(selected.length ? selected.length + " selected hotspot" + (selected.length === 1 ? "" : "s") :
+    const candidate = peer ? profileShares([peer], counts) : null;
+    summary.text(peer ? "A: " + nameOf(selected[0]) + " · B: " + nameOf(peer) : selected.length ? selected.length + " selected hotspot" + (selected.length === 1 ? "" : "s") :
       districtName ?? "Taipei citywide profile");
 
     const data = features.map(([label], i) => ({
-      label, value: subject[i], city: reference[i], district: selected.length ? local?.[i] : null
+      label, value: subject[i], city: reference[i], district: selected.length ? local?.[i] : null, peer: candidate?.[i]
     }));
     const items = rows.selectAll(".profile-row").data(data, d => d.label).join(enter => {
       const item = enter.append("div").attr("class", "profile-row");
@@ -78,16 +79,25 @@ export function createProfileComparison(root) {
       track.append("span").attr("class", "profile-bar");
       track.append("span").attr("class", "city-marker");
       track.append("span").attr("class", "district-marker");
+      item.append("div").attr("class", "profile-peer-track").attr("aria-hidden", "true")
+        .append("span").attr("class", "profile-peer-bar");
       return item;
     });
     items.select("strong").text(d => d.label);
     items.select(".profile-numbers").text(d => {
       if (d.value === null) return "No data";
+      if (d.peer != null) {
+        const gap = d.value - d.peer;
+        return "A " + percent(d.value) + " · B " + percent(d.peer) + " · A − B " +
+          (gap < 0 ? "−" : "+") + Math.abs(gap).toFixed(1) + " pp · City " + percent(d.city);
+      }
       const delta = d.value - d.city;
       const comparison = (delta >= 0 ? "+" : "−") + Math.abs(delta).toFixed(1) + " pp";
       const localValue = d.district == null ? "" : " · District " + percent(d.district);
       return percent(d.value) + " · City " + percent(d.city) + " (" + comparison + ")" + localValue;
     });
+    items.select(".profile-peer-track").attr("hidden", d => d.peer == null ? "" : null);
+    items.select(".profile-peer-bar").style("width", d => (d.peer ?? 0) + "%");
     items.select(".profile-bar").style("width", d => (d.value ?? 0) + "%");
     items.select(".city-marker").style("display", d => d.city == null ? "none" : null)
       .style("left", d => (d.city ?? 0) + "%");
