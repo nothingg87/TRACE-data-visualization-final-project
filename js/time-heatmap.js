@@ -265,7 +265,7 @@ export function createHeatmap(grid, onFilter) {
         if (inMonthRange(slot, monthRange)) counts[weekdayHour(slot)] += count;
       }
     }
-    const color = d3.scaleSequential([0, d3.max(counts) || 1], d3.interpolateYlOrRd);
+    const color = d3.scaleSequential([0, d3.max(counts) || 1], d => d == 0 ? "#f6f6f6" : d3.interpolateYlOrRd(d));
     cellMarks.each(function (d) { d.count = counts[d.bin]; })
       .attr("fill", d => color(d.count))
       .attr("aria-label", d => `${timeLabel({ days: [d.day], hours: [d.hour] })} · Accidents: ${formatCount(d.count)}`);

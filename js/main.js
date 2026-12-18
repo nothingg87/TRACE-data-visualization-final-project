@@ -7,6 +7,82 @@ import { drawPca } from "./pca.js";
 import { createProfileComparison } from "./profile-comparison.js";
 import { createHeatmap, matchesTime, timeLabel, toggleTimeSelection } from "./time-heatmap.js";
 
+function positionHintTooltip(trigger) {
+  if (!trigger.classList.contains("is-tooltip-visible")) return;
+  const tooltip = trigger.querySelector(".hint-text");
+  if (!tooltip) return;
+
+  const triggerRect = trigger.getBoundingClientRect();
+  const tooltipRect = tooltip.getBoundingClientRect();
+  const margin = 8;
+  const gap = 8;
+  const viewportWidth = document.documentElement.clientWidth;
+  const viewportHeight = document.documentElement.clientHeight;
+  const left = Math.max(margin, Math.min(
+    triggerRect.left + (triggerRect.width - tooltipRect.width) / 2,
+    viewportWidth - margin - tooltipRect.width
+  ));
+  const roomBelow = viewportHeight - margin - triggerRect.bottom - gap;
+  const roomAbove = triggerRect.top - gap - margin;
+  let top;
+
+  if (tooltipRect.height <= roomBelow) {
+    top = triggerRect.bottom + gap;
+  } else if (tooltipRect.height <= roomAbove) {
+    top = triggerRect.top - gap - tooltipRect.height;
+  } else if (roomBelow >= roomAbove) {
+    top = triggerRect.bottom + gap;
+  } else {
+    top = triggerRect.top - gap - tooltipRect.height;
+  }
+
+  top = Math.max(margin, Math.min(top, viewportHeight - margin - tooltipRect.height));
+  tooltip.style.left = left + "px";
+  tooltip.style.top = top + "px";
+}
+
+function hintTriggerFromEvent(event) {
+  return event.target instanceof Element ? event.target.closest(".hint-trigger") : null;
+}
+
+function isWithinHint(trigger, target) {
+  return target instanceof Node && trigger.contains(target);
+}
+
+function showHintTooltip(trigger) {
+  trigger.classList.add("is-tooltip-visible");
+  positionHintTooltip(trigger);
+}
+
+function hideHintTooltip(trigger) {
+  if (trigger.matches(":hover, :focus-within")) return;
+  trigger.classList.remove("is-tooltip-visible");
+}
+
+document.addEventListener("pointerover", event => {
+  const trigger = hintTriggerFromEvent(event);
+  if (trigger && !isWithinHint(trigger, event.relatedTarget)) showHintTooltip(trigger);
+});
+document.addEventListener("pointerout", event => {
+  const trigger = hintTriggerFromEvent(event);
+  if (trigger && !isWithinHint(trigger, event.relatedTarget)) hideHintTooltip(trigger);
+});
+document.addEventListener("focusin", event => {
+  const trigger = hintTriggerFromEvent(event);
+  if (trigger) showHintTooltip(trigger);
+});
+document.addEventListener("focusout", event => {
+  const trigger = hintTriggerFromEvent(event);
+  if (trigger && !isWithinHint(trigger, event.relatedTarget)) hideHintTooltip(trigger);
+});
+
+function repositionVisibleTooltips() {
+  document.querySelectorAll(".hint-trigger.is-tooltip-visible").forEach(positionHintTooltip);
+}
+
+window.addEventListener("resize", repositionVisibleTooltips);
+window.addEventListener("scroll", repositionVisibleTooltips, true);
+
 const radius = document.querySelector("#radius");
 const minimum = document.querySelector("#minimum");
 const mapColor = document.querySelector("#map-color");

@@ -31,7 +31,8 @@
     </header>
     <div class="toolbar">
       <div class="map-controls">
-        <label>Hex radius
+        <div class="control-input">
+          <label>Hex radius</label>
           <select id="radius">
             <!-- <option value="150">150 m</option> -->
             <option value="200">200 m</option>
@@ -40,23 +41,38 @@
             <option value="350">350 m</option>
             <option value="400">400 m</option>
           </select>
-        </label>
-        <label>Minimum accidents <input id="minimum" type="number" min="10" max="400" step="10" value="50"
-            required></label>
-        <label>Map color <select id="map-color">
+        </div>
+        <div class="control-input">
+          <label>Min accidents </label>
+          <input id="minimum" type="number" min="10" max="400" step="10" value="50" required>
+        </div>
+        <div class="control-input">
+          <label>Map color</label>
+          <select id="map-color">
             <option value="count">Accident count</option>
             <option value="cbi">Estimated CBI</option>
             <option value="cluster">Contextual profile</option>
-          </select></label>
-        <label>Minimum CBI <input id="minimum-cbi" type="number" min="0" max="2" step="0.1" value="0" required></label>
-        <label>PCA clusters
+          </select>
+        </div>
+        <div class="control-input">
+          <label>Min CBI
+            <span class="hint-trigger ranking-note" tabindex="0" aria-describedby="ranking-note-text">
+              <span class="hint-icon" aria-hidden="true">?</span>
+              <span class="hint-text" id="ranking-note-text" role="tooltip">Estimated CBI = frequency (SRI) + severity
+                (SSI). It uses recorded deaths. 30-day fatality coverage is unverified.</span>
+            </span>
+          </label>
+          <input id="minimum-cbi" type="number" min="0" max="2" step="0.1" value="0" required>
+        </div>
+        <div class="control-input">
+          <label>PCA clusters</label>
           <select id="cluster-count">
             <option value="3">3</option>
             <option value="4" selected>4</option>
             <option value="5">5</option>
             <!-- <option value="6">6</option> -->
           </select>
-        </label>
+        </div>
       </div>
       <div class="selection-controls">
       </div>
@@ -82,7 +98,11 @@
         <div id="map-heading" class="panel-heading">
           <span class="view-id">V1</span>
           <h2>Taipei Hexagonal Hotspot Map</h2>
-          <span class="selection-hint">Hold Shift and drag to select</span>
+          <span class="hint-trigger selection-hint" tabindex="0" aria-describedby="selection-hint-text">
+            <span class="hint-icon" aria-hidden="true">?</span>
+            <span class="hint-text" id="selection-hint-text" role="tooltip">Hold Shift and drag to select
+              hotspots.</span>
+          </span>
           <button id="clear-selection" class="clear-btn" type="button" disabled>Clear</button>
         </div>
         <div class="panel-content map-frame">
@@ -135,6 +155,11 @@
         <div id="pca-heading" class="panel-heading">
           <span class="view-id">V2</span>
           <h2>Profile Projection (PCA)</h2>
+          <span class="hint-trigger" tabindex="0" aria-describedby="pca-hint-text">
+            <span class="hint-icon" aria-hidden="true">?</span>
+            <span class="hint-text" id="pca-hint-text" role="tooltip">Click a point to select a hotspot, or drag to
+              select multiple hotspots.</span>
+          </span>
         </div>
         <!-- <p>Each point is a hotspot. Larger points indicate more accidents.</p> -->
         <div class="panel-content pca-content">
@@ -146,6 +171,12 @@
         <div id="heatmap-heading" class="panel-heading">
           <span class="view-id">V3</span>
           <h2>Temporal Heatmap</h2>
+          <span class="hint-trigger" tabindex="0" aria-describedby="heatmap-hint-text">
+            <span class="hint-icon" aria-hidden="true">?</span>
+            <span class="hint-text" id="heatmap-hint-text" role="tooltip">Click a cell to filter by day and hour. Click
+              or drag across day/hour labels to select a day, hour, or range. Drag across the grid to select a
+              combination; hold Shift to add or remove selections.</span>
+          </span>
           <button id="clear-time" class="clear-btn" type="button" disabled>Clear</button>
         </div>
         <div class="panel-content">
@@ -168,8 +199,10 @@
             <p class="profile-summary">Loading profiles…</p><button id="find-similar" type="button" disabled>Find
               similar</button>
           </div>
-          <div class="profile-legend"><span class="city-key">Taipei baseline</span><span class="district-key">District
-              baseline when comparing selected hotspots</span></div>
+          <div class="profile-legend">
+            <span class="city-key">Taipei baseline</span>
+            <span class="district-key">District baseline when comparing selected hotspots</span>
+          </div>
           <div class="profile-rows"></div>
           <p class="profile-period">Profiles use the full 2018–2025 period.</p>
         </div>
@@ -193,8 +226,6 @@
           </div>
           <p class="ranking-message">Loading hotspots…</p>
           <ol id="ranking-rows"></ol>
-          <p class="ranking-note">Estimated CBI = frequency (SRI) + severity (SSI). It uses recorded deaths. 30-day
-            fatality coverage is unverified.</p>
         </div>
       </section>
     </div>

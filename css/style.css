@@ -178,7 +178,6 @@ main {
 
 
 .toolbar,
-.map-controls,
 .selection-controls,
 .time-controls,
 .count-legend {
@@ -203,16 +202,36 @@ main {
     font-size: .8rem;
 }
 
+
+
+
 .selection-controls {
     gap: 4px 6px;
 }
 
-.map-controls label {
+.map-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4px;
+    width: 100%;
+}
+
+.map-controls .control-input {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 6px;
+    font-size: .9rem;
+}
+
+.map-controls .control-input label {
     display: flex;
     align-items: center;
     gap: 5px;
-    font-weight: 600;
-    font-size: .9rem;
+}
+.map-controls .control-input input,
+.map-controls .control-input select {
+    width: fit-content;
 }
 
 #minimum {
@@ -223,6 +242,62 @@ main {
     margin: 0;
     color: var(--muted);
     font-size: .66rem;
+}
+
+.hint-trigger {
+    position: relative;
+    z-index: 3;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    cursor: help;
+}
+
+.hint-icon {
+    display: grid;
+    width: 17px;
+    height: 17px;
+    place-items: center;
+    border: 1px solid #8795a9;
+    border-radius: 50%;
+    color: var(--muted);
+    font-size: .72rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.hint-text {
+    position: fixed;
+    z-index: 10;
+    top: 8px;
+    left: 8px;
+    width: max-content;
+    max-width: min(280px, calc(100vw - 32px));
+    max-height: calc(100dvh - 16px);
+    overflow-y: auto;
+    padding: 7px 9px;
+    border-radius: 5px;
+    background: #172236;
+    color: white;
+    box-shadow: 0 2px 8px #18233835;
+    font-size: .76rem;
+    font-weight: 400;
+    line-height: 1.45;
+    white-space: normal;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .12s ease;
+}
+
+.hint-trigger.is-tooltip-visible .hint-text {
+    visibility: visible;
+    opacity: 1;
+}
+
+.hint-trigger:focus-visible .hint-icon {
+    outline: 2px solid #4355b6;
+    outline-offset: 2px;
 }
 
 
@@ -884,7 +959,7 @@ section {
 .city-marker,
 .district-marker {
     position: absolute;
-    width: 3px;
+    width: 2px;
     height: 13px;
     top: -2px;
     transform: translateX(-50%);
@@ -893,8 +968,6 @@ section {
 
 .district-marker {
     background: #167483;
-    height: 9px;
-    top: 0;
 }
 
 #minimum-cbi {
@@ -919,7 +992,6 @@ section {
     justify-content: flex-start;
 }
 
-.ranking-note,
 .ranking-message {
     margin: 6px 10px;
     font-size: .8rem;
