@@ -141,7 +141,7 @@
               <div id="det-selection" class="detail-selection" hidden>
                 <div class="flex">
                   <div id="det-selection-title" class="detail-selection-title flex-fill"></div>
-                  <button class="detail-similar" id="detail-similar" type="button" title="Find Similar Hotspots" disabled>
+                  <button class="detail-similar" id="detail-similar" type="button" title="Show similar hotspots" aria-label="Show similar hotspots" aria-pressed="false" disabled>
                     <svg width="100%" height="100%" style="font-size: 12px">
                       <use href="./assets/link.svg"></use>
                     </svg>
@@ -241,8 +241,13 @@
         </div>
         <div class="panel-content profile-content">
           <div class="profile-actions">
-            <p class="profile-summary">Loading profiles…</p><button id="find-similar" type="button" disabled>Find
-              similar</button>
+            <p class="profile-summary">Loading profiles…</p>
+            <button id="find-similar" type="button" class="icontext-btn" aria-pressed="false" disabled>
+              <svg width="1em" height="1em">
+                <use href="./assets/link.svg"></use>
+              </svg>
+              Show similar
+            </button>
           </div>
           <div class="profile-legend">
             <span class="city-key">Taipei baseline</span>

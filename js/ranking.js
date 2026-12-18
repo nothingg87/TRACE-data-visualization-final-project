@@ -29,8 +29,15 @@ export function createRanking(root, select, hover, showPeers) {
     const byId = new Map(hotspots.map(h => [h.id, h]));
     const single = ids.size === 1 ? byId.get(ids.values().next().value) : null;
     findSimilar.property("disabled", !single);
+    if (!single && mode.property("value") === "similar") {
+      mode.property("value", "ranking");
+      comparison = undefined;
+    }
     const similar = mode.property("value") === "similar";
     metric.property("disabled", similar);
+    findSimilar
+      .attr("aria-pressed", String(similar))
+      .classed("is-active", similar);
     const key = metric.property("value");
     const base = hotspots.slice().sort(compare("cbi"));
     const baseline = new Map(base.map((h, i) => [h.id, i + 1]));
@@ -87,14 +94,13 @@ export function createRanking(root, select, hover, showPeers) {
         comparison = comparison?.peer === h.id ? undefined : { anchor: single.id, peer: h.id };
         update();
       });
-    showPeers(peerIds, comparison?.peer);
+    showPeers(peerIds, comparison?.peer, similar);
   }
 
   root.selectAll("#rank-mode, #rank-metric").on("change", update);
   findSimilar.on("click", () => {
-    mode.property("value", "similar");
+    mode.property("value", mode.property("value") === "similar" ? "ranking" : "similar");
     update();
-    mode.node().focus();
   });
 
   return {

@@ -201,6 +201,15 @@ main {
     transform: rotate(-120deg);
 }
 
+.icontext-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.icontext-btn svg {
+    font-size: 16px;
+}
+
 
 .toolbar {
     background: var(--paper);
@@ -1276,12 +1285,12 @@ section {
 .district-marker {
     position: absolute;
     width: 2px;
-    height: 13px;
+    height: calc(100% + 4px);
     top: -2px;
     border-radius: 1.5px;
     transform: translateX(-50%);
     background: #c72553;
-    box-shadow: 0 0 0 1px #fff;
+    box-shadow: 0 0 0 1px #fff5;
     transition: left .35s ease;
 }
 

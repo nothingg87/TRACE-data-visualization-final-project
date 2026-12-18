@@ -282,12 +282,18 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, prev
       updateSelectedOutlines();
       symbols.classed("is-selected", h => ids.has(h.id));
     },
-    peers(ids, comparison) {
+    peers(ids, comparison, active) {
       peerOutlines.selectAll("path")
         .data(hotspots.filter(h => ids.has(h.id)), h => h.id)
         .join("path")
         .attr("d", h => path(geometry.get(h.id)))
         .classed("is-comparison", h => h.id === comparison);
+      cells.style("opacity", active
+        ? h => selectedIds.has(h.id) || ids.has(h.id) ? 1 : 0.6
+        : null);
+      symbols.style("opacity", active
+        ? h => selectedIds.has(h.id) || ids.has(h.id) ? 1 : 0.6
+        : null);
     },
     hover(id) {
       cells.classed("is-hovered", h => h.id === id);
