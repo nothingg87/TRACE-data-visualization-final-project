@@ -172,16 +172,62 @@ export function createHeatmap(grid, onFilter) {
     return axis === "days" ? { days: selection } : { hours: selection };
   }
 
-  svg.on("pointermove.tooltip", event => {
-    const point = d3.pointer(event, svg.node());
-    const filter = filterAtPoint(point);
-    if (!filter) {
-      hideTooltip();
+  // Hover highlight: one outline that glides between cells. It sits above the
+  // cells but below the brush overlay and ignores pointer events, so it never
+  // interferes with clicking or drag-selecting.
+  const hoverLayer = svg.append("g").attr("class", "heat-hover").attr("pointer-events", "none");
+  const hoverMark = hoverLayer.append("rect")
+    .attr("class", "heat-hover-mark")
+    .attr("x", 0).attr("y", 0)
+    .attr("width", x.bandwidth())
+    .attr("height", y.bandwidth())
+    .attr("rx", 3);
+  let hoveredBin = null;
+
+  function setHover(cell) {
+    const bin = cell ? cell.bin : null;
+    if (bin === hoveredBin) return;
+    const wasVisible = hoveredBin !== null;
+    hoveredBin = bin;
+    cellMarks.classed("is-hovered", d => d.bin === bin);
+    dayLabels.classed("is-hovered", day => cell !== null && cell.day === day);
+    hourLabels.classed("is-hovered", hour => cell !== null && cell.hour === hour);
+    if (!cell) {
+      hoverMark.classed("is-visible", false);
       return;
     }
-    const day = filter.days[0], hour = filter.hours[0];
-    showTooltip(event, cells[day * 24 + hour]);
-  }).on("pointerleave.tooltip", hideTooltip);
+    // Jump straight to the first cell when appearing; glide between cells after that.
+    hoverMark.classed("no-slide", !wasVisible)
+      .style("transform", `translate(${x(cell.hour)}px, ${y(cell.day)}px)`);
+    if (!wasVisible) hoverMark.node().getBoundingClientRect();
+    hoverMark.classed("no-slide", false).classed("is-visible", true);
+  }
+
+  // Nearest cell while the pointer is inside the grid, so the highlight does
+  // not flicker off in the small gaps between cells.
+  const gridLeft = x(0), gridRight = x(23) + x.bandwidth();
+  const gridTop = y(0), gridBottom = y(6) + y.bandwidth();
+  function cellNearPoint([px, py]) {
+    if (px < gridLeft || px > gridRight || py < gridTop || py > gridBottom) return null;
+    const hour = Math.max(0, Math.min(23, Math.floor((px - gridLeft) / x.step())));
+    const day = Math.max(0, Math.min(6, Math.floor((py - gridTop) / y.step())));
+    return cells[day * 24 + hour];
+  }
+
+  svg.on("pointermove.tooltip", event => {
+    const point = d3.pointer(event, svg.node());
+    const cell = cellNearPoint(point);
+    if (!cell) {
+      hideTooltip();
+      setHover(null);
+      return;
+    }
+    setHover(cell);
+    showTooltip(event, cell);
+  }).on("pointerleave.tooltip", () => {
+    hideTooltip();
+    setHover(null);
+  });
 
   let brushMoved = false, brushStartPoint, brushAdditive = false;
   let activeFilter = null;
@@ -268,6 +314,7 @@ export function createHeatmap(grid, onFilter) {
     const color = d3.scaleSequential([0, d3.max(counts) || 1], d => d == 0 ? "#f6f6f6" : d3.interpolateYlOrRd(d));
     cellMarks.each(function (d) { d.count = counts[d.bin]; })
       .attr("fill", d => color(d.count))
+      .classed("is-empty", d => !d.count)
       .attr("aria-label", d => `${timeLabel({ days: [d.day], hours: [d.hour] })} · Accidents: ${formatCount(d.count)}`);
     activeFilter = filter;
     paint(filter);

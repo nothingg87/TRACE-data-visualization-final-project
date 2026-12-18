@@ -8,6 +8,10 @@
     --line: #dce4ef;
     --paper: #fff;
     --wash: #f5f7fa;
+    --district-fill: #edf0f2;
+    --district-stroke: #8296a3;
+    --heat-empty: #f6f6f6;
+    color-scheme: light;
 }
 
 body {
@@ -90,9 +94,9 @@ main {
     grid-area: header;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 14px;
     background: var(--paper);
-    padding: 6px 12px;
+    padding: 10px 18px;
     border-bottom: 1px solid var(--line);
 }
 
@@ -100,13 +104,15 @@ main {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
-    padding: 6px;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 8px;
     box-sizing: border-box;
     background: var(--ink);
     color: white;
-    border-radius: 8px;
+    border-radius: 11px;
+    box-shadow: 0 2px 6px #17223633;
 }
 
 .brand-icon {
@@ -118,26 +124,37 @@ main {
 
 .app-header .header-title {
     display: flex;
-    align-items: baseline;
-    column-gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    min-width: 0;
 }
 
 .app-header .header-title h1 {
     margin: 0;
-    font-size: 19px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    line-height: 1;
+}
+
+.app-header .header-title .header-divider {
+    width: 1px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--line);
 }
 
 .app-header .header-title span {
-    font-size: .7rem;
+    font-size: .8rem;
+    font-weight: 600;
     color: #41536d;
     background: #eff3f8;
     border: 1px solid var(--line);
-    border-radius: 5px;
-    padding: 2px 7px;
+    border-radius: 999px;
+    padding: 3px 10px;
 }
 
 .app-header .header-title .header-subtitle {
@@ -145,13 +162,37 @@ main {
 }
 
 .app-header p {
-    font-size: .75rem;
+    font-size: 1rem;
+    font-weight: 500;
     margin: 0;
     color: var(--muted);
 }
 
 .app-header #reset {
-    margin-left: auto;
+    flex: none;
+}
+
+.icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 34px;
+    padding: 0;
+}
+
+.icon-button svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform .35s ease;
+}
+
+.icon-button:not(:disabled):hover svg {
+    transform: rotate(-120deg);
 }
 
 
@@ -702,6 +743,36 @@ section {
     transition: opacity .12s ease;
 }
 
+#heatmap .heat-cell {
+    transition: opacity .12s ease, filter .15s ease;
+}
+
+#heatmap .heat-cell.is-hovered {
+    filter: brightness(1.08) saturate(1.12);
+}
+
+#heatmap .heat-hover-mark {
+    fill: none;
+    stroke: #172236;
+    stroke-width: 2.5;
+    vector-effect: non-scaling-stroke;
+    opacity: 0;
+    transition: transform .14s cubic-bezier(.25, .8, .35, 1), opacity .15s ease;
+}
+
+#heatmap .heat-hover-mark.is-visible {
+    opacity: 1;
+}
+
+#heatmap .heat-hover-mark.no-slide {
+    transition: opacity .15s ease;
+}
+
+#heatmap .heat-labels text.is-hovered {
+    fill: var(--ink);
+    font-weight: 700;
+}
+
 #heatmap .heat-cell[aria-pressed="true"] {
     stroke: #172236;
     stroke-width: 2;
@@ -883,13 +954,22 @@ section {
     }
 
     .app-header p {
-        font-size: .7rem;
+        font-size: .8rem;
+    }
+
+    .app-header .header-title h1 {
+        font-size: 22px;
+    }
+
+    .app-header .header-title .header-divider {
+        display: none;
     }
 }
 
 .profile-content {
     display: grid;
-    gap: 8px;
+    align-content: start;
+    gap: 10px;
     padding: 10px 12px;
     min-height: 0;
     overflow-y: auto;
@@ -917,17 +997,32 @@ section {
 
 .profile-legend {
     display: flex;
-    gap: 6px 12px;
+    align-items: center;
+    align-self: start;
+    gap: 4px 16px;
     flex-wrap: wrap;
+    line-height: 1.3;
 }
 
 .profile-legend span {
-    border-left: 3px solid #c72553;
-    padding-left: 5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
 }
 
-.profile-legend .district-key {
-    border-color: #167483;
+/* Legend keys drawn exactly like the markers on the bars */
+.profile-legend span::before {
+    content: "";
+    flex: none;
+    width: 2px;
+    height: 13px;
+    border-radius: 1.5px;
+    background: #c72553;
+    box-shadow: 0 0 0 1px #fff;
+}
+
+.profile-legend .district-key::before {
+    background: #167483;
 }
 
 .profile-row+.profile-row {
@@ -954,6 +1049,7 @@ section {
     height: 100%;
     border-radius: inherit;
     background: #172236;
+    transition: width .35s ease;
 }
 
 .city-marker,
@@ -962,8 +1058,11 @@ section {
     width: 2px;
     height: 13px;
     top: -2px;
+    border-radius: 1.5px;
     transform: translateX(-50%);
     background: #c72553;
+    box-shadow: 0 0 0 1px #fff;
+    transition: left .35s ease;
 }
 
 .district-marker {
@@ -1059,6 +1158,7 @@ section {
 
 .month-panel {
     grid-area: month;
+    position: relative;
     min-width: 0;
     margin: 0;
     border-radius: 0;
@@ -1261,4 +1361,410 @@ section {
     .map-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .map-controls .control-input { grid-template-columns: minmax(0, 1fr); }
     .map-controls .control-input select { max-width: 100%; }
+}
+
+/* Drag handle on the left edge of the month timeline (wide layout only) */
+.month-resizer {
+    display: none;
+}
+
+@media (min-width: 1071px) {
+    main {
+        grid-template-columns: minmax(0, 1fr) var(--month-panel-width, minmax(0, 33.333%));
+    }
+
+    .month-resizer {
+        display: block;
+        position: absolute;
+        z-index: 2;
+        top: 0;
+        bottom: 0;
+        left: -5px;
+        width: 10px;
+        cursor: col-resize;
+        touch-action: none;
+    }
+
+    .month-resizer::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 4px;
+        height: 28px;
+        border-radius: 2px;
+        background: #c9d5e5;
+        transform: translate(-50%, -50%);
+        transition: background .15s ease, height .15s ease;
+    }
+
+    .month-resizer:hover::after,
+    .month-resizer:focus-visible::after,
+    .month-resizer.is-dragging::after {
+        height: 44px;
+        background: #4355b6;
+    }
+
+    body.is-resizing-timeline,
+    body.is-resizing-timeline * {
+        cursor: col-resize !important;
+        user-select: none;
+    }
+}
+
+/* Faint basemap under the hexagon map */
+.basemap-tiles {
+    opacity: .55;
+}
+
+.basemap-tiles image {
+    image-rendering: auto;
+}
+
+.basemap-veil {
+    fill: #f2f5f8;
+    fill-opacity: .6;
+}
+
+.map-attribution {
+    position: absolute;
+    z-index: 1;
+    top: 4px;
+    right: 6px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    background: #ffffffb3;
+    color: var(--muted);
+    font-size: .6rem;
+    pointer-events: none;
+}
+
+/* ---------- Theme toggle button ---------- */
+.theme-toggle {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+    height: 34px;
+    padding: 0 12px;
+    font-size: .9rem;
+}
+
+.theme-toggle svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.theme-toggle .icon-sun,
+[data-theme="dark"] .theme-toggle .icon-moon {
+    display: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+    display: block;
+}
+
+/* Smooth colour change when switching theme */
+body,
+.app-header,
+.toolbar,
+section,
+.panel-card,
+.panel-heading,
+button,
+select,
+input {
+    transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+}
+
+/* ================= DARK THEME: black surfaces, orange text ================= */
+[data-theme="dark"] {
+    --ink: #ff9f43;          /* main text: orange */
+    --muted: #c98b4f;        /* secondary text: muted orange */
+    --line: #18264a;
+    --paper: #071024;
+    --wash: #0a1530;
+    --accent: #ff9f43;
+    --accent-strong: #ffb469;
+    --surface-2: #0e1b38;
+    --district-fill: #0f1c3a;
+    --district-stroke: #4d6185;
+    --label-halo: .36;
+    --heat-empty: #132042;
+    color-scheme: dark;
+}
+
+[data-theme="dark"] body {
+    background: #030914;
+}
+
+[data-theme="dark"] button,
+[data-theme="dark"] select,
+[data-theme="dark"] input {
+    background: var(--surface-2);
+    border-color: #2b3b5c;
+    color: var(--ink);
+}
+
+[data-theme="dark"] button:not(:disabled):hover,
+[data-theme="dark"] select:hover {
+    border-color: var(--accent);
+}
+
+[data-theme="dark"] button[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #111;
+}
+
+[data-theme="dark"] .brand {
+    background: var(--accent);
+    color: #111;
+    box-shadow: 0 2px 10px #ff9f4333;
+}
+
+[data-theme="dark"] .app-header .header-title span,
+[data-theme="dark"] .app-header .header-title .header-subtitle {
+    color: var(--ink);
+}
+
+[data-theme="dark"] .app-header .header-title span {
+    background: #ff9f4314;
+    border-color: #ff9f4355;
+}
+
+[data-theme="dark"] .app-header .header-title .header-divider {
+    background: var(--line);
+    border: 0;
+}
+
+[data-theme="dark"] .view-id {
+    background: var(--accent);
+    color: #111;
+}
+
+[data-theme="dark"] section,
+[data-theme="dark"] .panel-card {
+    box-shadow: 0 1px 3px #0009;
+}
+
+/* Tooltips */
+[data-theme="dark"] .map-tooltip,
+[data-theme="dark"] .heatmap-tooltip,
+[data-theme="dark"] .month-tooltip {
+    background: #030914;
+    color: var(--ink);
+    border: 1px solid #ff9f4366;
+    box-shadow: 0 4px 14px #000a;
+}
+
+/* Hexagon map */
+[data-theme="dark"] .map-frame {
+    background: var(--paper);
+}
+
+[data-theme="dark"] .basemap-tiles {
+    opacity: .7;
+}
+
+[data-theme="dark"] .basemap-veil {
+    fill: var(--paper);
+    fill-opacity: .55;
+}
+
+[data-theme="dark"] .map-attribution {
+    background: #030914cc;
+}
+
+/* District names: light text with a thick navy halo so they stay readable
+   on top of yellow/orange hexagons */
+[data-theme="dark"] .district-labels {
+    fill: #f2f5fb;
+    fill-opacity: 1;
+    stroke: var(--paper);
+    stroke-opacity: .92;
+    stroke-linejoin: round;
+}
+
+[data-theme="dark"] .district-label.is-hovered {
+    fill: var(--accent-strong);
+}
+
+[data-theme="dark"] .cell {
+    stroke: var(--paper);
+}
+
+[data-theme="dark"] .cell[aria-pressed="true"],
+[data-theme="dark"] .cell-selection-outline {
+    stroke: #fff;
+}
+
+[data-theme="dark"] .map-cluster-symbols {
+    fill: #fff;
+    stroke: #000;
+}
+
+[data-theme="dark"] .hotspot-brush .selection {
+    fill: var(--accent);
+    stroke: var(--accent);
+}
+
+[data-theme="dark"] .details-panel {
+    background: var(--paper);
+    border-color: #2b3b5c;
+    box-shadow: 0 4px 14px #000a;
+}
+
+/* PCA */
+[data-theme="dark"] #pca {
+    color: var(--muted);
+}
+
+[data-theme="dark"] #pca .plot-grid line {
+    stroke: #18264a;
+}
+
+[data-theme="dark"] .pca-point {
+    stroke: var(--paper);
+}
+
+[data-theme="dark"] .pca-point[aria-pressed="true"],
+[data-theme="dark"] .pca-point.is-hovered {
+    stroke: #fff;
+}
+
+[data-theme="dark"] #pca-legend button {
+    background: transparent;
+    border: 0;
+}
+
+/* Temporal heatmap */
+[data-theme="dark"] #heatmap .heat-cell {
+    stroke: #0000;
+}
+
+[data-theme="dark"] #heatmap .heat-hover-mark,
+[data-theme="dark"] #heatmap .heat-cell[aria-pressed="true"] {
+    stroke: #fff;
+}
+
+[data-theme="dark"] #heatmap .heat-labels text.is-dragging {
+    fill: var(--accent-strong);
+}
+
+[data-theme="dark"] #pca-legend button:focus-visible,
+[data-theme="dark"] #heatmap .heat-cell:focus-visible,
+[data-theme="dark"] #heatmap .heat-labels text:focus-visible {
+    outline-color: var(--accent);
+}
+
+/* Profile vs. city baseline */
+[data-theme="dark"] .profile-track,
+[data-theme="dark"] .rank-bar {
+    background: #132042;
+}
+
+[data-theme="dark"] .profile-bar {
+    background: var(--accent);
+}
+
+[data-theme="dark"] .profile-legend span::before,
+[data-theme="dark"] .city-marker,
+[data-theme="dark"] .district-marker {
+    box-shadow: 0 0 0 1px var(--paper);
+}
+
+[data-theme="dark"] .city-marker,
+[data-theme="dark"] .profile-legend .city-key::before {
+    background: #ff4d6d;
+}
+
+[data-theme="dark"] .district-marker,
+[data-theme="dark"] .profile-legend .district-key::before {
+    background: #3fc1c9;
+}
+
+/* Ranking */
+[data-theme="dark"] .rank-entry.rank-hovered button {
+    border-color: var(--accent);
+}
+
+/* Month timeline */
+[data-theme="dark"] .month-content svg rect {
+    fill: var(--accent);
+}
+
+[data-theme="dark"] .month-content svg rect.muted-month {
+    fill: #4a3a2a;
+}
+
+[data-theme="dark"] .month-content svg rect.overlay {
+    fill: transparent;
+}
+
+[data-theme="dark"] .month-content svg rect.selection {
+    fill: #ffffff;
+    fill-opacity: .12;
+    stroke: var(--accent-strong);
+}
+
+[data-theme="dark"] .month-resizer::after {
+    background: #2b3b5c;
+}
+
+[data-theme="dark"] .month-resizer:hover::after,
+[data-theme="dark"] .month-resizer:focus-visible::after,
+[data-theme="dark"] .month-resizer.is-dragging::after {
+    background: var(--accent);
+}
+
+/* Scrollbars */
+[data-theme="dark"] * {
+    scrollbar-color: #2b3b5c transparent;
+}
+
+[data-theme="dark"] .rank-entry button[aria-pressed="true"] {
+    background: #ff9f431f;
+    border-color: var(--accent);
+    color: var(--accent-strong);
+}
+
+[data-theme="dark"] #pca .pca-axis-label {
+    fill: var(--ink);
+}
+
+/* Dark theme for the similar-hotspot comparison */
+[data-theme="dark"] .map-peer-outlines path,
+[data-theme="dark"] #pca .pca-point.is-peer {
+    stroke: #a9a6ff;
+}
+
+[data-theme="dark"] .profile-peer-track {
+    background: #132042;
+}
+
+[data-theme="dark"] .profile-peer-bar {
+    background: #8f8bff;
+}
+
+[data-theme="dark"] .hint-icon {
+    border-color: #4d6185;
+}
+
+[data-theme="dark"] .hint-text {
+    background: #030914;
+    color: var(--ink);
+    border: 1px solid #ff9f4366;
+    box-shadow: 0 4px 14px #000a;
+}
+
+/* Cells with no accidents follow the theme */
+#heatmap .heat-cell.is-empty {
+    fill: var(--heat-empty);
 }
