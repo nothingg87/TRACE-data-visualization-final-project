@@ -110,7 +110,7 @@ const mapLegend = d3.select("#map-cluster-legend");
 const clusterCountGroup = document.querySelector("#cluster-count-group");
 const events = d3.dispatch("select", "hover", "peers");
 const ranking = createRanking(d3.select(".ranking-panel"), toggleSelection, hover,
-  (ids, comparison, active) => events.call("peers", null, ids, comparison, active));
+  (ids, comparison, active, animate) => events.call("peers", null, ids, comparison, active, animate));
 events.on("hover.ranking", ranking.hover);
 const updateProfile = createProfileComparison(d3.select(".profile-panel"));
 

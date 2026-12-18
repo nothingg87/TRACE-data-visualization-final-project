@@ -18,6 +18,7 @@ export function createRanking(root, select, hover, showPeers) {
   const rows = root.select("#ranking-rows");
   const findSimilar = d3.selectAll("#find-similar, #detail-similar");
   let comparison;
+  let animateSimilar = false;
   let current = { hotspots: [], ids: new Set(), nameOf: h => h.id };
 
   function compare(key) {
@@ -94,12 +95,14 @@ export function createRanking(root, select, hover, showPeers) {
         comparison = comparison?.peer === h.id ? undefined : { anchor: single.id, peer: h.id };
         update();
       });
-    showPeers(peerIds, comparison?.peer, similar);
+    showPeers(peerIds, comparison?.peer, similar, animateSimilar);
+    animateSimilar = false;
   }
 
   root.selectAll("#rank-mode, #rank-metric").on("change", update);
   findSimilar.on("click", () => {
     mode.property("value", mode.property("value") === "similar" ? "ranking" : "similar");
+    animateSimilar = mode.property("value") === "similar";
     update();
   });
 

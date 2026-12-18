@@ -114,6 +114,10 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, prev
   svg.on("pointermove.district-hover", updateDistrictHover)
     .on("pointerleave.district-hover", () => districtHoverOutline.attr("d", null));
 
+  const similarityLinks = mapLayer.append("g")
+    .attr("class", "map-similarity-links")
+    .attr("aria-hidden", "true")
+    .attr("pointer-events", "none");
   // Peer and selection outlines go below the district labels so a cell's
   // border never covers the district name text.
   const peerOutlines = mapLayer.append("g").attr("class", "map-peer-outlines")
@@ -275,6 +279,36 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, prev
     raisedCellNextSibling = null;
   }
 
+  function clearSimilarityLinks() {
+    similarityLinks.selectAll("path")
+      .interrupt("similarity-links")
+      .remove();
+  }
+
+  function animatePeerLinks(ids) {
+    clearSimilarityLinks();
+    if (selectedIds.size !== 1) return;
+    const anchor = hotspots.find(h => selectedIds.has(h.id));
+    if (!anchor) return;
+    const [x1, y1] = path.centroid(geometry.get(anchor.id));
+    const links = hotspots.filter(h => ids.has(h.id)).map(h => {
+      const [x2, y2] = path.centroid(geometry.get(h.id));
+      return { id: h.id, d: "M" + x1 + "," + y1 + "L" + x2 + "," + y2, length: Math.hypot(x2 - x1, y2 - y1) };
+    });
+    similarityLinks.selectAll("path")
+      .data(links, link => link.id)
+      .join("path")
+      .attr("d", link => link.d)
+      .style("stroke-dasharray", link => link.length + " " + link.length)
+      .style("stroke-dashoffset", link => link.length + "px")
+      .transition("similarity-links")
+      .delay((_, i) => i * 90)
+      .duration(650)
+      .ease(d3.easeCubicOut)
+      .style("stroke-dashoffset", "0px")
+      .on("end", function () { d3.select(this).remove(); });
+  }
+
   return {
     highlight(ids) {
       selectedIds = new Set(ids);
@@ -282,7 +316,9 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, prev
       updateSelectedOutlines();
       symbols.classed("is-selected", h => ids.has(h.id));
     },
-    peers(ids, comparison, active) {
+    peers(ids, comparison, active, animate) {
+      if (animate) animatePeerLinks(ids);
+      else if (!active) clearSimilarityLinks();
       peerOutlines.selectAll("path")
         .data(hotspots.filter(h => ids.has(h.id)), h => h.id)
         .join("path")
