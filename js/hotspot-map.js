@@ -99,6 +99,8 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, prev
     .attr("class", "district-label")
     .attr("text-anchor", "middle")
     .text(d => d.properties.name_en.replace(/ District$/, "").replace(/ Dist\.$/, ""));
+  const peerOutlines = mapLayer.append("g").attr("class", "map-peer-outlines")
+    .attr("aria-hidden", "true").attr("pointer-events", "none");
   const selectedCellOutlines = mapLayer.append("g")
     .attr("class", "selected-cell-outlines")
     .attr("aria-hidden", "true")
@@ -252,6 +254,13 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, prev
       previewIds = null;
       updateSelectedOutlines();
       symbols.classed("is-selected", h => ids.has(h.id));
+    },
+    peers(ids, comparison) {
+      peerOutlines.selectAll("path")
+        .data(hotspots.filter(h => ids.has(h.id)), h => h.id)
+        .join("path")
+        .attr("d", h => path(geometry.get(h.id)))
+        .classed("is-comparison", h => h.id === comparison);
     },
     hover(id) {
       cells.classed("is-hovered", h => h.id === id);

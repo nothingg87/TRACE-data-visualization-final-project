@@ -166,6 +166,10 @@ export function drawPca(svg, legend, data, hotspots, k, toggleSelection, select,
       points.filter(h => ids.has(h.id)).raise();
       highlightLegend(ids);
     },
+    peers(ids, comparison) {
+      points.classed("is-peer", h => ids.has(h.id)).classed("is-comparison", h => h.id === comparison);
+      points.filter(h => ids.has(h.id)).raise();
+    },
     hover(id) {
       points.classed("is-hovered", h => h.id === id);
       if (id !== null) points.filter(h => h.id === id).raise();
