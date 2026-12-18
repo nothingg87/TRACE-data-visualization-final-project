@@ -7,6 +7,7 @@ import { drawPca } from "./pca.js";
 import { createProfileComparison } from "./profile-comparison.js";
 import { createHeatmap, matchesTime, timeLabel, toggleTimeSelection } from "./time-heatmap.js";
 import { STYLE_CONFIG } from "./configs.js";
+import { basemapEnabled, setBasemapEnabled } from "./basemap.js";
 
 function positionHintTooltip(trigger) {
   if (!trigger.classList.contains("is-tooltip-visible")) return;
@@ -101,6 +102,9 @@ const detailSelectedAccidents = document.querySelector("#det-selected-accidents"
 const detailSelectedDeaths = document.querySelector("#det-selected-deaths");
 const detailSelectedInjuries = document.querySelector("#det-selected-injuries");
 const detailTargetInfo = document.querySelector("#det-target-info");
+// On narrow screens start with the Details panel folded so it does not cover the map.
+const detailsPanel = document.querySelector(".details-panel");
+if (detailsPanel && document.querySelector(".map-frame")?.clientWidth < 520) detailsPanel.open = false;
 const updateIncidents = createIncidentTable(document.querySelector("#incident-details"));
 const clearSelection = document.querySelector("#clear-selection");
 const svg = d3.select("#map");
@@ -177,6 +181,7 @@ function inTimeWindow(hotspot) {
 }
 let current;
 let request = 0;
+
 
 function select(ids) {
   state.selectedHotspotIds = new Set(ids);
@@ -420,13 +425,37 @@ clusterCountGroup.addEventListener("click", event => {
   setButtonGroupValue(clusterCountGroup, button.value);
   render();
 });
+// Sliders: the number updates at once, the views redraw at most every ~150 ms
+// while dragging and once more when the slider stops, so dragging stays smooth.
+let sliderTimer = null;
+let lastSliderRender = 0;
+function renderSoon() {
+  clearTimeout(sliderTimer);
+  const now = performance.now();
+  if (now - lastSliderRender > 150) {
+    lastSliderRender = now;
+    render();
+    return;
+  }
+  sliderTimer = setTimeout(() => {
+    lastSliderRender = performance.now();
+    render();
+  }, 120);
+}
 minimum.addEventListener("input", () => {
   updateRangeOutput(minimum, minimumOutput);
-  render();
+  renderSoon();
 });
 minimumCbi.addEventListener("input", () => {
   updateRangeOutput(minimumCbi, minimumCbiOutput, 1);
-  render();
+  renderSoon();
 });
-mapColorControl.addEventListener("change", render);
+const basemapToggle = document.querySelector("#basemap-toggle");
+if (basemapToggle) {
+  basemapToggle.checked = basemapEnabled();
+  basemapToggle.addEventListener("change", () => setBasemapEnabled(basemapToggle.checked));
+}
+mapColorControl.addEventListener("change", event => {
+  if (event.target.name === "map-color") render();
+});
 loadRadius();

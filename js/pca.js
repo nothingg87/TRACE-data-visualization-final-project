@@ -22,8 +22,34 @@ export function drawPca(svg, legend, data, hotspots, k, toggleSelection, select,
   const format = d3.format(".1%");
   const axisLabel = (index, component) => {
     const variance = data.pca_explained_variance[index];
-    return component + " (" + format(variance) + " explained variance)";
+    const correlation = index === 0 ? data.pc1_accident_count_correlation?.pearson : null;
+    return component + " (" + format(variance) + " of variance" +
+      (correlation != null ? " · r = " + correlation.toFixed(2) + " with accident count" : "") + ")";
   };
+  // Plain-language meaning of each axis end, from the strongest PCA loadings.
+  const featureNames = {
+    "party_involvement/motorcycle": "motorcycle", "party_involvement/car": "car",
+    "party_involvement/truck": "truck", "party_involvement/slow_vehicle": "slow vehicle",
+    "party_involvement/pedestrian": "pedestrian", "party_involvement/other": "other party",
+    "accident_type/person_vehicle": "person–vehicle", "accident_type/vehicle_vehicle": "vehicle–vehicle",
+    "accident_type/vehicle_self": "single-vehicle", "accident_type/level_crossing": "level crossing",
+    "time/morning_peak": "morning peak", "time/morning": "late morning", "time/afternoon": "afternoon",
+    "time/evening_peak": "evening peak", "junction_share": "junction", "elderly_share": "older road users"
+  };
+  const axisMeaning = (component, sign) => {
+    const loadings = Object.entries(data.pca_loadings?.[component] ?? {})
+      .filter(([feature, value]) => featureNames[feature] && sign * value >= 0.15)
+      .sort((a, b) => sign * b[1] - sign * a[1])
+      .slice(0, 2)
+      .map(([feature]) => featureNames[feature]);
+    return loadings.length ? "more " + loadings.join(", ") : "";
+  };
+  const axisHints = [
+    { key: "x-pos", text: axisMeaning("pc1", 1), arrow: "→", x: right - 4, y: bottom - 6, anchor: "end" },
+    { key: "x-neg", text: axisMeaning("pc1", -1), arrow: "←", x: left + 4, y: bottom - 6, anchor: "start" },
+    { key: "y-pos", text: axisMeaning("pc2", 1), arrow: "↑", x: left + 4, y: top + 12, anchor: "start" },
+    { key: "y-neg", text: axisMeaning("pc2", -1), arrow: "↓", x: left + 4, y: bottom - 24, anchor: "start" }
+  ].filter(hint => hint.text);
 
   svg.classed("cluster-filter-active", false);
   legend.classed("cluster-filter-active", false);
@@ -36,14 +62,14 @@ export function drawPca(svg, legend, data, hotspots, k, toggleSelection, select,
     .attr("class", "plot-grid x-grid").attr("transform", "translate(0," + bottom + ")");
   const yGrid = svg.selectAll(".plot-grid.y-grid").data([null]).join("g")
     .attr("class", "plot-grid y-grid").attr("transform", "translate(" + left + ",0)");
-  xGrid.transition(transition).call(d3.axisBottom(x).tickSize(top - bottom).tickFormat(() => ""));
-  yGrid.transition(transition).call(d3.axisLeft(y).tickSize(left - right).tickFormat(() => ""));
+  xGrid.transition(transition).call(d3.axisBottom(x).ticks(6).tickSize(top - bottom).tickFormat(() => ""));
+  yGrid.transition(transition).call(d3.axisLeft(y).ticks(6).tickSize(left - right).tickFormat(() => ""));
   const xAxis = svg.selectAll(".axis.x-axis").data([null]).join("g")
     .attr("class", "axis x-axis").attr("transform", "translate(0," + bottom + ")");
   const yAxis = svg.selectAll(".axis.y-axis").data([null]).join("g")
     .attr("class", "axis y-axis").attr("transform", "translate(" + left + ",0)");
-  xAxis.transition(transition).call(d3.axisBottom(x));
-  yAxis.transition(transition).call(d3.axisLeft(y));
+  xAxis.transition(transition).call(d3.axisBottom(x).ticks(6));
+  yAxis.transition(transition).call(d3.axisLeft(y).ticks(6));
   svg.selectAll(".pca-axis-label.x-label").data([null]).join("text")
     .attr("class", "pca-axis-label x-label")
     .attr("x", (left + right) / 2).attr("y", height - 12)
@@ -52,6 +78,13 @@ export function drawPca(svg, legend, data, hotspots, k, toggleSelection, select,
     .attr("class", "pca-axis-label y-label")
     .attr("transform", "translate(18," + (top + bottom) / 2 + ") rotate(-90)")
     .attr("text-anchor", "middle").text(axisLabel(1, "PC2"));
+
+  svg.selectAll(".pca-axis-hint").data(axisHints, hint => hint.key).join("text")
+    .attr("class", "pca-axis-hint")
+    .attr("x", hint => hint.x).attr("y", hint => hint.y)
+    .attr("text-anchor", hint => hint.anchor)
+    .attr("pointer-events", "none")
+    .text(hint => hint.anchor === "end" ? hint.text + " " + hint.arrow : hint.arrow + " " + hint.text);
 
   const pointLayer = svg.selectAll(".pca-points").data([null]).join("g")
     .attr("class", "pca-points");

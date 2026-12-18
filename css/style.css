@@ -588,7 +588,10 @@ section {
 }
 
 .map-color-control legend {
-    padding: 0 var(--space-1);
+    float: left;
+    width: 100%;
+    margin: 0;
+    padding: 0;
     font-size: var(--font-sm);
     font-weight: 700;
 }
@@ -733,6 +736,13 @@ section {
 #pca .pca-axis-label {
     font-size: var(--font-axis-label);
     font-weight: 600;
+}
+
+#pca .pca-axis-hint {
+    fill: var(--muted);
+    font-size: calc(var(--font-axis) * .8);
+    font-style: italic;
+    opacity: .85;
 }
 
 #pca-legend {
@@ -981,6 +991,16 @@ section {
     touch-action: none;
 }
 
+/* Hour labels: slightly smaller so the 24 two-digit labels keep a gap between them */
+#heatmap .heat-labels text.hour-label {
+    font-size: calc(var(--font-axis) * .8);
+    letter-spacing: -.02em;
+}
+
+#heatmap .heat-labels text.hour-label.is-odd:not(.is-hovered):not([aria-pressed="true"]) {
+    opacity: .6;
+}
+
 #heatmap .heat-labels text.is-dragging {
     fill: var(--accent);
     cursor: grabbing;
@@ -1036,11 +1056,11 @@ section {
     left: 10px;
     top: 10px;
     width: min(175px, calc(100% - 20px));
-    max-height: 50%;
+    max-height: calc(100% - 20px);
     overflow: auto;
     border: 1px solid var(--line);
     border-radius: var(--radius-md);
-    background: rgb(255 255 255 / 95%);
+    background: rgb(255 255 255 / 88%);
     box-shadow: 0 1px 3px #18233824;
     backdrop-filter: blur(4px);
 }
@@ -1748,10 +1768,70 @@ section {
     gap: var(--space-2);
 }
 
+/* Map cluster legend: one tidy box, same-width rows, icons aligned on the left */
 .map-legend .cluster-legend {
-    max-width: min(180px, 45vw);
-    justify-content: flex-end;
+    display: grid;
+    width: min(230px, 50vw);
+    gap: 1px;
+    padding: var(--space-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    box-shadow: 0 2px 8px #18233824;
     pointer-events: auto;
+}
+
+.map-legend .cluster-legend[hidden] {
+    display: none;
+}
+
+.map-legend .cluster-legend button {
+    display: grid;
+    grid-template-columns: 14px minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-2);
+    width: 100%;
+    padding: 4px 6px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--ink);
+    font-size: var(--font-xs);
+    line-height: 1.3;
+    text-align: left;
+}
+
+.map-legend .cluster-legend button svg {
+    width: 14px;
+    height: 14px;
+    margin-top: 1px;
+}
+
+.map-legend .cluster-legend button:not(:disabled):hover {
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+.map-legend .cluster-legend button[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--ink) 11%, transparent);
+    font-weight: 700;
+}
+
+.map-legend .cluster-legend button:disabled {
+    opacity: .45;
+}
+
+[data-theme="dark"] .map-legend .cluster-legend button {
+    border: 0;
+    background: transparent;
+}
+
+[data-theme="dark"] .map-legend .cluster-legend button:not(:disabled):hover {
+    background: #ffffff12;
+}
+
+[data-theme="dark"] .map-legend .cluster-legend button[aria-pressed="true"] {
+    background: #ffffff1f;
+    color: var(--ink);
 }
 
 .cluster-legend[hidden],
@@ -2111,7 +2191,7 @@ input {
 }
 
 [data-theme="dark"] .details-panel {
-    background: var(--paper);
+    background: color-mix(in srgb, var(--paper) 90%, transparent);
     border-color: var(--control-border);
     box-shadow: 0 4px 14px #000a;
 }
@@ -2315,3 +2395,28 @@ input {
     filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
 }
 
+/* Ranking rows stay borderless in dark mode, like in light mode */
+[data-theme="dark"] .rank-select {
+    background: transparent;
+    border-color: transparent;
+}
+
+[data-theme="dark"] .rank-select:not(:disabled):hover {
+    border-color: transparent;
+    background: #ffffff0d;
+}
+
+/* Street basemap switch and offline handling */
+.map-color-control .basemap-toggle {
+    margin-top: var(--space-1);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+}
+
+.basemap-off .basemap-tiles,
+.basemap-off .basemap-veil,
+.basemap-off .map-attribution,
+.basemap-unavailable .map-attribution {
+    display: none;
+}

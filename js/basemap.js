@@ -11,11 +11,53 @@ const currentTheme = () => document.documentElement.dataset.theme === "dark" ? "
 export const basemapUrl = (theme = currentTheme()) =>
   "https://basemaps.cartocdn.com/rastertiles/" + STYLES[theme] + "/{z}/{x}/{y}{r}.png?key=" + CARTO_KEY;
 
-// Every live basemap redraws itself when the theme changes.
+// Every live basemap redraws itself when the theme changes or the basemap is switched on/off.
 const liveBasemaps = new Set();
-window.addEventListener("themechange", () => {
-  for (const redraw of liveBasemaps) redraw();
-});
+const redrawAll = () => { for (const redraw of liveBasemaps) redraw(); };
+window.addEventListener("themechange", redrawAll);
+window.addEventListener("basemapchange", redrawAll);
+
+// Users can switch the basemap off (it needs the Internet); the choice is remembered.
+const BASEMAP_KEY = "trace.basemap";
+export function basemapEnabled() {
+  try { return localStorage.getItem(BASEMAP_KEY) !== "off"; } catch { return true; }
+}
+export function setBasemapEnabled(enabled) {
+  try { localStorage.setItem(BASEMAP_KEY, enabled ? "on" : "off"); } catch { /* storage unavailable */ }
+  document.documentElement.classList.toggle("basemap-off", !enabled);
+  window.dispatchEvent(new Event("basemapchange"));
+}
+document.documentElement.classList.toggle("basemap-off", !basemapEnabled());
+
+// Offline (or blocked) tiles: flag the page so the CARTO credit is hidden.
+// After repeated failures, stop asking for tiles for 30 s instead of retrying on every redraw.
+let tileFailures = 0;
+let offlineUntil = 0;
+function setTilesReachable(reachable) {
+  document.documentElement.classList.toggle("basemap-unavailable", !reachable);
+  if (reachable) {
+    tileFailures = 0;
+    offlineUntil = 0;
+  } else if (++tileFailures >= 4) {
+    offlineUntil = Date.now() + 30000;
+  }
+}
+
+// Loaded tiles are kept and reused, so redrawing the map (e.g. while a slider
+// moves) does not download and decode the same tiles again.
+const tileCache = new Map();
+const TILE_CACHE_LIMIT = 400;
+function cachedTile(href) {
+  const node = tileCache.get(href);
+  if (!node) return null;
+  tileCache.delete(href);
+  tileCache.set(href, node); // most recently used last
+  return node;
+}
+function rememberTile(href, node) {
+  tileCache.set(href, node);
+  while (tileCache.size > TILE_CACHE_LIMIT) tileCache.delete(tileCache.keys().next().value);
+}
 export const BASEMAP_ATTRIBUTION = "© OpenStreetMap contributors © CARTO";
 
 const TILE_PIXELS = 256;
@@ -50,6 +92,11 @@ export function createBasemap(svg, layer, projection, fixedUrl = null) {
 
   function update(zoomTransform) {
     lastTransform = zoomTransform;
+    if (!fixedUrl && !basemapEnabled()) {
+      tiles.selectAll("*").remove();
+      return;
+    }
+    if (Date.now() < offlineUntil) return; // offline: keep whatever is already shown
     const url = fixedUrl ?? basemapUrl();
     const theme = fixedUrl ? "fixed" : currentTheme();
     const svgNode = svg.node();
@@ -105,15 +152,33 @@ export function createBasemap(svg, layer, projection, fixedUrl = null) {
     };
     level.node().__stale = false;
 
+    const hrefOf = d => url
+      .replace("{z}", d.z).replace("{x}", d.x).replace("{y}", d.y)
+      .replace("{r}", retina ? "@2x" : "");
     level.selectAll("image").data(data, d => d.key).join(
-      enter => enter.append("image")
-        .attr("preserveAspectRatio", "none")
-        .attr("href", d => url
-          .replace("{z}", d.z).replace("{x}", d.x).replace("{y}", d.y)
-          .replace("{r}", retina ? "@2x" : ""))
-        .on("load", function () { this.__loaded = true; finishIfLoaded(); })
-        .on("error", function () { this.__loaded = true; this.remove(); finishIfLoaded(); })
+      enter => enter.append(d => {
+        const href = hrefOf(d);
+        const reused = cachedTile(href);
+        if (reused) return reused;
+        const node = document.createElementNS("http://www.w3.org/2000/svg", "image");
+        node.setAttribute("preserveAspectRatio", "none");
+        node.addEventListener("load", () => {
+          node.__loaded = true;
+          rememberTile(href, node);
+          setTilesReachable(true);
+          node.__onSettled?.();
+        });
+        node.addEventListener("error", () => {
+          node.__loaded = true;
+          node.remove();
+          setTilesReachable(false);
+          node.__onSettled?.();
+        });
+        node.setAttribute("href", href);
+        return node;
+      })
     )
+      .each(function () { this.__onSettled = finishIfLoaded; })
       .attr("x", d => d.left)
       .attr("y", d => d.top)
       .attr("width", size + overlap)

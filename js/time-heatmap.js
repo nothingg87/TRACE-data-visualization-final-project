@@ -85,7 +85,7 @@ export function createHeatmap(grid, onFilter) {
 
   const hourLabels = svg.append("g").attr("class", "heat-labels")
     .selectAll("text").data(d3.range(24)).join("text")
-    .attr("class", "hour-label")
+    .attr("class", hour => "hour-label" + (hour % 2 ? " is-odd" : ""))
     .attr("x", hour => x(hour) + x.bandwidth() / 2)
     .attr("y", 17)
     .attr("role", "button")
