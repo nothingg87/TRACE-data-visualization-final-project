@@ -219,7 +219,7 @@ main {
     width: 70px;
 }
 
-#selection-hint {
+.selection-hint {
     margin: 0;
     color: var(--muted);
     font-size: .66rem;
@@ -521,12 +521,36 @@ section {
     stroke-width: var(--cell-selected-stroke-width, 2.7);
 }
 
+.cell-selection-outline {
+    fill: none;
+    stroke: #111b30;
+    pointer-events: none;
+}
+
 .hotspot-brush {
     display: none;
 }
 
-.box-select-active .hotspot-brush {
+.box-select-active .hotspot-brush,
+.box-selection-in-progress .hotspot-brush {
     display: inline;
+}
+
+.box-select-active,
+.box-selection-in-progress {
+    cursor: crosshair !important;
+}
+
+.box-select-active *,
+.box-selection-in-progress * {
+    cursor: crosshair !important;
+}
+
+.hotspot-brush .selection {
+    fill: #4355b6;
+    fill-opacity: .16;
+    stroke: #4355b6;
+    stroke-dasharray: 4 2;
 }
 
 .pca-panel p,

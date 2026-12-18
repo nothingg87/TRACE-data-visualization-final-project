@@ -1,6 +1,7 @@
 import { clusterColor, clusterShape, drawClusterLegend } from "./cluster-style.js";
+import { drawBoxSelection } from "./box-selection.js";
 
-export function drawPca(svg, legend, data, hotspots, k, toggleSelection, select, hover) {
+export function drawPca(svg, legend, data, hotspots, k, toggleSelection, select, hover, onBrushStart, onBrushEnd) {
   const width = 640;
   const height = 580;
   const left = 64, right = width - 24, top = 24, bottom = height - 58;
@@ -101,21 +102,53 @@ export function drawPca(svg, legend, data, hotspots, k, toggleSelection, select,
 
   const brushLayer = svg.selectAll(".hotspot-brush").data([null]).join("g")
     .attr("class", "hotspot-brush");
-  const brush = d3.brush().extent([[left, top], [right, bottom]]).on("end", event => {
-    if (!event.sourceEvent) return;
-    const bounds = event.selection;
-    if (!bounds) {
-      select([]);
-      return;
-    }
-    const [[x0, y0], [x1, y1]] = bounds;
-    select(hotspots.filter(h => {
+  let selectedIds = new Set();
+  let previewIds = null;
+  let previewFrame = null;
+  let pendingSelection = null;
+  function updateBrushPreview() {
+    points.attr("aria-pressed", h => (previewIds ?? selectedIds).has(h.id));
+  }
+  const idsInSelection = selection => {
+    const [[x0, y0], [x1, y1]] = selection;
+    return hotspots.filter(h => {
       const px = x(h.pca.pc1), py = y(h.pca.pc2);
       return x0 <= px && px <= x1 && y0 <= py && py <= y1;
-    }).map(h => h.id));
-    brushLayer.call(brush.move, null);
+    }).map(h => h.id);
+  };
+  function scheduleBrushPreview(selection) {
+    pendingSelection = selection.map(point => point.slice());
+    if (previewFrame !== null) return;
+    previewFrame = requestAnimationFrame(() => {
+      previewFrame = null;
+      if (!pendingSelection) return;
+      previewIds = new Set(idsInSelection(pendingSelection));
+      pendingSelection = null;
+      updateBrushPreview();
+    });
+  }
+  function cancelBrushPreview() {
+    if (previewFrame !== null) cancelAnimationFrame(previewFrame);
+    previewFrame = null;
+    pendingSelection = null;
+  }
+  drawBoxSelection(svg, brushLayer, [[left, top], [right, bottom]], {
+    onStart() {
+      onBrushStart();
+      cancelBrushPreview();
+      previewIds = new Set();
+      updateBrushPreview();
+    },
+    onDrag: scheduleBrushPreview,
+    onEnd(selection, sourceEvent) {
+      cancelBrushPreview();
+      const ids = idsInSelection(selection);
+      previewIds = null;
+      updateBrushPreview();
+      select(ids);
+      onBrushEnd(sourceEvent);
+    }
   });
-  brushLayer.call(brush);
 
   const highlightLegend = drawClusterLegend(legend, data.cluster_names[k], hotspots, k, select);
 
@@ -127,7 +160,9 @@ export function drawPca(svg, legend, data, hotspots, k, toggleSelection, select,
       const clusterFilterActive = selectedCluster !== undefined;
       svg.classed("cluster-filter-active", clusterFilterActive);
       legend.classed("cluster-filter-active", clusterFilterActive);
-      points.attr("aria-pressed", h => ids.has(h.id));
+      selectedIds = new Set(ids);
+      previewIds = null;
+      updateBrushPreview();
       points.filter(h => ids.has(h.id)).raise();
       highlightLegend(ids);
     },

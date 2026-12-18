@@ -1,4 +1,5 @@
 import { clusterColor, clusterShape } from "./cluster-style.js";
+import { drawBoxSelection } from "./box-selection.js";
 
 const tm2 = "+proj=tmerc +lat_0=0 +lon_0=121 +k=0.9999 +x_0=250000 +y_0=0 +ellps=GRS80 +units=m +no_defs";
 
@@ -14,7 +15,7 @@ function cellGeometry(hotspot, transform) {
   return { type: "Polygon", coordinates: [ring] };
 }
 
-export function drawMap(svg, districts, hotspots, select, selectedDistrict, previousDistrict, chooseDistrict, selectBox, hover, colorMode, k, nameOf, clusterNames) {
+export function drawMap(svg, districts, hotspots, select, selectedDistrict, previousDistrict, chooseDistrict, selectBox, hover, colorMode, k, nameOf, clusterNames, onBrushStart, onBrushEnd) {
   const projection = d3.geoMercator().fitExtent([[15, 15], [625, 565]], districts);
   const path = d3.geoPath(projection);
   const [[mapX0, mapY0], [mapX1, mapY1]] = path.bounds(districts);
@@ -98,6 +99,28 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, prev
     .attr("class", "district-label")
     .attr("text-anchor", "middle")
     .text(d => d.properties.name_en.replace(/ District$/, "").replace(/ Dist\.$/, ""));
+  const selectedCellOutlines = mapLayer.append("g")
+    .attr("class", "selected-cell-outlines")
+    .attr("aria-hidden", "true")
+    .attr("pointer-events", "none");
+  const cellStrokeWidth = baseWidth => {
+    const screenScale = svg.node().getScreenCTM()?.a || 1;
+    return Math.min(2, baseWidth * screenScale * zoomTransform.k) / (screenScale * zoomTransform.k);
+  };
+  let selectedIds = new Set();
+  let previewIds = null;
+  let previewFrame = null;
+  let pendingSelection = null;
+  function updateSelectedOutlines() {
+    const visibleIds = previewIds ?? selectedIds;
+    cells.attr("aria-pressed", h => visibleIds.has(h.id));
+    selectedCellOutlines.selectAll("path")
+      .data(hotspots.filter(h => visibleIds.has(h.id)), h => h.id)
+      .join("path")
+      .attr("class", "cell-selection-outline")
+      .attr("d", h => path(geometry.get(h.id)))
+      .style("stroke-width", cellStrokeWidth(2.7) + "px");
+  }
   const labelPixelSize = 12;
   const labelStrokeRatio = 2 / 13;
   function updateZoomDependentStyles() {
@@ -105,12 +128,12 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, prev
     const fontSize = labelPixelSize / (screenScale * zoomTransform.k);
     labelGroup.style("font-size", fontSize + "px")
       .style("stroke-width", fontSize * labelStrokeRatio + "px");
-    const cellStrokeWidth = baseWidth =>
-      Math.min(2, baseWidth * screenScale * zoomTransform.k) / (screenScale * zoomTransform.k);
     cells
       .style("--cell-stroke-width", cellStrokeWidth(0.65) + "px")
       .style("--cell-selected-stroke-width", cellStrokeWidth(2.7) + "px")
       .style("--cell-hovered-stroke-width", cellStrokeWidth(3) + "px");
+    selectedCellOutlines.selectAll("path")
+      .style("stroke-width", cellStrokeWidth(2.7) + "px");
   }
   updateZoomDependentStyles();
   d3.select(window).on("resize.map-labels", updateZoomDependentStyles);
@@ -140,18 +163,49 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, prev
     .on("pointerleave", function () { d3.select(this).classed("is-hovered", false); });
 
   const brushLayer = svg.append("g").attr("class", "hotspot-brush");
-  const brush = d3.brush().extent([[0, 0], [640, 580]]);
-  brush.on("end", event => {
-    if (!event.sourceEvent || !event.selection) return;
-    const [[x0, y0], [x1, y1]] = event.selection;
-    const ids = hotspots.filter(h => {
+  const hotspotsInSelection = selection => {
+    const [[x0, y0], [x1, y1]] = selection;
+    return hotspots.filter(h => {
       const [x, y] = zoomTransform.apply(path.centroid(geometry.get(h.id)));
       return x0 <= x && x <= x1 && y0 <= y && y <= y1;
     }).map(h => h.id);
-    selectBox(ids);
-    brushLayer.call(brush.move, null);
+  };
+  function scheduleSelectionPreview(selection) {
+    pendingSelection = selection.map(point => point.slice());
+    if (previewFrame !== null) return;
+    previewFrame = requestAnimationFrame(() => {
+      previewFrame = null;
+      if (!pendingSelection) return;
+      previewIds = new Set(hotspotsInSelection(pendingSelection));
+      pendingSelection = null;
+      updateSelectedOutlines();
+    });
+  }
+  function cancelSelectionPreview() {
+    if (previewFrame !== null) cancelAnimationFrame(previewFrame);
+    previewFrame = null;
+    pendingSelection = null;
+  }
+  drawBoxSelection(svg, brushLayer, [[0, 0], [640, 580]], {
+    onStart() {
+      onBrushStart();
+      cancelSelectionPreview();
+      previewIds = new Set();
+      updateSelectedOutlines();
+    },
+    onDrag: scheduleSelectionPreview,
+    onEnd(selection, sourceEvent) {
+      cancelSelectionPreview();
+      const ids = hotspotsInSelection(selection);
+      previewIds = null;
+      updateSelectedOutlines();
+      selectBox(ids);
+      onBrushEnd(sourceEvent);
+    }
   });
-  brushLayer.call(brush);
+  svg.on("click.selection-clear", event => {
+    if (event.target === svg.node()) selectBox([]);
+  });
 
   const zoom = d3.zoom().scaleExtent([1, 12])
     .constrain((transform, extent) => {
@@ -181,15 +235,38 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, prev
   svg.call(zoom).on("dblclick.zoom", null).call(zoom.transform, startingTransform);
   svg.transition("map-zoom").duration(750).call(zoom.transform, targetTransform);
 
+  let raisedCell = null;
+  let raisedCellNextSibling = null;
+  function restoreRaisedCell() {
+    if (!raisedCell) return;
+    const parent = raisedCell.parentNode;
+    const nextSibling = raisedCellNextSibling?.parentNode === parent ? raisedCellNextSibling : null;
+    parent?.insertBefore(raisedCell, nextSibling);
+    raisedCell = null;
+    raisedCellNextSibling = null;
+  }
+
   return {
     highlight(ids) {
-      cells.attr("aria-pressed", h => ids.has(h.id));
+      selectedIds = new Set(ids);
+      previewIds = null;
+      updateSelectedOutlines();
       symbols.classed("is-selected", h => ids.has(h.id));
     },
     hover(id) {
       cells.classed("is-hovered", h => h.id === id);
-      if (id === null) cells.order();
-      else cells.filter(h => h.id === id).raise();
+      if (id === null) {
+        restoreRaisedCell();
+        tooltip.attr("aria-hidden", "true").style("display", "none");
+      } else {
+        const node = cells.filter(h => h.id === id).node();
+        if (node && node !== raisedCell) {
+          restoreRaisedCell();
+          raisedCell = node;
+          raisedCellNextSibling = node.nextSibling;
+          node.parentNode.appendChild(node);
+        }
+      }
       symbols.classed("is-hovered", h => h.id === id);
     }
   };

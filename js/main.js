@@ -14,7 +14,6 @@ const minimumCbi = document.querySelector("#minimum-cbi");
 const status = document.querySelector("#status");
 const detail = document.querySelector("#detail");
 const updateIncidents = createIncidentTable(document.querySelector("#incident-details"));
-const boxSelect = document.querySelector("#box-select");
 const clearSelection = document.querySelector("#clear-selection");
 const svg = d3.select("#map");
 const pcaSvg = d3.select("#pca");
@@ -123,10 +122,11 @@ function render() {
     drawClusterLegend(mapLegend, current.data.cluster_names[k], visible, k, select) : null;
   const map = drawMap(
     svg, current.districts, visible, toggleSelection, selectedDistrict, previousDistrict, chooseDistrict, select, hover,
-    mapColor.value, k, h => nameOf(h), current.data.cluster_names[k]
+    mapColor.value, k, h => nameOf(h), current.data.cluster_names[k], beginBoxSelection, endBoxSelection
   );
   renderedDistrictId = selectedDistrict?.properties.id ?? "";
-  const pca = drawPca(pcaSvg, legend, current.data, visible, k, toggleSelection, select, hover);
+  const pca = drawPca(pcaSvg, legend, current.data, visible, k, toggleSelection, select, hover,
+    beginBoxSelection, endBoxSelection);
   events.on("select.map", map.highlight).on("select.pca", pca.highlight)
     .on("select.mapLegend", highlightMapLegend);
   events.on("hover.map", map.hover).on("hover.pca", pca.hover);
@@ -214,13 +214,45 @@ function chooseDistrict(id) {
   render();
 }
 
-boxSelect.addEventListener("click", () => {
-  const enabled = boxSelect.getAttribute("aria-pressed") === "false";
-  boxSelect.setAttribute("aria-pressed", enabled);
-  hover(null);
+function setBoxSelectActive(enabled) {
   svg.classed("box-select-active", enabled);
   pcaSvg.classed("box-select-active", enabled);
+  if (enabled) hover(null);
+}
+
+let boxSelectionInProgress = false;
+let shiftReleasePending = false;
+
+window.addEventListener("keydown", event => {
+  if (event.key === "Shift" && !event.repeat) setBoxSelectActive(true);
 });
+window.addEventListener("keyup", event => {
+  if (event.key !== "Shift") return;
+  if (boxSelectionInProgress) shiftReleasePending = true;
+  else setBoxSelectActive(false);
+});
+window.addEventListener("blur", () => {
+  boxSelectionInProgress = false;
+  shiftReleasePending = false;
+  setBoxSelectActive(false);
+});
+
+function beginBoxSelection() {
+  boxSelectionInProgress = true;
+  svg.classed("box-selection-in-progress", true);
+  pcaSvg.classed("box-selection-in-progress", true);
+}
+
+function endBoxSelection(sourceEvent) {
+  boxSelectionInProgress = false;
+  svg.classed("box-selection-in-progress", false);
+  pcaSvg.classed("box-selection-in-progress", false);
+  if (shiftReleasePending || sourceEvent?.shiftKey === false) {
+    shiftReleasePending = false;
+    setBoxSelectActive(false);
+  }
+}
+
 clearSelection.addEventListener("click", () => select([]));
 
 document.querySelector("#reset").addEventListener("click", () => {
@@ -235,7 +267,7 @@ document.querySelector("#reset").addEventListener("click", () => {
   selectedDistrictId = "";
   clusterCount.value = "4";
   select([]);
-  if (boxSelect.getAttribute("aria-pressed") === "true") boxSelect.click();
+  setBoxSelectActive(false);
   if (reload) {
     state.timeFilter = null;
     clearTime.disabled = true;
