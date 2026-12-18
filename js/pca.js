@@ -1,10 +1,10 @@
 import { clusterColor, clusterShape, drawClusterLegend } from "./cluster-style.js";
 import { drawBoxSelection } from "./box-selection.js";
+import { STYLE_CONFIG } from "./configs.js";
 
 export function drawPca(svg, legend, data, hotspots, k, toggleSelection, select, hover, onBrushStart, onBrushEnd) {
-  const width = 640;
-  const height = 580;
-  const left = 64, right = width - 24, top = 24, bottom = height - 58;
+  const { width, height, margin, pointSize } = STYLE_CONFIG.pca;
+  const left = margin.left, right = width - margin.right, top = margin.top, bottom = height - margin.bottom;
   const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 450;
   const transition = svg.transition("pca-update").duration(duration);
   const paddedExtent = accessor => {
@@ -16,7 +16,7 @@ export function drawPca(svg, legend, data, hotspots, k, toggleSelection, select,
   const x = d3.scaleLinear(paddedExtent(h => h.pca.pc1), [left, right]).nice();
   const y = d3.scaleLinear(paddedExtent(h => h.pca.pc2), [bottom, top]).nice();
   const sizeExtent = d3.extent(hotspots, h => h.accident_count);
-  const size = d3.scaleSqrt(sizeExtent[0] === undefined ? [0, 1] : sizeExtent, [22, 230]);
+  const size = d3.scaleSqrt(sizeExtent[0] === undefined ? [0, 1] : sizeExtent, pointSize);
   const cluster = h => h.clusters[k];
   const clusterGroups = d3.group(hotspots, cluster);
   const format = d3.format(".1%");

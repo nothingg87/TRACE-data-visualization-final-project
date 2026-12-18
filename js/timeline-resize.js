@@ -1,11 +1,11 @@
+import { STYLE_CONFIG } from "./configs.js";
+
 // Lets the user drag the left edge of the month timeline to make it wider
 // (easier to brush months) or narrower (more room for the toolbar).
 // The chosen width is remembered in this browser; double-click resets it.
 
 const STORAGE_KEY = "trace.monthPanelWidth";
-const MIN_WIDTH = 320;          // px: the timeline stays readable
-const TOOLBAR_ROWS = 2;          // the toolbar controls may wrap onto at most two lines
-const KEY_STEP = 40;            // px per arrow key press
+const { minimumWidth: MIN_WIDTH, toolbarRows: TOOLBAR_ROWS, keyboardStep: KEY_STEP, toolbarFitGap, probeStyle } = STYLE_CONFIG.timelineResize;
 
 const main = document.querySelector("main");
 const panel = document.querySelector(".month-panel");
@@ -29,15 +29,14 @@ function minToolbarWidth() {
     probe.removeAttribute("id");
     probe.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
     Object.assign(probe.style, {
-      position: "absolute", visibility: "hidden", pointerEvents: "none",
-      left: "0", top: "0", width: "max-content",
+      ...probeStyle,
       gridTemplateColumns: `repeat(${columns}, max-content)`
     });
     probe.setAttribute("aria-hidden", "true");
     toolbar.appendChild(probe);
     const width = probe.getBoundingClientRect().width;
     probe.remove();
-    return Math.ceil(width + chrome + 4);
+    return Math.ceil(width + chrome + toolbarFitGap);
   }
 
   // Wrapping (flex) toolbar: try every way to split the controls into TOOLBAR_ROWS lines.
@@ -53,7 +52,7 @@ function minToolbarWidth() {
     }
     return result;
   }
-  return Math.ceil(best(0, TOOLBAR_ROWS) + chrome + 4);
+  return Math.ceil(best(0, TOOLBAR_ROWS) + chrome + toolbarFitGap);
 }
 
 function clampWidth(width) {

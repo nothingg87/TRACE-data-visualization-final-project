@@ -6,6 +6,7 @@ import { createIncidentTable } from "./incident-table.js";
 import { drawPca } from "./pca.js";
 import { createProfileComparison } from "./profile-comparison.js";
 import { createHeatmap, matchesTime, timeLabel, toggleTimeSelection } from "./time-heatmap.js";
+import { STYLE_CONFIG } from "./configs.js";
 
 function positionHintTooltip(trigger) {
   if (!trigger.classList.contains("is-tooltip-visible")) return;
@@ -14,8 +15,7 @@ function positionHintTooltip(trigger) {
 
   const triggerRect = trigger.getBoundingClientRect();
   const tooltipRect = tooltip.getBoundingClientRect();
-  const margin = 8;
-  const gap = 8;
+  const { viewportInset: margin, cursorOffset: gap } = STYLE_CONFIG.tooltip;
   const viewportWidth = document.documentElement.clientWidth;
   const viewportHeight = document.documentElement.clientHeight;
   const left = Math.max(margin, Math.min(

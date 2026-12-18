@@ -1,3 +1,5 @@
+import { STYLE_CONFIG } from "./configs.js";
+
 const firstYear = 2018;
 const slotsPerMonth = 7 * 24;
 const monthName = index => new Intl.DateTimeFormat("en-US", {
@@ -19,18 +21,17 @@ export function drawTimeNavigation(root, monthlyCounts, onFilter) {
   const status = root.select(".month-range");
   const tooltip = root.select(".month-tooltip");
   const svg = root.select("svg");
-  const width = 640;
-  const height = 55;
+  const { width, height, chartTopInset, barGap, barRadius } = STYLE_CONFIG.monthTimeline;
   const monthWidth = width / monthlyCounts.length;
-  const y = d3.scaleLinear([0, d3.max(monthlyCounts) || 1], [height, 2]);
+  const y = d3.scaleLinear([0, d3.max(monthlyCounts) || 1], [height, chartTopInset]);
   const indexAt = x => Math.max(0, Math.min(monthlyCounts.length - 1, Math.floor(x / monthWidth)));
   svg.selectAll("*").remove();
   const bars = svg.append("g").selectAll("rect").data(monthlyCounts).join("rect")
     .attr("x", (_, i) => i * monthWidth)
     .attr("y", y)
-    .attr("width", monthWidth - 1)
+    .attr("width", monthWidth - barGap)
     .attr("height", n => height - y(n))
-    .attr("rx", 1);
+    .attr("rx", barRadius);
   const layer = svg.append("g");
   const brush = d3.brushX().extent([[0, 0], [width, height]])
     .on("end", event => {
@@ -49,8 +50,10 @@ export function drawTimeNavigation(root, monthlyCounts, onFilter) {
     tooltip.text(monthName(index) + " · " + monthlyCounts[index].toLocaleString("en-US") + " accidents")
       .attr("aria-hidden", "false")
       .style("display", "block");
-    const left = Math.max(8, Math.min(event.clientX + 12, window.innerWidth - element.offsetWidth - 8));
-    const top = Math.max(8, Math.min(event.clientY + 12, window.innerHeight - element.offsetHeight - 8));
+    const inset = STYLE_CONFIG.tooltip.viewportInset;
+    const offset = STYLE_CONFIG.tooltip.cursorOffset;
+    const left = Math.max(inset, Math.min(event.clientX + offset, window.innerWidth - element.offsetWidth - inset));
+    const top = Math.max(inset, Math.min(event.clientY + offset, window.innerHeight - element.offsetHeight - inset));
     tooltip.style("left", left + "px").style("top", top + "px");
   }).on("pointerleave", () => {
     tooltip.attr("aria-hidden", "true").style("display", "none");

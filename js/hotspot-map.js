@@ -1,6 +1,7 @@
 import { clusterColor, clusterShape } from "./cluster-style.js";
 import { drawBoxSelection } from "./box-selection.js";
 import { createBasemap, BASEMAP_ATTRIBUTION } from "./basemap.js";
+import { STYLE_CONFIG } from "./configs.js";
 
 const tm2 = "+proj=tmerc +lat_0=0 +lon_0=121 +k=0.9999 +x_0=250000 +y_0=0 +ellps=GRS80 +units=m +no_defs";
 
@@ -17,7 +18,8 @@ function cellGeometry(hotspot, transform) {
 }
 
 export function drawMap(svg, districts, hotspots, select, selectedDistrict, previousDistrict, chooseDistrict, selectBox, hover, colorMode, k, nameOf, clusterNames, onBrushStart, onBrushEnd) {
-  const projection = d3.geoMercator().fitExtent([[15, 15], [625, 565]], districts);
+  const { width, height, frameInset, labelFontSize, labelOffsets, zoomPadding, maximumZoom, cellStroke, hotspotSymbol } = STYLE_CONFIG.map;
+  const projection = d3.geoMercator().fitExtent([[frameInset, frameInset], [width - frameInset, height - frameInset]], districts);
   const path = d3.geoPath(projection);
   const [[mapX0, mapY0], [mapX1, mapY1]] = path.bounds(districts);
   const startingTransform = d3.zoomTransform(svg.node());
@@ -28,7 +30,7 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, prev
   const cluster = h => h.clusters[k];
   const color = colorMode === "cbi"
     ? d3.scaleQuantize([0, 2], d3.range(5).map(i => d3.interpolateYlOrRd(i / 4)))
-    : d3.scaleSequential([0, d3.max(hotspots, h => h.accident_count) || 1], d3.interpolateYlOrRd);
+    : d3.scaleSequential([0, d3.max(hotspots, h => h.accident_count) || 1], d3[STYLE_CONFIG.map.quantitativeColor]);
 
   let zoomTransform = startingTransform;
   const mapLayer = svg.append("g").attr("class", "map-zoom-layer");
@@ -91,7 +93,7 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, prev
     .attr("transform", h => "translate(" + path.centroid(geometry.get(h.id)) + ")")
     .attr("d", d3.symbol(h => clusterShape(cluster(h)), h => {
       const [[x0, y0], [x1, y1]] = path.bounds(geometry.get(h.id));
-      return Math.min(100, Math.min(x1 - x0, y1 - y0) ** 2 * 0.19);
+      return Math.min(hotspotSymbol.maximumArea, Math.min(x1 - x0, y1 - y0) ** 2 * hotspotSymbol.cellAreaScale);
     }));
 
   const districtBoundaries = mapLayer.append("g").attr("class", "district-boundaries").attr("pointer-events", "none")
@@ -158,23 +160,22 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, prev
       .join("path")
       .attr("class", "cell-selection-outline")
       .attr("d", h => path(geometry.get(h.id)))
-      .style("stroke-width", cellStrokeWidth(2.7) + "px");
+      .style("stroke-width", cellStrokeWidth(cellStroke.selected) + "px");
   }
-  const labelPixelSize = 12;
   // Halo thickness relative to the font size; the theme can override it with --label-halo.
   const labelHaloRatio = () =>
     parseFloat(getComputedStyle(svg.node()).getPropertyValue("--label-halo")) || 2 / 13;
   function updateZoomDependentStyles() {
     const screenScale = svg.node().getScreenCTM()?.a || 1;
-    const fontSize = labelPixelSize / (screenScale * zoomTransform.k);
+    const fontSize = labelFontSize / (screenScale * zoomTransform.k);
     labelGroup.style("font-size", fontSize + "px")
       .style("stroke-width", fontSize * labelHaloRatio() + "px");
     cells
-      .style("--cell-stroke-width", cellStrokeWidth(0.65) + "px")
-      .style("--cell-selected-stroke-width", cellStrokeWidth(2.7) + "px")
-      .style("--cell-hovered-stroke-width", cellStrokeWidth(3) + "px");
+      .style("--cell-stroke-width", cellStrokeWidth(cellStroke.normal) + "px")
+      .style("--cell-selected-stroke-width", cellStrokeWidth(cellStroke.selected) + "px")
+      .style("--cell-hovered-stroke-width", cellStrokeWidth(cellStroke.hovered) + "px");
     selectedCellOutlines.selectAll("path")
-      .style("stroke-width", cellStrokeWidth(2.7) + "px");
+      .style("stroke-width", cellStrokeWidth(cellStroke.selected) + "px");
     updateBasemap(zoomTransform);
   }
   updateZoomDependentStyles();
@@ -182,16 +183,11 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, prev
     .on("themechange.map-labels", updateZoomDependentStyles);
 
   const placed = [];
-  const offsets = [
-    [0, 0], [0, -18], [0, 18], [-24, 0], [24, 0], [0, -36], [0, 36],
-    [-42, -18], [42, -18], [-42, 18], [42, 18], [-48, 0], [48, 0],
-    [0, -54], [0, 54], [-60, -30], [60, -30], [-60, 30], [60, 30]
-  ];
   labels.each(function (district) {
     const [x, y] = path.centroid(district);
     const width = this.getComputedTextLength();
     const height = this.getBBox().height;
-    const offset = offsets.find(([dx, dy]) => {
+    const offset = labelOffsets.find(([dx, dy]) => {
       const box = { x0: x + dx - width / 2, x1: x + dx + width / 2, y0: y + dy - height / 2, y1: y + dy + height / 2 };
       const clear = placed.every(other =>
         box.x1 + 4 < other.x0 || box.x0 - 4 > other.x1 || box.y1 + 4 < other.y0 || box.y0 - 4 > other.y1
@@ -229,7 +225,7 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, prev
     previewFrame = null;
     pendingSelection = null;
   }
-  drawBoxSelection(svg, brushLayer, [[0, 0], [640, 580]], {
+  drawBoxSelection(svg, brushLayer, [[0, 0], [width, height]], {
     onStart() {
       onBrushStart();
       cancelSelectionPreview();
@@ -250,7 +246,7 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, prev
     if (event.target === svg.node()) selectBox([]);
   });
 
-  const zoom = d3.zoom().scaleExtent([1, 12])
+  const zoom = d3.zoom().scaleExtent([1, maximumZoom])
     .constrain((transform, extent) => {
       const [[x0, y0], [x1, y1]] = extent;
       const centerX = (x0 + x1) / 2;
@@ -360,21 +356,23 @@ export function drawMap(svg, districts, hotspots, select, selectedDistrict, prev
   function positionTooltip(x, y) {
     const node = tooltip.node();
     if (!node) return;
-    const left = Math.min(window.innerWidth - node.offsetWidth - 8, x + 12);
-    const top = Math.min(window.innerHeight - node.offsetHeight - 8, y + 12);
-    tooltip.style("left", Math.max(8, left) + "px").style("top", Math.max(8, top) + "px");
+    const inset = STYLE_CONFIG.tooltip.viewportInset;
+    const offset = STYLE_CONFIG.tooltip.cursorOffset;
+    const left = Math.min(window.innerWidth - node.offsetWidth - inset, x + offset);
+    const top = Math.min(window.innerHeight - node.offsetHeight - inset, y + offset);
+    tooltip.style("left", Math.max(inset, left) + "px").style("top", Math.max(inset, top) + "px");
   }
 
   function zoomToDistrict(district, geoPath) {
     const [[x0, y0], [x1, y1]] = geoPath.bounds(district);
-    const padding = 48;
+    const padding = zoomPadding;
     const scale = Math.max(1, Math.min(
-      12,
+      maximumZoom,
       (640 - padding * 2) / Math.max(1, x1 - x0),
       (580 - padding * 2) / Math.max(1, y1 - y0)
     ));
     return d3.zoomIdentity
-      .translate(320 - scale * (x0 + x1) / 2, 290 - scale * (y0 + y1) / 2)
+      .translate(width / 2 - scale * (x0 + x1) / 2, height / 2 - scale * (y0 + y1) / 2)
       .scale(scale);
   }
 }

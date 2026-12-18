@@ -1,6 +1,7 @@
 import { loadRecordIndex } from "./record-index.js";
 import { inMonthRange, rangeLabel, weekdayHour } from "./time-navigation.js";
 import { matchesTime, timeLabel } from "./time-heatmap.js";
+import { STYLE_CONFIG } from "./configs.js";
 
 let flagsRequest;
 
@@ -67,8 +68,10 @@ export function createProfileComparison(root) {
 
   function positionTooltip(x, y) {
     const element = tooltip.node();
-    const left = Math.max(8, Math.min(x + 12, window.innerWidth - element.offsetWidth - 8));
-    const top = Math.max(8, Math.min(y + 12, window.innerHeight - element.offsetHeight - 8));
+    const inset = STYLE_CONFIG.tooltip.viewportInset;
+    const offset = STYLE_CONFIG.tooltip.cursorOffset;
+    const left = Math.max(inset, Math.min(x + offset, window.innerWidth - element.offsetWidth - inset));
+    const top = Math.max(inset, Math.min(y + offset, window.innerHeight - element.offsetHeight - inset));
     tooltip.style("left", left + "px").style("top", top + "px");
   }
 

@@ -1,4 +1,5 @@
 import { inMonthRange, weekdayHour } from "./time-navigation.js";
+import { STYLE_CONFIG } from "./configs.js";
 
 const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const hourLabel = hour => String(hour).padStart(2, "0");
@@ -50,9 +51,9 @@ export function matchesTime(bin, filter) {
 }
 
 export function createHeatmap(grid, onFilter) {
-  const width = 640, height = 205;
-  const x = d3.scaleBand().domain(d3.range(24)).range([54, width - 8]).padding(0.08);
-  const y = d3.scaleBand().domain(d3.range(7)).range([27, height - 4]).padding(0.12);
+  const { width, height, plot, xPadding, yPadding, cellRadius } = STYLE_CONFIG.heatmap;
+  const x = d3.scaleBand().domain(d3.range(24)).range([plot.left, width - plot.right]).padding(xPadding);
+  const y = d3.scaleBand().domain(d3.range(7)).range([plot.top, height - plot.bottom]).padding(yPadding);
   const svg = grid.append("svg")
     .attr("viewBox", `0 0 ${width} ${height}`)
     .attr("preserveAspectRatio", "none")
@@ -72,7 +73,7 @@ export function createHeatmap(grid, onFilter) {
     .attr("y", d => y(d.day))
     .attr("width", x.bandwidth())
     .attr("height", y.bandwidth())
-    .attr("rx", 3)
+    .attr("rx", cellRadius)
     .attr("role", "button")
     .attr("tabindex", 0)
     .on("keydown", (event, d) => {
@@ -123,8 +124,10 @@ export function createHeatmap(grid, onFilter) {
       " · Accidents: " + formatCount(d.count);
     tooltip.text(description).attr("aria-hidden", "false").style("display", "block");
     const element = tooltip.node();
-    const left = Math.max(8, Math.min(event.clientX + 12, window.innerWidth - element.offsetWidth - 8));
-    const top = Math.max(8, Math.min(event.clientY + 12, window.innerHeight - element.offsetHeight - 8));
+    const inset = STYLE_CONFIG.tooltip.viewportInset;
+    const offset = STYLE_CONFIG.tooltip.cursorOffset;
+    const left = Math.max(inset, Math.min(event.clientX + offset, window.innerWidth - element.offsetWidth - inset));
+    const top = Math.max(inset, Math.min(event.clientY + offset, window.innerHeight - element.offsetHeight - inset));
     tooltip.style("left", left + "px").style("top", top + "px");
   }
 
@@ -181,7 +184,7 @@ export function createHeatmap(grid, onFilter) {
     .attr("x", 0).attr("y", 0)
     .attr("width", x.bandwidth())
     .attr("height", y.bandwidth())
-    .attr("rx", 3);
+    .attr("rx", cellRadius);
   let hoveredBin = null;
 
   function setHover(cell) {
@@ -311,9 +314,9 @@ export function createHeatmap(grid, onFilter) {
         if (inMonthRange(slot, monthRange)) counts[weekdayHour(slot)] += count;
       }
     }
-    const color = d3.scaleSequential([0, d3.max(counts) || 1], d => d == 0 ? "#f6f6f6" : d3.interpolateYlOrRd(d));
+    const color = d3.scaleSequential([0, d3.max(counts) || 1], d3[STYLE_CONFIG.heatmap.quantitativeColor]);
     cellMarks.each(function (d) { d.count = counts[d.bin]; })
-      .attr("fill", d => color(d.count))
+      .attr("fill", d => d.count ? color(d.count) : null)
       .classed("is-empty", d => !d.count)
       .attr("aria-label", d => `${timeLabel({ days: [d.day], hours: [d.hour] })} · Accidents: ${formatCount(d.count)}`);
     activeFilter = filter;
