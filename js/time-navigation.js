@@ -33,7 +33,7 @@ export function drawTimeNavigation(root, monthlyCounts, onFilter) {
     .attr("height", n => height - y(n))
     .attr("rx", barRadius);
   const layer = svg.append("g");
-  const brush = d3.brushX().extent([[0, 0], [width, height]])
+  const brush = d3.brushX().extent([[0, 0], [width, height]]).handleSize(3)
     .on("end", event => {
       if (!event.sourceEvent) return;
       if (!event.selection) {
