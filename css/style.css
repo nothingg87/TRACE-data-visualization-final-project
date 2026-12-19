@@ -1695,6 +1695,12 @@ section {
     stroke: var(--accent);
 }
 
+.month-content svg .handle {
+    fill: var(--accent);
+    stroke: var(--wash);
+    stroke-width: .5px;
+}
+
 .month-years {
     display: grid;
     grid-template-columns: repeat(8, minmax(0, 1fr));
@@ -2316,18 +2322,6 @@ input {
 }
 
 /* Month timeline */
-[data-theme="dark"] .month-content svg rect {
-    fill: var(--timeline-bar);
-}
-
-[data-theme="dark"] .month-content svg rect.muted-month {
-    fill: var(--timeline-bar-muted);
-}
-
-[data-theme="dark"] .month-content svg rect.overlay {
-    fill: transparent;
-}
-
 [data-theme="dark"] .month-content svg rect.selection {
     fill: #ffffff;
     fill-opacity: .12;
