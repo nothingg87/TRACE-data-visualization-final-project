@@ -785,6 +785,10 @@ section {
     font-weight: 700;
 }
 
+#pca-legend button:not(:disabled):hover {
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
 #pca-legend button:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 1px;
@@ -1532,6 +1536,10 @@ section {
     border-bottom: 1px solid var(--line);
 }
 
+.rank-entry {
+    cursor: pointer;
+}
+
 .rank-select {
     display: grid;
     width: 100%;
@@ -1546,8 +1554,13 @@ section {
     overflow-wrap: anywhere;
 }
 
-.rank-entry.rank-hovered .rank-select {
-    border-color: var(--accent);
+.rank-entry.rank-hovered {
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.rank-entry:has(.rank-select[aria-pressed="true"]) {
+    background: var(--accent);
+    color: var(--accent-foreground);
 }
 
 .rank-bar {
@@ -2318,7 +2331,8 @@ input {
 
 /* Ranking */
 [data-theme="dark"] .rank-entry.rank-hovered .rank-select {
-    border-color: var(--accent);
+    border-color: transparent;
+    background: transparent;
 }
 
 /* Month timeline */
@@ -2343,7 +2357,7 @@ input {
     scrollbar-color: #2b3b5c transparent;
 }
 
-[data-theme="dark"] .rank-entry button[aria-pressed="true"] {
+[data-theme="dark"] .rank-entry .rank-compare[aria-pressed="true"] {
     background: #b6c8ff1f;
     border-color: var(--accent);
     color: var(--accent);
@@ -2397,7 +2411,7 @@ input {
 
 [data-theme="dark"] .rank-select:not(:disabled):hover {
     border-color: transparent;
-    background: #ffffff0d;
+    background: transparent;
 }
 
 /* Street basemap switch and offline handling */

@@ -100,11 +100,17 @@ export function createRanking(root, select, hover, showPeers) {
     });
 
     const entries = rows.selectAll(".rank-entry");
+    entries
+      .on("click", (event, h) => {
+        if (event.target.closest(".rank-compare")) return;
+        select(h.id);
+      })
+      .on("pointerenter", (_, h) => hover(h.id))
+      .on("pointerleave", () => hover(null));
     entries.select(".rank-select")
       .attr("aria-pressed", h => ids.has(h.id))
-      .on("click", (_, h) => select(h.id))
-      .on("pointerenter focus", (_, h) => hover(h.id))
-      .on("pointerleave blur", () => hover(null));
+      .on("focus", (_, h) => hover(h.id))
+      .on("blur", () => hover(null));
     entries.select(".rank-number").text((_, i) => i + 1);
     entries.select(".rank-select strong").text(nameOf);
     entries.select(".rank-bar").property("hidden", similar);
